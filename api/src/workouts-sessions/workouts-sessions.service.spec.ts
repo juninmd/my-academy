@@ -2,14 +2,14 @@ import type { Mock } from 'vitest';
 import { Test, TestingModule } from '@nestjs/testing';
 import { WorkoutsSessionsService } from './workouts-sessions.service.js';
 import { PrismaService } from '../prisma.service.js';
-import { TelegramService } from '../telegram/telegram.service.js';
+import { TelegramAlertsService } from '../telegram/telegram-alerts.service.js';
 import { Logger } from '@nestjs/common';
 import { CreateWorkoutsSessionsDto } from './dto/create-workouts-sessions.dto.js';
 
 describe('WorkoutsSessionsService', () => {
   let service: WorkoutsSessionsService;
   let prisma: PrismaService;
-  let telegramService: TelegramService;
+  let alerts: TelegramAlertsService;
 
   beforeEach(async () => {
     const prismaMock: Record<string, unknown> = {
@@ -42,9 +42,9 @@ describe('WorkoutsSessionsService', () => {
           useValue: prismaMock,
         },
         {
-          provide: TelegramService,
+          provide: TelegramAlertsService,
           useValue: {
-            postChannelMessage: vi.fn(),
+            workoutDone: vi.fn().mockResolvedValue(undefined),
           },
         },
       ],
@@ -52,7 +52,7 @@ describe('WorkoutsSessionsService', () => {
 
     service = module.get<WorkoutsSessionsService>(WorkoutsSessionsService);
     prisma = module.get<PrismaService>(PrismaService);
-    telegramService = module.get<TelegramService>(TelegramService);
+    alerts = module.get<TelegramAlertsService>(TelegramAlertsService);
   });
 
   afterEach(() => {
@@ -67,54 +67,33 @@ describe('WorkoutsSessionsService', () => {
     const createDto = { workoutGroupId: 1, date: new Date() };
     const userId = 'user1';
 
-    it('should create session and send telegram if user has telegramId', async () => {
-      const user = { id: userId, telegramId: '123' };
-      const group = { id: 1, name: 'Legs' };
+    it('should create session and send the alerts after it is saved', async () => {
       const session = { id: 1, ...createDto };
-
-      (prisma.users.findFirstOrThrow as Mock).mockResolvedValue(user);
-      (prisma.workoutsGroups.findFirstOrThrow as Mock).mockResolvedValue(group);
-      (telegramService.postChannelMessage as Mock).mockResolvedValue(undefined);
+      (prisma.users.findFirstOrThrow as Mock).mockResolvedValue({ id: userId });
       (prisma.workoutSessions.create as Mock).mockResolvedValue(session);
 
       const result = await service.create(createDto as any, userId);
 
       expect(result).toBe(session);
-      expect(telegramService.postChannelMessage).toHaveBeenCalled();
+      expect(alerts.workoutDone).toHaveBeenCalledWith(userId, 1);
     });
 
-    it('should not send telegram if user has no telegramId', async () => {
-      const user = { id: userId, telegramId: null };
+    it('should log alert failures without failing the request', async () => {
       const session = { id: 1, ...createDto };
-
-      (prisma.users.findFirstOrThrow as Mock).mockResolvedValue(user);
+      (prisma.users.findFirstOrThrow as Mock).mockResolvedValue({ id: userId });
       (prisma.workoutSessions.create as Mock).mockResolvedValue(session);
-
-      await service.create(createDto as any, userId);
-
-      expect(telegramService.postChannelMessage).not.toHaveBeenCalled();
-    });
-
-    it('should catch telegram errors', async () => {
-      const user = { id: userId, telegramId: '123' };
-      const group = { id: 1, name: 'Legs' };
-      const session = { id: 1, ...createDto };
-
-      (prisma.users.findFirstOrThrow as Mock).mockResolvedValue(user);
-      (prisma.workoutsGroups.findFirstOrThrow as Mock).mockResolvedValue(group);
-      (telegramService.postChannelMessage as Mock).mockRejectedValue(
+      (alerts.workoutDone as Mock).mockRejectedValue(
         new Error('Telegram fail'),
       );
-      (prisma.workoutSessions.create as Mock).mockResolvedValue(session);
-
       const loggerSpy = vi
         .spyOn(Logger.prototype, 'error')
         .mockImplementation(() => {});
 
-      await service.create(createDto as any, userId);
+      await expect(service.create(createDto as any, userId)).resolves.toBe(
+        session,
+      );
+      await new Promise((r) => setImmediate(r));
 
-      expect(telegramService.postChannelMessage).toHaveBeenCalled();
-      expect(prisma.workoutSessions.create).toHaveBeenCalled();
       expect(loggerSpy).toHaveBeenCalled();
     });
   });
@@ -433,17 +412,13 @@ describe('WorkoutsSessionsService', () => {
         id: userId,
         telegramId: '123',
       });
-      (prisma.workoutsGroups.findFirstOrThrow as Mock).mockResolvedValue({
-        id: 1,
-        name: 'Legs',
-      });
       (prisma.workoutSessions.create as Mock).mockResolvedValue({ id: 100 });
       (prisma.exerciseLog.create as Mock).mockRejectedValue(new Error('db'));
 
       await expect(service.create(createDto, userId)).rejects.toThrow('db');
 
       expect(prisma.$transaction).toHaveBeenCalledTimes(1);
-      expect(telegramService.postChannelMessage).not.toHaveBeenCalled();
+      expect(alerts.workoutDone).not.toHaveBeenCalled();
     });
 
     it('should create session and exercise logs with sets', async () => {

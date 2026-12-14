@@ -33,7 +33,8 @@ export class User {
 
   @ApiProperty({
     example: '123456789',
-    description: 'Telegram ID',
+    description:
+      'Telegram chat id, set only by the bot after the user sends a link code',
     required: false,
   })
   telegramId?: string;

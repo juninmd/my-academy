@@ -30,7 +30,7 @@ export class WorkoutsGroupsController {
       actor,
       createWorkoutsGroupDto.userId,
     );
-    return this.workoutsGroupsService.create(createWorkoutsGroupDto);
+    return this.workoutsGroupsService.create(createWorkoutsGroupDto, actor);
   }
 
   @Get('/user/:userId')

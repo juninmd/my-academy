@@ -25,8 +25,12 @@ Students log their training, personal trainers follow their students, and gym ow
 |---|---|---|
 | Build workout plans from an exercise catalog with [public-domain images](docs/exercise-media.md) | Contract students and see them in one list | Create a gym and its membership plans |
 | Guided workout player: sets, fractional loads (22.5 kg), RPE, rest timer | Prescribe workouts and record physical assessments | Enroll students and track their memberships |
-| Dashboard with weekly goal, volume, streak and charts | Uses every student feature for their own training | Record payments: pending → paid → overdue |
-| Calendar, progress analytics and personal records | | Dashboard: active members, monthly revenue, overdue payments |
+| Dashboard with weekly goal, volume, streak and charts | Student page with real data: training days, volume, activity, untrained muscles | Record payments: pending → paid → overdue |
+| Calendar, progress analytics and personal records | Send a plan to a student, from scratch or a ready plan | Dashboard: active members, monthly revenue, overdue payments |
+| Plans from the personal trainer are marked "do seu personal"; assessments history in the profile | Telegram alerts: a student trained, or has been away 5+ days | Telegram daily digest of overdue payments |
+
+Telegram alerts need a linked chat: the app shows a one-time code that the user sends to the bot
+(`/start CODE`); the bot webhook stores the chat id. See the `TELEGRAM_*` variables in `api/.env.example`.
 
 Onboarding asks for the role once and saves it on the server, so a new device skips it.
 

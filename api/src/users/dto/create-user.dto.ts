@@ -56,15 +56,6 @@ export class CreateUserDto {
 
   @ApiProperty({
     required: false,
-    example: '123456789',
-    description: 'Telegram Chat ID',
-  })
-  @IsOptional()
-  @IsString()
-  telegramId?: string;
-
-  @ApiProperty({
-    required: false,
     enum: SELF_ASSIGNABLE_ROLES,
     example: 'STUDENT',
     description: 'User role; ADMIN is only granted directly in the database',

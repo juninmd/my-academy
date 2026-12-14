@@ -8,6 +8,7 @@ class WorkoutGroupDto {
     this.id,
     this.image,
     this.workouts = const [],
+    this.assignedByName,
   });
 
   final int? id;
@@ -15,6 +16,7 @@ class WorkoutGroupDto {
   final String? image;
   final String userId;
   final List<WorkoutDto> workouts;
+  final String? assignedByName;
 
   factory WorkoutGroupDto.fromJson(Map<String, dynamic> json) {
     return WorkoutGroupDto(
@@ -28,6 +30,8 @@ class WorkoutGroupDto {
               .map(WorkoutDto.fromJson)
               .toList() ??
           const [],
+      assignedByName:
+          (json['assignedBy'] as Map<String, dynamic>?)?['name'] as String?,
     );
   }
 
@@ -48,6 +52,7 @@ class WorkoutGroupDto {
       image: image,
       userId: userId,
       workouts: workouts.map((w) => w.toEntity()).toList(),
+      assignedByName: assignedByName,
     );
   }
 
@@ -58,6 +63,7 @@ class WorkoutGroupDto {
       image: entity.image,
       userId: entity.userId,
       workouts: entity.workouts.map((w) => WorkoutDto.fromEntity(w)).toList(),
+      assignedByName: entity.assignedByName,
     );
   }
 }

@@ -115,7 +115,10 @@ class StudentRepositoryImpl implements StudentRepository {
     final json = item;
     final student = json['student'];
     if (student is Map<String, dynamic>) {
-      return _mapStudentFromUser(student);
+      return _mapStudentFromUser(
+        student,
+        contractId: json['contractId'] as int?,
+      );
     }
     if (json['id'] != null) {
       return _mapStudentFromUser(json);
@@ -123,12 +126,16 @@ class StudentRepositoryImpl implements StudentRepository {
     return null;
   }
 
-  StudentEntity _mapStudentFromUser(Map<String, dynamic> json) {
+  StudentEntity _mapStudentFromUser(
+    Map<String, dynamic> json, {
+    int? contractId,
+  }) {
     return StudentEntity(
       id: (json['id'] ?? '').toString(),
       name: (json['name'] ?? '').toString(),
       email: (json['email'] ?? '').toString(),
       photoUrl: json['photoUrl']?.toString(),
+      contractId: contractId,
     );
   }
 }

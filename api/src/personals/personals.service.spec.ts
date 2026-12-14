@@ -115,11 +115,14 @@ describe('PersonalsService', () => {
     it('should return students and schedule flattened', async () => {
       const dbResult = [
         {
+          id: 7,
           StudentUser: { id: 's1' },
           personalClassSchedule: { id: 'sch1' },
         },
       ];
-      const expected = [{ student: { id: 's1' }, schedule: { id: 'sch1' } }];
+      const expected = [
+        { contractId: 7, student: { id: 's1' }, schedule: { id: 'sch1' } },
+      ];
 
       (prisma.personals.findMany as Mock).mockResolvedValue(dbResult);
 

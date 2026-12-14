@@ -30,6 +30,8 @@ import '../../features/profile/presentation/pages/settings_page.dart';
 import '../../features/students/presentation/pages/student_add_page.dart';
 import '../../features/students/presentation/pages/students_page.dart';
 import 'app_destinations.dart';
+import '../../features/assessments/presentation/pages/assessments_page.dart';
+import '../../features/telegram_alerts/presentation/pages/telegram_alerts_page.dart';
 
 part 'app_router.g.dart';
 
@@ -192,6 +194,17 @@ GoRouter router(Ref ref) {
                   GoRoute(
                     path: 'settings',
                     builder: (context, state) => const SettingsPage(),
+                  ),
+                  GoRoute(
+                    path: 'telegram',
+                    builder: (context, state) => const TelegramAlertsPage(),
+                  ),
+                  GoRoute(
+                    path: 'assessments',
+                    builder:
+                        (context, state) => AssessmentsPage(
+                          studentId: authState.value?.id ?? '',
+                        ),
                   ),
                 ],
               ),

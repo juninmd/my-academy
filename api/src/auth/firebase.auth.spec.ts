@@ -66,7 +66,7 @@ describe('PreauthMiddleware', () => {
     expect(next).toHaveBeenCalled();
   });
 
-  it('should return 403 if no token provided', async () => {
+  it('should return 401 if no token provided', async () => {
     const req = { headers: {}, url: '/test' } as Request;
     const res = {
       status: vi.fn().mockReturnThis(),
@@ -76,7 +76,7 @@ describe('PreauthMiddleware', () => {
 
     await middleware.use(req, res, next);
 
-    expect(res.status).toHaveBeenCalledWith(403);
+    expect(res.status).toHaveBeenCalledWith(401);
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({ message: 'token required' }),
     );
@@ -98,7 +98,7 @@ describe('PreauthMiddleware', () => {
     expect(next).toHaveBeenCalled();
   });
 
-  it('should return 403 if token verification fails', async () => {
+  it('should return 401 if token verification fails', async () => {
     const req = {
       headers: { authorization: 'Bearer invalid' },
       url: '/test',
@@ -113,7 +113,7 @@ describe('PreauthMiddleware', () => {
 
     await middleware.use(req, res, next);
 
-    expect(res.status).toHaveBeenCalledWith(403);
+    expect(res.status).toHaveBeenCalledWith(401);
     expect(res.json).toHaveBeenCalledWith(
       expect.objectContaining({ message: 'Access Denied' }),
     );
@@ -135,6 +135,14 @@ describe('PreauthMiddleware', () => {
     const next = vi.fn();
 
     await middleware.use(req, res, next);
+    expect(next).toHaveBeenCalled();
+  });
+
+  it('should skip user auth for the Telegram webhook', async () => {
+    const req = { url: '/api/telegram/webhook' } as Request;
+    const next = vi.fn();
+
+    await middleware.use(req, {} as Response, next);
     expect(next).toHaveBeenCalled();
   });
 
@@ -167,6 +175,6 @@ describe('PreauthMiddleware', () => {
 
     await middleware.use(req, res, next);
 
-    expect(res.status).toHaveBeenCalledWith(403);
+    expect(res.status).toHaveBeenCalledWith(401);
   });
 });

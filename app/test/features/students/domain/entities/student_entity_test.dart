@@ -20,6 +20,7 @@ void main() {
         'John Doe',
         'john@example.com',
         'https://example.com/photo.jpg',
+        null,
       ]);
     });
   });

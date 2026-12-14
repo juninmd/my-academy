@@ -73,7 +73,10 @@ Homologation personas (mock auth, `Authorization: Bearer mock-token:<uid>`):
 | `AUTH_MOC_ENABLED` | Bypass Firebase for local dev |
 | `AUTH_MOC_JSON` | Decoded Firebase token JSON for mock auth |
 | `SA_*` | Firebase service account fields |
-| `TELEGRAM_TOKEN` | Telegram bot token |
+| `TELEGRAM_TOKEN` | Telegram bot token (alerts off when empty) |
+| `TELEGRAM_BOT_USERNAME` | Bot username for the `t.me/<bot>?start=<code>` link |
+| `TELEGRAM_WEBHOOK_SECRET` | `secret_token` of the bot webhook (`POST /api/telegram/webhook`, off when empty) |
+| `TELEGRAM_DIGEST_HOUR_UTC` | UTC hour of the daily digest (default 12) |
 
 ---
 

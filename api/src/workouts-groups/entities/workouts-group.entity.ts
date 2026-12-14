@@ -22,6 +22,23 @@ export class WorkoutsGroup {
   userId: string;
 
   @ApiProperty({
+    required: false,
+    nullable: true,
+    example: 'personal-uuid',
+    description: 'Personal trainer who prescribed this plan, if any',
+  })
+  assignedById?: string | null;
+
+  @ApiProperty({
+    required: false,
+    nullable: true,
+    type: () => Object,
+    example: { id: 'personal-uuid', name: 'Carla' },
+    description: 'Id and name of the personal trainer who prescribed it',
+  })
+  assignedBy?: { id: string; name: string } | null;
+
+  @ApiProperty({
     example: '2023-01-01T00:00:00.000Z',
     description: 'Creation date',
   })

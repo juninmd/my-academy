@@ -21,7 +21,7 @@ export class UsersService {
       throw new ConflictException('User already exists');
     }
 
-    const { id, name, email, photoUrl, telegramId, role } = createUsersDto;
+    const { id, name, email, photoUrl, role } = createUsersDto;
 
     return this.prismaService.users.create({
       data: {
@@ -29,7 +29,6 @@ export class UsersService {
         name,
         email,
         photoUrl,
-        telegramId,
         ...(role && { role }),
       },
     });
@@ -48,7 +47,7 @@ export class UsersService {
   }
 
   async update(id: string, updateDto: UpdateUserDto): Promise<User> {
-    const { name, email, photoUrl, telegramId, role, onboarded } = updateDto;
+    const { name, email, photoUrl, role, onboarded } = updateDto;
 
     try {
       return await this.prismaService.users.update({
@@ -57,7 +56,6 @@ export class UsersService {
           name,
           email,
           photoUrl,
-          telegramId,
           ...(role && { role }),
           ...(onboarded && { onboardedAt: new Date() }),
         },

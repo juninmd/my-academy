@@ -56,7 +56,7 @@ describe('WorkoutsGroupsController', () => {
     const dto = { name: 'n', image: 'i', userId: 'u' };
     await controller.create(dto, 'u');
     expect(accessService.assertCanActFor).toHaveBeenCalledWith('u', 'u');
-    expect(service.create).toHaveBeenCalledWith(dto);
+    expect(service.create).toHaveBeenCalledWith(dto, 'u');
   });
 
   it('create rejects when actor cannot act for the target user', async () => {
