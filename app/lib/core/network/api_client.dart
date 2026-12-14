@@ -151,11 +151,15 @@ class ApiClient {
     if (e.type == DioExceptionType.connectionTimeout ||
         e.type == DioExceptionType.receiveTimeout ||
         e.type == DioExceptionType.sendTimeout) {
-      return const NetworkFailure('Connection timed out');
+      return const NetworkFailure(
+        'O servidor demorou para responder. Tente novamente em instantes.',
+      );
     }
 
     if (e.type == DioExceptionType.connectionError) {
-      return const NetworkFailure('No internet connection');
+      return const NetworkFailure(
+        'Sem conexão com o servidor. Verifique sua internet.',
+      );
     }
 
     if (e.response != null) {

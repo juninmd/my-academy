@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../calendar/data/repositories/calendar_repository.dart';
 import '../../../home/presentation/providers/home_provider.dart';
+import '../../../home/presentation/providers/next_workout_provider.dart';
 import '../../domain/entities/session_log_entity.dart';
 import '../providers/workout_provider.dart';
 import '../widgets/confetti_overlay.dart';
@@ -199,7 +200,8 @@ class WorkoutSummaryPage extends HookConsumerWidget {
                                     ..invalidate(workoutSummaryProvider)
                                     ..invalidate(workoutSessionsProvider)
                                     ..invalidate(allExerciseLogsProvider)
-                                    ..invalidate(exerciseLogsProvider);
+                                    ..invalidate(exerciseLogsProvider)
+                                    ..invalidate(nextWorkoutProvider);
                                   context.go('/home');
                                 },
                               );

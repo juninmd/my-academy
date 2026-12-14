@@ -25,6 +25,7 @@ void main() {
         'legs.jpg',
         'user1',
         [workout],
+        null,
       ]);
     });
   });

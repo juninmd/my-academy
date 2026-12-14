@@ -8,12 +8,16 @@ class WorkoutGroupEntity extends Equatable {
     this.id,
     this.image,
     this.workouts = const [],
+    this.assignedByName,
   });
   final int? id;
   final String name;
   final String? image;
   final String userId;
   final List<WorkoutEntity> workouts;
+
+  /// Name of the personal trainer who prescribed this plan; null if self-made.
+  final String? assignedByName;
 
   WorkoutGroupEntity copyWith({
     int? id,
@@ -28,9 +32,17 @@ class WorkoutGroupEntity extends Equatable {
       image: image ?? this.image,
       userId: userId ?? this.userId,
       workouts: workouts ?? this.workouts,
+      assignedByName: assignedByName,
     );
   }
 
   @override
-  List<Object?> get props => [id, name, image, userId, workouts];
+  List<Object?> get props => [
+    id,
+    name,
+    image,
+    userId,
+    workouts,
+    assignedByName,
+  ];
 }

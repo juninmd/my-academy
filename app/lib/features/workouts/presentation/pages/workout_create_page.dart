@@ -13,10 +13,20 @@ import '../widgets/workout_series_dialog.dart';
 import '../widgets/workout_edit_series_dialog.dart';
 import '../../../../core/widgets/app_image.dart';
 import '../../../../core/exceptions/failure.dart';
+import '../widgets/starter_plan_chips.dart';
 
 class WorkoutCreatePage extends HookConsumerWidget {
-  const WorkoutCreatePage({super.key, this.initialGroup});
+  const WorkoutCreatePage({
+    super.key,
+    this.initialGroup,
+    this.targetUserId,
+    this.targetName,
+  });
   final WorkoutGroupEntity? initialGroup;
+
+  /// When a personal trainer builds a plan for a student: the student's id and name.
+  final String? targetUserId;
+  final String? targetName;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -50,7 +60,13 @@ class WorkoutCreatePage extends HookConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(initialGroup == null ? 'Novo Treino' : 'Editar Treino'),
+        title: Text(
+          initialGroup != null
+              ? 'Editar Treino'
+              : targetName != null
+              ? 'Treino para $targetName'
+              : 'Novo Treino',
+        ),
       ),
       body: Column(
         children: [
@@ -65,6 +81,8 @@ class WorkoutCreatePage extends HookConsumerWidget {
               onChanged: (val) => notifier.updateName(val),
             ),
           ),
+          if (initialGroup == null)
+            StarterPlanChips(includeMine: targetUserId != null),
           Expanded(
             child:
                 draftGroup.workouts.isEmpty
@@ -223,8 +241,18 @@ class WorkoutCreatePage extends HookConsumerWidget {
                             return;
                           }
                           try {
-                            await notifier.saveGroup(user.id);
-                            if (context.mounted) context.pop();
+                            await notifier.saveGroup(targetUserId ?? user.id);
+                            if (!context.mounted) return;
+                            if (targetName != null) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'Treino enviado. $targetName já vê a ficha em Treinos.',
+                                  ),
+                                ),
+                              );
+                            }
+                            context.pop();
                           } on Failure catch (failure) {
                             if (!context.mounted) return;
                             ScaffoldMessenger.of(context).showSnackBar(

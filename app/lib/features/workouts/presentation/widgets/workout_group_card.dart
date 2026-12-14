@@ -93,6 +93,17 @@ class WorkoutGroupCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (workoutGroup.assignedByName != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Chip(
+                          avatar: const Icon(Icons.verified_outlined, size: 16),
+                          label: Text(
+                            'do seu personal · ${workoutGroup.assignedByName}',
+                          ),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                      ),
                     Text(
                       workoutGroup.name,
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(

@@ -7,13 +7,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'api_client.dart';
 import 'mock_session.dart';
+import 'retry_interceptor.dart';
 
 const String _apiBaseUrlFromEnv = String.fromEnvironment('API_BASE_URL');
 
 final dioProvider = Provider<Dio>((ref) {
   final dio = Dio(
     BaseOptions(
-      baseUrl: _getBaseUrl(),
+      baseUrl: apiBaseUrl(),
       connectTimeout: const Duration(seconds: 15),
       receiveTimeout: const Duration(seconds: 15),
       headers: {
@@ -44,13 +45,21 @@ final dioProvider = Provider<Dio>((ref) {
         }
         return handler.next(options);
       },
-      onError: (e, handler) {
-        // Could handle 401 refresh here if using custom auth,
-        // but Firebase clientSDK handles token refresh automatically.
+      onError: (e, handler) async {
+        // Firebase refreshes tokens on its own, so a 401 means the session is
+        // gone: sign out and let the router send the user back to /login.
+        if (e.response?.statusCode == 401 && !useMockAuth) {
+          try {
+            await FirebaseAuth.instance.signOut();
+          } catch (err) {
+            debugPrint('Error signing out after 401: $err');
+          }
+        }
         return handler.next(e);
       },
     ),
   );
+  dio.interceptors.add(RetryInterceptor(dio));
 
   if (kDebugMode) {
     // dio.interceptors.add(
@@ -69,10 +78,15 @@ final apiClientProvider = Provider<ApiClient>((ref) {
   final dio = ref.watch(dioProvider);
   // BaseUrl is already set in Dio options, but ApiClient might overwrite it if we pass it.
   // We'll pass the Dio instance which already has the BaseOptions.
-  return ApiClient(baseUrl: _getBaseUrl(), dio: dio);
+  return ApiClient(baseUrl: apiBaseUrl(), dio: dio);
 });
 
-String _getBaseUrl() {
+/// Pings /health once at startup so a sleeping server starts before login.
+final serverWarmupProvider = FutureProvider<void>((ref) {
+  return warmUpServer(ref.watch(dioProvider), apiBaseUrl());
+});
+
+String apiBaseUrl() {
   final envUrl = _apiBaseUrlFromEnv.trim();
   if (envUrl.isNotEmpty) {
     return envUrl;
