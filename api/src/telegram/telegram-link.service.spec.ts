@@ -175,7 +175,9 @@ describe('TelegramLinkService', () => {
       });
       prisma.users.update.mockResolvedValue({ name: 'Carla' });
 
-      expect(await service.handleUpdate(update('/start MA-ABCDEF'))).toEqual({
+      expect(
+        await service.handleUpdate(update('/start MA-ABCDEF'), now),
+      ).toEqual({
         ok: true,
         linked: true,
       });
