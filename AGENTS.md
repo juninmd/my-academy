@@ -69,6 +69,6 @@ bun run test:cov
 ## Gotchas
 
 - Package manager is Bun (`api/bun.lock`, CI uses `--frozen-lockfile`). `api/GEMINI.md` says pnpm; that is stale. Do not add a pnpm or npm lockfile.
-- Env vars (names only, values stay out of git): `FIREBASE_ENABLED`, `AUTH_MOC_ENABLED`, `AUTH_MOC_JSON`, `REDIS_URL`, `TELEGRAM_TOKEN`, `SA_*`. `NODE_ENV=production` refuses to boot with mock auth.
+- Env vars (names only, values stay out of git): `FIREBASE_ENABLED`, `AUTH_MOC_ENABLED`, `AUTH_MOC_JSON`, `REDIS_URL`, `TELEGRAM_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_DIGEST_HOUR_UTC`, `SA_*`. `NODE_ENV=production` refuses to boot with mock auth.
 - Local dev uses mock auth: `Authorization: Bearer mock-token:<uid>` with the homologation personas from `api/prisma/seed-homologation.ts`.
 - Generated files: `app/**/*.g.dart` is tracked. Regenerate with build_runner; never hand-edit.

@@ -24,6 +24,7 @@ export const personas = {
 export type Persona = (typeof personas)[keyof typeof personas];
 
 const TOKEN = 'e2e-token';
+export const TELEGRAM_SECRET = 'e2e-telegram-secret';
 
 /** Boots the real AppModule (Postgres + Redis) with multi-persona mock auth. */
 export async function bootPersonaApp(): Promise<{
@@ -37,6 +38,7 @@ export async function bootPersonaApp(): Promise<{
     FIREBASE_ENABLED: 'true',
     AUTH_MOC_ENABLED: 'true',
     AUTH_MOC_TOKEN: TOKEN,
+    TELEGRAM_WEBHOOK_SECRET: TELEGRAM_SECRET,
     AUTH_MOC_JSON: JSON.stringify(
       Object.values(personas).map((p) => ({ uid: p.uid, email: p.email })),
     ),

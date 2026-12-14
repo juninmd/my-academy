@@ -1,3 +1,4 @@
+import { describeError } from './describe-error.js';
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../prisma.service.js';
 import { TelegramService } from './telegram.service.js';
@@ -150,8 +151,7 @@ export class TelegramAlertsService {
     results.forEach((r, i) => {
       if (r.status === 'rejected') {
         this.logger.error(
-          `Failed to send telegram message to chat ${messages[i][1]}`,
-          r.reason,
+          `Failed to send telegram message to chat ${messages[i][1]}: ${describeError(r.reason)}`,
         );
       }
     });

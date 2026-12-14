@@ -52,6 +52,7 @@ export class PersonalsService {
     });
     return personal
       .map((q) => ({
+        contractId: q.id,
         student: q.StudentUser,
         schedule: q.personalClassSchedule,
       }))

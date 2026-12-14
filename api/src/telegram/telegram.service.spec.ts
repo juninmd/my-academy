@@ -27,6 +27,20 @@ describe('TelegramService', () => {
   });
 
   describe('postChannelMessage', () => {
+    const token = configs.telegramToken;
+    beforeEach(() => {
+      configs.telegramToken = 'bot-token';
+    });
+    afterEach(() => {
+      configs.telegramToken = token;
+    });
+
+    it('does not call Telegram without a bot token', async () => {
+      configs.telegramToken = undefined;
+      expect(await service.postChannelMessage('msg', '1')).toBeNull();
+      expect(mockedAxios.post).not.toHaveBeenCalled();
+    });
+
     it('should post message to telegram', async () => {
       const message = 'test message';
       const chatId = '123';

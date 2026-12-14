@@ -1,5 +1,6 @@
 import { randomInt } from 'node:crypto';
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { describeError } from './describe-error.js';
 import configs from '../configs/index.js';
 import { PrismaService } from '../prisma.service.js';
 import { TelegramService } from './telegram.service.js';
@@ -130,7 +131,9 @@ export class TelegramLinkService {
     try {
       await this.telegram.postChannelMessage(text, chatId);
     } catch (error) {
-      this.logger.error(`Failed to reply to telegram chat ${chatId}`, error);
+      this.logger.error(
+        `Failed to reply to telegram chat ${chatId}: ${describeError(error)}`,
+      );
     }
   }
 

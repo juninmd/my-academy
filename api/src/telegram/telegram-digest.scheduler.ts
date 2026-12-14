@@ -4,6 +4,7 @@ import {
   OnModuleDestroy,
   OnModuleInit,
 } from '@nestjs/common';
+import { describeError } from './describe-error.js';
 import configs from '../configs/index.js';
 import { TelegramAlertsService } from './telegram-alerts.service.js';
 
@@ -37,7 +38,7 @@ export class TelegramDigestScheduler implements OnModuleInit, OnModuleDestroy {
       if (result.sent > 0)
         this.logger.log(`Telegram digest sent to ${result.sent}`);
     } catch (error) {
-      this.logger.error('Telegram digest failed', error);
+      this.logger.error(`Telegram digest failed: ${describeError(error)}`);
     }
   }
 }

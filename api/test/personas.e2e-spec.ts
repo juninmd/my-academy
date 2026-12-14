@@ -6,11 +6,16 @@ import {
   bootPersonaApp,
   cleanup,
   personas,
+  realDbUrl,
+  TELEGRAM_SECRET,
 } from './support/persona-app.js';
 
 const { student, personal, owner, admin, stranger } = personas;
 
-describe.skip('Personas homologation (real Postgres + Redis)', () => {
+// Runs with `bun run test:e2e:db` (E2E_DATABASE_URL set); skipped otherwise.
+const describeDb = realDbUrl ? describe : describe.skip;
+
+describeDb('Personas homologation (real Postgres + Redis)', () => {
   let app: INestApplication;
   let prisma: PrismaService;
   const exerciseIds: number[] = [];
@@ -45,6 +50,14 @@ describe.skip('Personas homologation (real Postgres + Redis)', () => {
 
   it('serves health without a token', async () => {
     await request(app.getHttpServer()).get('/health').expect(200);
+  });
+
+  it('answers 401, not 403, without a valid token', async () => {
+    await request(app.getHttpServer()).get('/api/exercises').expect(401);
+    await request(app.getHttpServer())
+      .get('/api/exercises')
+      .set('Authorization', 'Bearer nonsense')
+      .expect(401);
   });
 
   it('forbids registering a profile for someone else', async () => {
@@ -161,6 +174,24 @@ describe.skip('Personas homologation (real Postgres + Redis)', () => {
         userId: student.uid,
       })
       .expect(201);
+    const plans = await as(app, student)
+      .get(`/api/workouts-groups/user/${student.uid}`)
+      .expect(200);
+    const prescribed = plans.body.find(
+      (g: { name: string }) => g.name === 'Treino do Personal',
+    );
+    expect(prescribed.assignedBy).toEqual({
+      id: personal.uid,
+      name: personal.name,
+    });
+
+    const progress = await as(app, personal)
+      .get(`/api/progress/summary?userId=${student.uid}`)
+      .expect(200);
+    expect(progress.body).toHaveProperty('trainingDays');
+    await as(app, stranger)
+      .get(`/api/progress/summary?userId=${student.uid}`)
+      .expect(403);
     await as(app, personal)
       .post('/api/assessments', {
         studentId: student.uid,
@@ -176,6 +207,63 @@ describe.skip('Personas homologation (real Postgres + Redis)', () => {
     await as(app, stranger)
       .get(`/api/assessments?studentId=${student.uid}`)
       .expect(403);
+  });
+
+  it('links Telegram only through the bot, with a one-time code', async () => {
+    const settingsUrl = `/api/telegram/users/${personal.uid}`;
+    const before = await as(app, personal).get(settingsUrl).expect(200);
+    expect(before.body).toMatchObject({
+      linked: false,
+      notifyStudentWorkouts: true,
+    });
+    await as(app, stranger).get(settingsUrl).expect(403);
+    await as(app, stranger).post(`${settingsUrl}/link-code`, {}).expect(403);
+
+    // The old self-service field is gone: a client can no longer set any chat id.
+    await as(app, personal)
+      .patch(`/api/users/${personal.uid}`, { telegramId: '999' })
+      .expect(400);
+
+    const code = await as(app, personal)
+      .post(`${settingsUrl}/link-code`, {})
+      .expect(201);
+    expect(code.body.command).toBe(`/start ${code.body.code}`);
+
+    const update = {
+      message: { text: code.body.command, chat: { id: 4242 } },
+    };
+    const webhook = request(app.getHttpServer()).post('/api/telegram/webhook');
+    await webhook
+      .send(update)
+      .set('X-Telegram-Bot-Api-Secret-Token', 'wrong')
+      .expect(401);
+    const linked = await request(app.getHttpServer())
+      .post('/api/telegram/webhook')
+      .set('X-Telegram-Bot-Api-Secret-Token', TELEGRAM_SECRET)
+      .send(update)
+      .expect(200);
+    expect(linked.body).toEqual({ ok: true, linked: true });
+
+    const after = await as(app, personal)
+      .patch(settingsUrl, { notifyInactiveStudents: false })
+      .expect(200);
+    expect(after.body).toMatchObject({
+      linked: true,
+      notifyInactiveStudents: false,
+    });
+    const row = await prisma.users.findUnique({
+      where: { id: personal.uid },
+    });
+    expect(row?.telegramId).toBe('4242');
+
+    // A used code cannot link a second chat.
+    const reused = await request(app.getHttpServer())
+      .post('/api/telegram/webhook')
+      .set('X-Telegram-Bot-Api-Secret-Token', TELEGRAM_SECRET)
+      .send({ message: { text: code.body.command, chat: { id: 1 } } })
+      .expect(200);
+    expect(reused.body).toEqual({ ok: true });
+    await as(app, personal).delete(`${settingsUrl}/link`).expect(200);
   });
 
   it('gym owner enrolls a student and collects the first payment', async () => {
