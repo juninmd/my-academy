@@ -17,4 +17,12 @@ export default {
     json: process.env.AUTH_MOC_JSON,
   },
   telegramToken: process.env.TELEGRAM_TOKEN,
+  telegram: {
+    // Bot username without @, used to build the t.me deep link for linking accounts.
+    botUsername: process.env.TELEGRAM_BOT_USERNAME,
+    // Sent by Telegram in X-Telegram-Bot-Api-Secret-Token (setWebhook secret_token).
+    webhookSecret: process.env.TELEGRAM_WEBHOOK_SECRET,
+    // UTC hour after which the daily digest goes out (12 UTC = 9h in Brasília).
+    digestHourUtc: Number(process.env.TELEGRAM_DIGEST_HOUR_UTC ?? 12),
+  },
 };

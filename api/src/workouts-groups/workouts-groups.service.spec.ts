@@ -2,6 +2,7 @@ import type { Mock } from 'vitest';
 import { Test, TestingModule } from '@nestjs/testing';
 import { Prisma } from '@prisma/client';
 import {
+  GROUP_INCLUDE,
   uniqueConstraintOf,
   WorkoutsGroupsService,
 } from './workouts-groups.service.js';
@@ -79,6 +80,9 @@ describe('WorkoutsGroupsService', () => {
       (prisma.workoutsGroups.create as Mock).mockResolvedValue(result);
 
       expect(await service.create(dto)).toBe(result);
+      expect(
+        (prisma.workoutsGroups.create as Mock).mock.calls[0][0].data,
+      ).not.toHaveProperty('assignedById');
 
       expect(prisma.workoutsGroups.create).toHaveBeenCalledWith({
         data: expect.objectContaining({
@@ -87,14 +91,7 @@ describe('WorkoutsGroupsService', () => {
             create: expect.any(Array),
           },
         }),
-        include: {
-          workouts: {
-            include: {
-              workoutSeries: true,
-              exercise: true,
-            },
-          },
-        },
+        include: GROUP_INCLUDE,
       });
     });
 
@@ -123,14 +120,7 @@ describe('WorkoutsGroupsService', () => {
             create: [],
           },
         }),
-        include: {
-          workouts: {
-            include: {
-              workoutSeries: true,
-              exercise: true,
-            },
-          },
-        },
+        include: GROUP_INCLUDE,
       });
     });
 
@@ -353,14 +343,7 @@ describe('WorkoutsGroupsService', () => {
       expect(await service.findAll('user1')).toBe(result);
       expect(prisma.workoutsGroups.findMany).toHaveBeenCalledWith({
         where: { userId: 'user1' },
-        include: {
-          workouts: {
-            include: {
-              workoutSeries: true,
-              exercise: true,
-            },
-          },
-        },
+        include: GROUP_INCLUDE,
       });
     });
   });
@@ -440,5 +423,21 @@ describe('WorkoutsGroupsService', () => {
       expect(uniqueConstraintOf(p2002({ target: 'name' }))).toBe('name');
       expect(uniqueConstraintOf(p2002({}))).toBe('');
     });
+  });
+});
+
+describe('WorkoutsGroupsService assignment', () => {
+  it('records the personal trainer who creates a plan for a student, not the student', async () => {
+    const create = vi.fn().mockResolvedValue({ id: 1 });
+    const service = new WorkoutsGroupsService({
+      workoutsGroups: { create },
+    } as any);
+    const dto = { name: 'Full Body', image: '', userId: 'student' };
+
+    await service.create(dto, 'personal');
+    expect(create.mock.calls[0][0].data.assignedById).toBe('personal');
+
+    await service.create(dto, 'student');
+    expect(create.mock.calls[1][0].data).not.toHaveProperty('assignedById');
   });
 });

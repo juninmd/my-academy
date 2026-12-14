@@ -11,11 +11,21 @@ import { PrismaService } from '../prisma.service.js';
 import { WorkoutsGroup } from './entities/workouts-group.entity.js';
 import { CreateWorkoutNestedDto } from '../workouts/dto/create-workout-nested.dto.js';
 
+/** Exercises with their sets, plus who prescribed the plan (a personal trainer) if anyone. */
+export const GROUP_INCLUDE = {
+  workouts: { include: { workoutSeries: true, exercise: true } },
+  assignedBy: { select: { id: true, name: true } },
+} as const;
+
 @Injectable()
 export class WorkoutsGroupsService {
   constructor(private readonly prismaService: PrismaService) {}
 
-  async create(data: CreateWorkoutsGroupDto): Promise<WorkoutsGroup> {
+  /** `actorId` is who sends the request; a personal creating it for a student is recorded. */
+  async create(
+    data: CreateWorkoutsGroupDto,
+    actorId?: string,
+  ): Promise<WorkoutsGroup> {
     const { name, image, userId, workouts } = data;
     try {
       return await this.prismaService.workoutsGroups.create({
@@ -23,18 +33,12 @@ export class WorkoutsGroupsService {
           name,
           image,
           userId,
+          ...(actorId && actorId !== userId && { assignedById: actorId }),
           workouts: {
             create: this.mapWorkoutsCreate(workouts),
           },
         },
-        include: {
-          workouts: {
-            include: {
-              workoutSeries: true,
-              exercise: true,
-            },
-          },
-        },
+        include: GROUP_INCLUDE,
       });
     } catch (error) {
       throw this.mapUniqueConstraintError(error);
@@ -44,14 +48,7 @@ export class WorkoutsGroupsService {
   async findAll(userId: string): Promise<WorkoutsGroup[]> {
     return this.prismaService.workoutsGroups.findMany({
       where: { userId },
-      include: {
-        workouts: {
-          include: {
-            workoutSeries: true,
-            exercise: true,
-          },
-        },
-      },
+      include: GROUP_INCLUDE,
     });
   }
 
@@ -70,6 +67,7 @@ export class WorkoutsGroupsService {
             method: true,
           },
         },
+        assignedBy: GROUP_INCLUDE.assignedBy,
       },
     });
     if (!group) {
@@ -109,14 +107,7 @@ export class WorkoutsGroupsService {
               create: this.mapWorkoutsCreate(workouts),
             },
           },
-          include: {
-            workouts: {
-              include: {
-                workoutSeries: true,
-                exercise: true,
-              },
-            },
-          },
+          include: GROUP_INCLUDE,
         });
       });
     } catch (error) {

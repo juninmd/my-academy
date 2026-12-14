@@ -58,7 +58,6 @@ describe('UsersService', () => {
       name: 'Test User',
       email: 'test@example.com',
       photoUrl: 'http://example.com/photo.jpg',
-      telegramId: '123456789',
     };
 
     it('should create a user if not exists', async () => {
@@ -76,7 +75,6 @@ describe('UsersService', () => {
           name: createUserDto.name,
           email: createUserDto.email,
           photoUrl: createUserDto.photoUrl,
-          telegramId: createUserDto.telegramId,
         },
       });
       expect(result).toEqual(mockUser);

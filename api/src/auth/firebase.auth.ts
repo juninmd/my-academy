@@ -7,6 +7,14 @@ import { resolveMockUser } from './mock-auth.js';
 
 const firebase_params = configs.serviceAccount;
 
+// Reachable without a user token: health checks and the Telegram bot webhook (it checks its own secret).
+const PUBLIC_PATHS = new Set([
+  '/health',
+  '/api/health',
+  '/telegram/webhook',
+  '/api/telegram/webhook',
+]);
+
 @Injectable()
 export class PreauthMiddleware implements NestMiddleware {
   private defaultApp?: App;
@@ -17,7 +25,7 @@ export class PreauthMiddleware implements NestMiddleware {
   }
 
   async use(req: Request, res: Response, next: (error?: any) => void) {
-    if (req.url === '/health' || req.url === '/api/health') {
+    if (PUBLIC_PATHS.has(req.url)) {
       return next();
     }
 
@@ -35,8 +43,8 @@ export class PreauthMiddleware implements NestMiddleware {
 
     const token = req.headers?.authorization;
     if (!token) {
-      return res.status(403).json({
-        statusCode: 403,
+      return res.status(401).json({
+        statusCode: 401,
         timestamp: new Date().toISOString(),
         path: req.url,
         message: 'token required',
@@ -51,8 +59,8 @@ export class PreauthMiddleware implements NestMiddleware {
       next();
     } catch (error) {
       console.error(error);
-      return res.status(403).json({
-        statusCode: 403,
+      return res.status(401).json({
+        statusCode: 401,
         timestamp: new Date().toISOString(),
         path: req.url,
         message: 'Access Denied',

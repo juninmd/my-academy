@@ -1,6 +1,6 @@
 generator client {
-  provider        = "prisma-client-js"
-  engineType      = "library"
+  provider   = "prisma-client-js"
+  engineType = "library"
 }
 
 datasource db {
@@ -34,18 +34,18 @@ enum SubscriptionStatus {
 }
 
 model Exercises {
-  id          Int          @id @default(autoincrement())
-  name        String       @unique
-  image       String
-  tips        String
-  mistakes    String
-  description String?
-  type        ExerciseType @default(STRENGTH)
+  id           Int                @id @default(autoincrement())
+  name         String             @unique
+  image        String
+  tips         String
+  mistakes     String
+  description  String?
+  type         ExerciseType       @default(STRENGTH)
   // Canonical muscle slugs worked by the exercise (see src/muscles/muscles.ts).
-  muscles     String[]     @default([])
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
-  workouts  Workouts[]
+  muscles      String[]           @default([])
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  workouts     Workouts[]
   exerciseLogs ExerciseLog[]
   favorites    ExerciseFavorite[]
 
@@ -61,8 +61,8 @@ model ExerciseLog {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  user     Users             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  exercise Exercises         @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  user     Users            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise Exercises        @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
   sets     ExerciseLogSet[]
 
   @@index([userId])
@@ -71,14 +71,14 @@ model ExerciseLog {
 }
 
 model ExerciseLogSet {
-  id            Int         @id @default(autoincrement())
+  id            Int      @id @default(autoincrement())
   exerciseLogId Int
   reps          Int
   weight        Float
   rpe           Int?
-  type          String      @default("normal")
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
+  type          String   @default("normal")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   exerciseLog ExerciseLog @relation(fields: [exerciseLogId], references: [id], onDelete: Cascade)
 
@@ -116,6 +116,18 @@ model BodyWeightEntry {
 }
 
 /// Sign-up code an admin hands out when registration is invite-only.
+// One pending code per user; the bot webhook trades it for the chat id.
+model TelegramLinkCode {
+  code      String   @id
+  userId    String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user Users @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("telegram_link_codes")
+}
+
 model Invite {
   id          Int       @id @default(autoincrement())
   code        String    @unique
@@ -169,11 +181,14 @@ model WorkoutsGroups {
   name            String
   image           String            @default("")
   userId          String
+  // Personal trainer who created this plan for the student; null when the student made it.
+  assignedById    String?
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
   workoutSessions WorkoutSessions[]
   workouts        Workouts[]
   user            Users             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignedBy      Users?            @relation("assignedWorkouts", fields: [assignedById], references: [id], onDelete: SetNull)
 
   @@unique([userId, name])
   @@index([userId])
@@ -181,14 +196,21 @@ model WorkoutsGroups {
 }
 
 model Users {
-  id         String @id
-  name       String
-  email      String @unique
-  photoUrl   String    @default("")
-  telegramId String?
-  role       Role      @default(STUDENT)
+  id                     String    @id
+  name                   String
+  email                  String    @unique
+  photoUrl               String    @default("")
+  // Chat id, set only by the bot webhook after the user sends their link code.
+  telegramId             String?
+  role                   Role      @default(STUDENT)
+  // Telegram alerts the user wants (only sent once telegramId is linked).
+  notifyStudentWorkouts  Boolean   @default(true)
+  notifyInactiveStudents Boolean   @default(true)
+  notifyOverduePayments  Boolean   @default(true)
+  // Last daily digest sent, so restarts never send two in the same day.
+  telegramDigestAt       DateTime?
   // Set once the user finishes the in-app onboarding (any device).
-  onboardedAt DateTime?
+  onboardedAt            DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -202,14 +224,16 @@ model Users {
   personalProfile  PersonalProfile?
 
   // Relations as a Student
-  students      Personals[]    @relation("student")
-  assessments   Assessment[]   @relation("studentAssessments")
-  subscriptions Subscription[]
-  payments      Payment[]
-  exerciseLogs  ExerciseLog[]
+  students          Personals[]        @relation("student")
+  assessments       Assessment[]       @relation("studentAssessments")
+  subscriptions     Subscription[]
+  payments          Payment[]
+  exerciseLogs      ExerciseLog[]
   exerciseFavorites ExerciseFavorite[]
   bodyWeightEntries BodyWeightEntry[]
-  invitesCreated   Invite[]         @relation("inviteCreatedBy")
+  invitesCreated    Invite[]           @relation("inviteCreatedBy")
+  telegramLink      TelegramLinkCode?
+  workoutsAssigned  WorkoutsGroups[]   @relation("assignedWorkouts")
 
   @@map("users")
 }
@@ -228,11 +252,11 @@ model PersonalProfile {
 }
 
 model WorkoutSeries {
-  id          Int      @id @default(autoincrement())
+  id          Int    @id @default(autoincrement())
   workoutId   Int
-  repetitions Int      @default(15)
-  weight      Float?   @default(10)
-  rest        Int?     @default(60)
+  repetitions Int    @default(15)
+  weight      Float? @default(10)
+  rest        Int?   @default(60)
 
   // Cardio fields
   time     Int? // in seconds

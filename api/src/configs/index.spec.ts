@@ -48,6 +48,24 @@ describe('Config', () => {
     expect(config.telegramToken).toBe('telegram-token');
   });
 
+  it('should read the Telegram bot settings, digest at 12 UTC by default', async () => {
+    process.env.TELEGRAM_BOT_USERNAME = 'my_academy_bot';
+    process.env.TELEGRAM_WEBHOOK_SECRET = 'secret';
+    delete process.env.TELEGRAM_DIGEST_HOUR_UTC;
+
+    const { default: config } = await import('./index.js');
+    expect(config.telegram).toEqual({
+      botUsername: 'my_academy_bot',
+      webhookSecret: 'secret',
+      digestHourUtc: 12,
+    });
+
+    vi.resetModules();
+    process.env.TELEGRAM_DIGEST_HOUR_UTC = '9';
+    const { default: other } = await import('./index.js');
+    expect(other.telegram.digestHourUtc).toBe(9);
+  });
+
   it('should handle undefined private key', async () => {
     delete process.env.SA_PRIVATE_KEY;
 

@@ -3,7 +3,7 @@ import { CreateWorkoutsSessionsDto } from './dto/create-workouts-sessions.dto.js
 import { UpdateWorkoutsSessionsDto } from './dto/update-workouts-sessions.dto.js';
 import { PrismaService } from '../prisma.service.js';
 import { WorkoutSessions } from '@prisma/client';
-import { TelegramService } from '../telegram/telegram.service.js';
+import { TelegramAlertsService } from '../telegram/telegram-alerts.service.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -13,18 +13,13 @@ export class WorkoutsSessionsService {
 
   constructor(
     private readonly prismaService: PrismaService,
-    private readonly telegramService: TelegramService,
+    private readonly alerts: TelegramAlertsService,
   ) {}
 
   async create(createworkoutsDto: CreateWorkoutsSessionsDto, userId: string) {
-    const user = await this.prismaService.users.findFirstOrThrow({
+    await this.prismaService.users.findFirstOrThrow({
       where: { id: userId },
     });
-    const workoutGroup = user.telegramId
-      ? await this.prismaService.workoutsGroups.findFirstOrThrow({
-          where: { id: createworkoutsDto.workoutGroupId },
-        })
-      : null;
 
     // Session and exercise logs commit together: a failed log must not leave a half-saved session.
     const session = await this.prismaService.$transaction(async (tx) => {
@@ -64,26 +59,15 @@ export class WorkoutsSessionsService {
       return created;
     });
 
-    // Notify only after the data is saved, so the channel never announces a workout that was not stored.
-    if (user.telegramId && workoutGroup) {
-      const date = new Date();
-      const dateText = `${date.getUTCDate().toString().padStart(2, '0')}/${(
-        date.getUTCMonth() + 1
-      )
-        .toString()
-        .padStart(2, '0')}/${date.getUTCFullYear()}`;
-      this.telegramService
-        .postChannelMessage(
-          `${dateText} - ${workoutGroup.name}`,
-          user.telegramId,
-        )
-        .catch((err) => {
-          this.logger.error(
-            `Failed to send telegram message for user ${userId}`,
-            err,
-          );
-        });
-    }
+    // Notify only after the data is saved, so nobody hears about a workout that was not stored.
+    this.alerts
+      .workoutDone(userId, createworkoutsDto.workoutGroupId)
+      .catch((err) => {
+        this.logger.error(
+          `Failed to send telegram alerts for user ${userId}`,
+          err,
+        );
+      });
 
     return session;
   }
