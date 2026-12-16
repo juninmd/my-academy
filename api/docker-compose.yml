@@ -1,7 +1,7 @@
 version: '3.8'
 services:
   db-test:
-    image: postgres:15
+    image: postgres:15-alpine
     environment:
       POSTGRES_USER: dummy
       POSTGRES_PASSWORD: dummy

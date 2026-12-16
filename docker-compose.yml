@@ -29,7 +29,11 @@ services:
       retries: 10
 
   api:
-    build: ./api
+    # `builder` keeps the devDependencies (prisma CLI) that the command below
+    # needs; the default target is the slimmer production image.
+    build:
+      context: ./api
+      target: builder
     # Local homologation only: mock identities, no real secrets.
     environment:
       # Mock auth is refused when NODE_ENV=production (the image default).
