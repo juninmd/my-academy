@@ -1,0 +1,4295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Scalar API Reference</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1" />
+    <style type="text/css">
+      /* Custom Theme */
+      
+      
+      /* basic theme */
+      :where(:root:not(:has([data-scalar-registered-theme]))) .light-mode {
+        --scalar-color-1: #1b1b1b;
+        --scalar-color-2: #707070;
+        --scalar-color-3: #8e8e8e;
+        --scalar-color-accent: #e0234d;
+        --scalar-background-1: #fff;
+        --scalar-background-2: #f6f6f6;
+        --scalar-background-3: #e7e7e7;
+        --scalar-background-accent: #8ab4f81f;
+        --scalar-border-color: rgba(0, 0, 0, 0.1);
+      }
+      :where(:root:not(:has([data-scalar-registered-theme]))) .dark-mode {
+        --scalar-color-1: rgba(255, 255, 255, 1);
+        --scalar-color-2: #b2bac2;
+        --scalar-color-3: #6e748b;
+        --scalar-color-accent: #e0234d;
+        --scalar-background-1: #11131e;
+        --scalar-background-2: #1c2132;
+        --scalar-background-3: #2f354a;
+        --scalar-background-accent: #8ab4f81f;
+        --scalar-border-color: rgba(255, 255, 255, 0.1);
+      }
+      /* Document Sidebar */
+      :where(:root:not(:has([data-scalar-registered-theme]))) .light-mode .t-doc__sidebar,
+      :where(:root:not(:has([data-scalar-registered-theme]))) .dark-mode .t-doc__sidebar {
+        --scalar-sidebar-background-1: var(--scalar-background-1);
+        --scalar-sidebar-item-hover-color: currentColor;
+        --scalar-sidebar-item-hover-background: var(--scalar-background-2);
+        --scalar-sidebar-item-active-background: var(--scalar-background-3);
+        --scalar-sidebar-border-color: var(--scalar-border-color);
+        --scalar-sidebar-color-1: var(--scalar-color-1);
+        --scalar-sidebar-color-2: var(--scalar-color-2);
+        --scalar-sidebar-color-active: var(--scalar-color-1);
+        --scalar-sidebar-search-background: var(--scalar-background-2);
+        --scalar-sidebar-search-border-color: var(--scalar-background-2);
+        --scalar-sidebar-search-color: var(--scalar-color-3);
+      }
+      
+      /* advanced */
+      :where(:root:not(:has([data-scalar-registered-theme]))) .light-mode {
+        --scalar-button-1: rgb(49 53 56);
+        --scalar-button-1-color: #fff;
+        --scalar-button-1-hover: rgb(28 31 33);
+        --scalar-color-green: #069061;
+        --scalar-color-red: #ef0006;
+        --scalar-color-yellow: #edbe20;
+        --scalar-color-blue: #0072bd;
+        --scalar-color-orange: #fb892c;
+        --scalar-color-purple: #5203d1;
+        --scalar-scrollbar-color: rgba(0, 0, 0, 0.18);
+        --scalar-scrollbar-color-active: rgba(0, 0, 0, 0.36);
+      }
+      :where(:root:not(:has([data-scalar-registered-theme]))) .dark-mode {
+        --scalar-button-1: #f6f6f6;
+        --scalar-button-1-color: #000;
+        --scalar-button-1-hover: #e7e7e7;
+        --scalar-color-green: #30beb0;
+        --scalar-color-red: #e91e63;
+        --scalar-color-yellow: #ffc90d;
+        --scalar-color-blue: #2cb6f6;
+        --scalar-color-orange: #ff5656;
+        --scalar-color-purple: #6223e0;
+        --scalar-scrollbar-color: rgba(255, 255, 255, 0.24);
+        --scalar-scrollbar-color-active: rgba(255, 255, 255, 0.48);
+      }
+      
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- Load the Scalar API Reference -->
+    <script type="module">
+      import { createApiReference } from 'https://cdn.jsdelivr.net/npm/@scalar/api-reference/esm.js'
+
+      createApiReference('#app', {
+        "_integration": "nestjs",
+        "spec": {
+          "content": {
+            "openapi": "3.0.0",
+            "paths": {
+              "/api": {
+                "get": {
+                  "operationId": "AppController_getHello",
+                  "parameters": [],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "App"
+                  ]
+                }
+              },
+              "/api/exercises": {
+                "post": {
+                  "operationId": "ExercisesController_create",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateExerciseDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": "The exercise has been successfully created.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/Exercise"
+                          }
+                        }
+                      }
+                    },
+                    "400": {
+                      "description": "Bad Request."
+                    }
+                  },
+                  "summary": "Create a new exercise",
+                  "tags": [
+                    "Exercises"
+                  ]
+                },
+                "get": {
+                  "operationId": "ExercisesController_findAll",
+                  "parameters": [],
+                  "responses": {
+                    "200": {
+                      "description": "Return all exercises.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/components/schemas/Exercise"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "summary": "List all exercises",
+                  "tags": [
+                    "Exercises"
+                  ]
+                }
+              },
+              "/api/exercises/{id}": {
+                "get": {
+                  "operationId": "ExercisesController_findOne",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Return the exercise.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/Exercise"
+                          }
+                        }
+                      }
+                    },
+                    "404": {
+                      "description": "Exercise not found."
+                    }
+                  },
+                  "summary": "Get an exercise by id",
+                  "tags": [
+                    "Exercises"
+                  ]
+                },
+                "patch": {
+                  "operationId": "ExercisesController_update",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdateExerciseDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": "The exercise has been successfully updated.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/Exercise"
+                          }
+                        }
+                      }
+                    },
+                    "404": {
+                      "description": "Exercise not found."
+                    }
+                  },
+                  "summary": "Update an exercise",
+                  "tags": [
+                    "Exercises"
+                  ]
+                },
+                "delete": {
+                  "operationId": "ExercisesController_remove",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "The exercise has been successfully deleted.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/Exercise"
+                          }
+                        }
+                      }
+                    },
+                    "404": {
+                      "description": "Exercise not found."
+                    }
+                  },
+                  "summary": "Delete an exercise",
+                  "tags": [
+                    "Exercises"
+                  ]
+                }
+              },
+              "/api/workouts-series": {
+                "post": {
+                  "operationId": "WorkoutsSeriesController_create",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateWorkoutsSeriesDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": "The workout series has been successfully created."
+                    }
+                  },
+                  "summary": "Create a new workout series",
+                  "tags": [
+                    "Workouts Series"
+                  ]
+                },
+                "get": {
+                  "operationId": "WorkoutsSeriesController_findAll",
+                  "parameters": [
+                    {
+                      "name": "workoutId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Return the workout series."
+                    }
+                  },
+                  "summary": "List workout series of a workout",
+                  "tags": [
+                    "Workouts Series"
+                  ]
+                }
+              },
+              "/api/workouts-series/{id}": {
+                "get": {
+                  "operationId": "WorkoutsSeriesController_findOne",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Return the workout series."
+                    },
+                    "404": {
+                      "description": "Workout series not found."
+                    }
+                  },
+                  "summary": "Get a workout series by id",
+                  "tags": [
+                    "Workouts Series"
+                  ]
+                },
+                "patch": {
+                  "operationId": "WorkoutsSeriesController_update",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdateWorkoutsSeriesDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": "The workout series has been successfully updated."
+                    },
+                    "404": {
+                      "description": "Workout series not found."
+                    }
+                  },
+                  "summary": "Update a workout series",
+                  "tags": [
+                    "Workouts Series"
+                  ]
+                },
+                "delete": {
+                  "operationId": "WorkoutsSeriesController_remove",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "The workout series has been successfully deleted."
+                    },
+                    "404": {
+                      "description": "Workout series not found."
+                    }
+                  },
+                  "summary": "Delete a workout series",
+                  "tags": [
+                    "Workouts Series"
+                  ]
+                }
+              },
+              "/api/methods": {
+                "post": {
+                  "operationId": "MethodsController_create",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateMethodDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": "The method has been successfully created."
+                    },
+                    "400": {
+                      "description": "Bad Request."
+                    }
+                  },
+                  "summary": "Create a new method",
+                  "tags": [
+                    "Methods"
+                  ]
+                },
+                "get": {
+                  "operationId": "MethodsController_findAll",
+                  "parameters": [],
+                  "responses": {
+                    "200": {
+                      "description": "Return all methods."
+                    }
+                  },
+                  "summary": "List all methods",
+                  "tags": [
+                    "Methods"
+                  ]
+                }
+              },
+              "/api/methods/{id}": {
+                "get": {
+                  "operationId": "MethodsController_findOne",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Return the method."
+                    },
+                    "404": {
+                      "description": "Method not found."
+                    }
+                  },
+                  "summary": "Get a method by id",
+                  "tags": [
+                    "Methods"
+                  ]
+                },
+                "patch": {
+                  "operationId": "MethodsController_update",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdateMethodDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": "The method has been successfully updated."
+                    },
+                    "404": {
+                      "description": "Method not found."
+                    }
+                  },
+                  "summary": "Update a method",
+                  "tags": [
+                    "Methods"
+                  ]
+                },
+                "delete": {
+                  "operationId": "MethodsController_remove",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "The method has been successfully deleted."
+                    },
+                    "404": {
+                      "description": "Method not found."
+                    }
+                  },
+                  "summary": "Delete a method",
+                  "tags": [
+                    "Methods"
+                  ]
+                }
+              },
+              "/api/personals": {
+                "post": {
+                  "operationId": "PersonalsController_create",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreatePersonalDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Personals"
+                  ]
+                },
+                "get": {
+                  "operationId": "PersonalsController_findAll",
+                  "parameters": [
+                    {
+                      "name": "personalUserId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Personals"
+                  ]
+                }
+              },
+              "/api/personals/{id}/students": {
+                "get": {
+                  "operationId": "PersonalsController_findOne",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Personals"
+                  ]
+                }
+              },
+              "/api/personals/{id}": {
+                "patch": {
+                  "operationId": "PersonalsController_update",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdatePersonalDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Personals"
+                  ]
+                },
+                "delete": {
+                  "operationId": "PersonalsController_remove",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Personals"
+                  ]
+                }
+              },
+              "/api/users": {
+                "post": {
+                  "operationId": "UsersController_create",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateUserDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": "The user has been successfully created.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/User"
+                          }
+                        }
+                      }
+                    },
+                    "400": {
+                      "description": "Bad Request."
+                    }
+                  },
+                  "summary": "Create a new user",
+                  "tags": [
+                    "Users"
+                  ]
+                },
+                "get": {
+                  "operationId": "UsersController_findAll",
+                  "parameters": [
+                    {
+                      "name": "email",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Return all users.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/components/schemas/User"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "summary": "List all users",
+                  "tags": [
+                    "Users"
+                  ]
+                }
+              },
+              "/api/users/{id}": {
+                "get": {
+                  "operationId": "UsersController_findOne",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Return the user.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/User"
+                          }
+                        }
+                      }
+                    },
+                    "404": {
+                      "description": "User not found."
+                    }
+                  },
+                  "summary": "Get a user by id",
+                  "tags": [
+                    "Users"
+                  ]
+                },
+                "patch": {
+                  "operationId": "UsersController_update",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdateUserDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": "The user has been successfully updated.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/User"
+                          }
+                        }
+                      }
+                    },
+                    "404": {
+                      "description": "User not found."
+                    }
+                  },
+                  "summary": "Update a user",
+                  "tags": [
+                    "Users"
+                  ]
+                },
+                "delete": {
+                  "operationId": "UsersController_remove",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "The user has been successfully deleted.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/User"
+                          }
+                        }
+                      }
+                    },
+                    "404": {
+                      "description": "User not found."
+                    }
+                  },
+                  "summary": "Delete a user",
+                  "tags": [
+                    "Users"
+                  ]
+                }
+              },
+              "/api/invites": {
+                "post": {
+                  "operationId": "InvitesController_create",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateInviteDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Invites"
+                  ]
+                },
+                "get": {
+                  "operationId": "InvitesController_list",
+                  "parameters": [],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Invites"
+                  ]
+                }
+              },
+              "/api/workouts": {
+                "post": {
+                  "operationId": "WorkoutsController_create",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateWorkoutDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": "The workout has been successfully created.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/Workout"
+                          }
+                        }
+                      }
+                    },
+                    "400": {
+                      "description": "Bad Request."
+                    }
+                  },
+                  "summary": "Create a new workout",
+                  "tags": [
+                    "Workouts"
+                  ]
+                },
+                "get": {
+                  "operationId": "WorkoutsController_findAll",
+                  "parameters": [
+                    {
+                      "name": "workoutsGroupsId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Return the workouts of the given group.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/components/schemas/Workout"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "summary": "List all workouts of a workout group",
+                  "tags": [
+                    "Workouts"
+                  ]
+                }
+              },
+              "/api/workouts/{id}": {
+                "get": {
+                  "operationId": "WorkoutsController_findOne",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Return the workout.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/Workout"
+                          }
+                        }
+                      }
+                    },
+                    "404": {
+                      "description": "Workout not found."
+                    }
+                  },
+                  "summary": "Get a workout by id",
+                  "tags": [
+                    "Workouts"
+                  ]
+                },
+                "patch": {
+                  "operationId": "WorkoutsController_update",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdateWorkoutDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": "The workout has been successfully updated.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/Workout"
+                          }
+                        }
+                      }
+                    },
+                    "404": {
+                      "description": "Workout not found."
+                    }
+                  },
+                  "summary": "Update a workout",
+                  "tags": [
+                    "Workouts"
+                  ]
+                },
+                "delete": {
+                  "operationId": "WorkoutsController_remove",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "The workout has been successfully deleted.",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/Workout"
+                          }
+                        }
+                      }
+                    },
+                    "404": {
+                      "description": "Workout not found."
+                    }
+                  },
+                  "summary": "Delete a workout",
+                  "tags": [
+                    "Workouts"
+                  ]
+                }
+              },
+              "/api/workouts-sessions": {
+                "post": {
+                  "operationId": "WorkoutsSessionsController_create",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateWorkoutsSessionsDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "WorkoutsSessions"
+                  ]
+                }
+              },
+              "/api/workouts-sessions/{idUser}": {
+                "get": {
+                  "operationId": "WorkoutsSessionsController_findAll",
+                  "parameters": [
+                    {
+                      "name": "idUser",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "name": "year",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "name": "month",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "WorkoutsSessions"
+                  ]
+                }
+              },
+              "/api/workouts-sessions/{idUser}/summary": {
+                "get": {
+                  "operationId": "WorkoutsSessionsController_findSummary",
+                  "parameters": [
+                    {
+                      "name": "idUser",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "WorkoutsSessions"
+                  ]
+                }
+              },
+              "/api/workouts-sessions/single/{id}": {
+                "get": {
+                  "operationId": "WorkoutsSessionsController_findOne",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "WorkoutsSessions"
+                  ]
+                }
+              },
+              "/api/workouts-sessions/{id}": {
+                "patch": {
+                  "operationId": "WorkoutsSessionsController_update",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdateWorkoutsSessionsDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "WorkoutsSessions"
+                  ]
+                },
+                "delete": {
+                  "operationId": "WorkoutsSessionsController_remove",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "WorkoutsSessions"
+                  ]
+                }
+              },
+              "/api/telegram/users/{userId}": {
+                "get": {
+                  "operationId": "TelegramController_settings",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "security": [
+                    {
+                      "bearer": []
+                    }
+                  ],
+                  "tags": [
+                    "telegram"
+                  ]
+                },
+                "patch": {
+                  "operationId": "TelegramController_update",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdateTelegramPreferencesDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "security": [
+                    {
+                      "bearer": []
+                    }
+                  ],
+                  "tags": [
+                    "telegram"
+                  ]
+                }
+              },
+              "/api/telegram/users/{userId}/link-code": {
+                "post": {
+                  "operationId": "TelegramController_createCode",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "security": [
+                    {
+                      "bearer": []
+                    }
+                  ],
+                  "tags": [
+                    "telegram"
+                  ]
+                }
+              },
+              "/api/telegram/users/{userId}/link": {
+                "delete": {
+                  "operationId": "TelegramController_unlink",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "security": [
+                    {
+                      "bearer": []
+                    }
+                  ],
+                  "tags": [
+                    "telegram"
+                  ]
+                }
+              },
+              "/api/workouts-groups": {
+                "post": {
+                  "operationId": "WorkoutsGroupsController_create",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateWorkoutsGroupDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "WorkoutsGroups"
+                  ]
+                }
+              },
+              "/api/workouts-groups/user/{userId}": {
+                "get": {
+                  "operationId": "WorkoutsGroupsController_findAll",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "WorkoutsGroups"
+                  ]
+                }
+              },
+              "/api/workouts-groups/{id}": {
+                "get": {
+                  "operationId": "WorkoutsGroupsController_findOne",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "WorkoutsGroups"
+                  ]
+                },
+                "put": {
+                  "operationId": "WorkoutsGroupsController_update",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdateWorkoutsGroupDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "WorkoutsGroups"
+                  ]
+                },
+                "delete": {
+                  "operationId": "WorkoutsGroupsController_remove",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "WorkoutsGroups"
+                  ]
+                }
+              },
+              "/api/workouts-groups/{id}/exercises": {
+                "get": {
+                  "operationId": "WorkoutsGroupsController_findOneExercises",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "WorkoutsGroups"
+                  ]
+                }
+              },
+              "/health": {
+                "get": {
+                  "operationId": "HealthController_findAll",
+                  "parameters": [],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Health"
+                  ]
+                }
+              },
+              "/api/exercise-logs": {
+                "post": {
+                  "operationId": "ExerciseLogsController_create",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateExerciseLogDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Exercise Logs"
+                  ]
+                },
+                "get": {
+                  "operationId": "ExerciseLogsController_findAll",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "name": "exerciseId",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Exercise Logs"
+                  ]
+                }
+              },
+              "/api/progress/summary": {
+                "get": {
+                  "operationId": "ProgressController_summary",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "name": "days",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "minimum": 1,
+                        "maximum": 365,
+                        "default": 90,
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Progress"
+                  ]
+                }
+              },
+              "/api/progress/muscles": {
+                "get": {
+                  "operationId": "ProgressController_muscles",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "name": "days",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "minimum": 1,
+                        "maximum": 365,
+                        "default": 90,
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Progress"
+                  ]
+                }
+              },
+              "/api/progress/body-weight": {
+                "get": {
+                  "operationId": "ProgressController_bodyWeight",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Progress"
+                  ]
+                }
+              },
+              "/api/progress/exercises/{exerciseId}": {
+                "get": {
+                  "operationId": "ProgressController_exercise",
+                  "parameters": [
+                    {
+                      "name": "exerciseId",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Progress"
+                  ]
+                }
+              },
+              "/api/progress/exercises/{exerciseId}/relative": {
+                "get": {
+                  "operationId": "ProgressController_relative",
+                  "parameters": [
+                    {
+                      "name": "exerciseId",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Progress"
+                  ]
+                }
+              },
+              "/api/progress/exercises/{exerciseId}/suggestion": {
+                "get": {
+                  "operationId": "ProgressController_suggestion",
+                  "parameters": [
+                    {
+                      "name": "exerciseId",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "name": "strategy",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "default": "double",
+                        "type": "string",
+                        "enum": [
+                          "linear",
+                          "double",
+                          "triple"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "increment",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "default": 2.5,
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "minReps",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "default": 8,
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "maxReps",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "default": 12,
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "maxSets",
+                      "required": false,
+                      "in": "query",
+                      "description": "Triple progression: sets cap",
+                      "schema": {
+                        "default": 5,
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Progress"
+                  ]
+                }
+              },
+              "/api/plates": {
+                "get": {
+                  "operationId": "PlatesController_calculate",
+                  "parameters": [
+                    {
+                      "name": "target",
+                      "required": true,
+                      "in": "query",
+                      "description": "Total weight to load (kg)",
+                      "schema": {
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "bar",
+                      "required": false,
+                      "in": "query",
+                      "description": "Bar weight (kg)",
+                      "schema": {
+                        "default": 20,
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "plates",
+                      "required": false,
+                      "in": "query",
+                      "description": "Comma-separated plate sizes you own, e.g. 20,10,5,2.5",
+                      "schema": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Plates"
+                  ]
+                }
+              },
+              "/api/starter-plans": {
+                "get": {
+                  "operationId": "StarterPlansController_list",
+                  "parameters": [],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Starter Plans"
+                  ]
+                }
+              },
+              "/api/starter-plans/{key}/apply": {
+                "post": {
+                  "operationId": "StarterPlansController_apply",
+                  "parameters": [
+                    {
+                      "name": "key",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/ApplyStarterPlanDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Starter Plans"
+                  ]
+                }
+              },
+              "/api/export/json": {
+                "get": {
+                  "operationId": "ExportController_json",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Export"
+                  ]
+                }
+              },
+              "/api/export/csv": {
+                "get": {
+                  "operationId": "ExportController_csv",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Export"
+                  ]
+                }
+              },
+              "/api/favorites": {
+                "get": {
+                  "operationId": "FavoritesController_list",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Favorites"
+                  ]
+                },
+                "post": {
+                  "operationId": "FavoritesController_add",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/AddFavoriteDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Favorites"
+                  ]
+                }
+              },
+              "/api/favorites/{exerciseId}": {
+                "delete": {
+                  "operationId": "FavoritesController_remove",
+                  "parameters": [
+                    {
+                      "name": "exerciseId",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Favorites"
+                  ]
+                }
+              },
+              "/api/imports/csv": {
+                "post": {
+                  "operationId": "ImportsController_csv",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/ImportCsvDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Imports"
+                  ]
+                }
+              },
+              "/api/imports/json": {
+                "post": {
+                  "operationId": "ImportsController_json",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/ImportJsonDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Imports"
+                  ]
+                }
+              },
+              "/api/imports/hevy": {
+                "post": {
+                  "operationId": "ImportsController_hevy",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/ImportHevyDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Imports"
+                  ]
+                }
+              },
+              "/api/imports/body-weight": {
+                "post": {
+                  "operationId": "ImportsController_bodyWeight",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/ImportBodyWeightDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Imports"
+                  ]
+                }
+              },
+              "/api/coach/advice": {
+                "post": {
+                  "operationId": "CoachController_advice",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/AdviceDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Coach"
+                  ]
+                }
+              },
+              "/api/rotation/next": {
+                "get": {
+                  "operationId": "RotationController_next",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Rotation"
+                  ]
+                }
+              },
+              "/api/body-weight": {
+                "get": {
+                  "operationId": "BodyWeightController_list",
+                  "parameters": [
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Body Weight"
+                  ]
+                },
+                "post": {
+                  "operationId": "BodyWeightController_upsert",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateBodyWeightDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Body Weight"
+                  ]
+                }
+              },
+              "/api/body-weight/{id}": {
+                "delete": {
+                  "operationId": "BodyWeightController_remove",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "userId",
+                      "required": true,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Body Weight"
+                  ]
+                }
+              },
+              "/api/assessments": {
+                "post": {
+                  "operationId": "AssessmentsController_create",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateAssessmentDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "security": [
+                    {
+                      "bearer": []
+                    }
+                  ],
+                  "tags": [
+                    "assessments"
+                  ]
+                },
+                "get": {
+                  "operationId": "AssessmentsController_findAll",
+                  "parameters": [
+                    {
+                      "name": "studentId",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "name": "personalId",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "security": [
+                    {
+                      "bearer": []
+                    }
+                  ],
+                  "tags": [
+                    "assessments"
+                  ]
+                }
+              },
+              "/api/assessments/{id}": {
+                "get": {
+                  "operationId": "AssessmentsController_findOne",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "security": [
+                    {
+                      "bearer": []
+                    }
+                  ],
+                  "tags": [
+                    "assessments"
+                  ]
+                },
+                "patch": {
+                  "operationId": "AssessmentsController_update",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdateAssessmentDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "security": [
+                    {
+                      "bearer": []
+                    }
+                  ],
+                  "tags": [
+                    "assessments"
+                  ]
+                },
+                "delete": {
+                  "operationId": "AssessmentsController_remove",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "security": [
+                    {
+                      "bearer": []
+                    }
+                  ],
+                  "tags": [
+                    "assessments"
+                  ]
+                }
+              },
+              "/api/gyms": {
+                "post": {
+                  "operationId": "GymsController_create",
+                  "parameters": [],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateGymDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "summary": "Create a gym owned by the current user (OWNER)",
+                  "tags": [
+                    "Gyms"
+                  ]
+                },
+                "get": {
+                  "operationId": "GymsController_findAll",
+                  "parameters": [
+                    {
+                      "name": "skip",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "default": 0,
+                        "type": "object"
+                      }
+                    },
+                    {
+                      "name": "take",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "maximum": 100,
+                        "default": 20,
+                        "type": "object"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "summary": "List gyms with their plans (paginated)",
+                  "tags": [
+                    "Gyms"
+                  ]
+                }
+              },
+              "/api/gyms/mine": {
+                "get": {
+                  "operationId": "GymsController_findMine",
+                  "parameters": [],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "summary": "Gyms owned by the current user",
+                  "tags": [
+                    "Gyms"
+                  ]
+                }
+              },
+              "/api/gyms/subscriptions/me": {
+                "get": {
+                  "operationId": "GymsController_findMySubscriptions",
+                  "parameters": [],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "summary": "Current user gym memberships and payments",
+                  "tags": [
+                    "Gyms"
+                  ]
+                }
+              },
+              "/api/gyms/{id}": {
+                "patch": {
+                  "operationId": "GymsController_update",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdateGymDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Gyms"
+                  ]
+                }
+              },
+              "/api/gyms/{id}/dashboard": {
+                "get": {
+                  "operationId": "GymsController_dashboard",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "summary": "Owner KPIs: members, pending/overdue, revenue",
+                  "tags": [
+                    "Gyms"
+                  ]
+                }
+              },
+              "/api/gyms/{id}/plans": {
+                "get": {
+                  "operationId": "GymsController_findPlans",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Gyms"
+                  ]
+                },
+                "post": {
+                  "operationId": "GymsController_createPlan",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreatePlanDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Gyms"
+                  ]
+                }
+              },
+              "/api/gyms/{id}/plans/{planId}": {
+                "patch": {
+                  "operationId": "GymsController_updatePlan",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "planId",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdatePlanDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Gyms"
+                  ]
+                }
+              },
+              "/api/gyms/{id}/subscriptions": {
+                "get": {
+                  "operationId": "GymsController_findSubscriptions",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "skip",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "default": 0,
+                        "type": "object"
+                      }
+                    },
+                    {
+                      "name": "take",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "maximum": 100,
+                        "default": 20,
+                        "type": "object"
+                      }
+                    },
+                    {
+                      "name": "status",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "type": "string",
+                        "enum": [
+                          "ACTIVE",
+                          "INACTIVE",
+                          "CANCELLED",
+                          "EXPIRED"
+                        ]
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Gyms"
+                  ]
+                },
+                "post": {
+                  "operationId": "GymsController_subscribe",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/CreateSubscriptionDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "201": {
+                      "description": ""
+                    }
+                  },
+                  "summary": "Enroll a registered user by email on a plan",
+                  "tags": [
+                    "Gyms"
+                  ]
+                }
+              },
+              "/api/gyms/{id}/subscriptions/{subscriptionId}": {
+                "patch": {
+                  "operationId": "GymsController_updateSubscription",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "subscriptionId",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdateSubscriptionDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Gyms"
+                  ]
+                }
+              },
+              "/api/gyms/{id}/payments": {
+                "get": {
+                  "operationId": "GymsController_findPayments",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "skip",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "default": 0,
+                        "type": "object"
+                      }
+                    },
+                    {
+                      "name": "take",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "maximum": 100,
+                        "default": 20,
+                        "type": "object"
+                      }
+                    },
+                    {
+                      "name": "status",
+                      "required": false,
+                      "in": "query",
+                      "schema": {
+                        "type": "string",
+                        "enum": [
+                          "PENDING",
+                          "PAID",
+                          "OVERDUE",
+                          "CANCELLED"
+                        ]
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Gyms"
+                  ]
+                }
+              },
+              "/api/gyms/{id}/payments/{paymentId}": {
+                "patch": {
+                  "operationId": "GymsController_updatePayment",
+                  "parameters": [
+                    {
+                      "name": "id",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    },
+                    {
+                      "name": "paymentId",
+                      "required": true,
+                      "in": "path",
+                      "schema": {
+                        "type": "number"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/UpdatePaymentDto"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": ""
+                    }
+                  },
+                  "tags": [
+                    "Gyms"
+                  ]
+                }
+              }
+            },
+            "info": {
+              "title": "my-academy-api",
+              "description": "A Academia fácil",
+              "version": "0.0.1",
+              "contact": {}
+            },
+            "tags": [],
+            "servers": [],
+            "components": {
+              "securitySchemes": {
+                "bearer": {
+                  "scheme": "bearer",
+                  "bearerFormat": "JWT",
+                  "type": "http"
+                }
+              },
+              "schemas": {
+                "CreateExerciseDto": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Name of the exercise",
+                      "example": "Bench Press"
+                    },
+                    "image": {
+                      "type": "string",
+                      "description": "Illustrative image URL",
+                      "example": "https://example.com/bench_press.jpg"
+                    },
+                    "tips": {
+                      "type": "string",
+                      "description": "Execution tips",
+                      "example": "Keep your back flat."
+                    },
+                    "mistakes": {
+                      "type": "string",
+                      "description": "Common mistakes",
+                      "example": "Arching your back too much."
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "Description of the exercise",
+                      "example": "A push exercise targeting the chest."
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "STRENGTH",
+                        "CARDIO"
+                      ],
+                      "description": "Type of exercise (STRENGTH, CARDIO)",
+                      "example": "STRENGTH"
+                    },
+                    "muscles": {
+                      "type": "array",
+                      "description": "Worked muscles; the first one is the primary muscle",
+                      "example": [
+                        "chest",
+                        "triceps"
+                      ],
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "chest",
+                          "back",
+                          "traps",
+                          "shoulders",
+                          "biceps",
+                          "triceps",
+                          "forearms",
+                          "abs",
+                          "lower_back",
+                          "glutes",
+                          "quads",
+                          "hamstrings",
+                          "adductors",
+                          "calves"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "image",
+                    "tips",
+                    "mistakes"
+                  ]
+                },
+                "WorkoutSeries": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "The unique identifier of the series"
+                    },
+                    "workoutId": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "The ID of the parent workout"
+                    },
+                    "repetitions": {
+                      "type": "number",
+                      "example": 15,
+                      "description": "Number of repetitions"
+                    },
+                    "weight": {
+                      "type": "number",
+                      "example": 10,
+                      "description": "Weight in kg",
+                      "nullable": true
+                    },
+                    "rest": {
+                      "type": "number",
+                      "example": 60,
+                      "description": "Rest time in seconds",
+                      "nullable": true
+                    },
+                    "time": {
+                      "type": "number",
+                      "example": 60,
+                      "description": "Time in seconds (for cardio)",
+                      "nullable": true
+                    },
+                    "distance": {
+                      "type": "number",
+                      "example": 5.2,
+                      "description": "Distance in km (for cardio)",
+                      "nullable": true
+                    },
+                    "speed": {
+                      "type": "number",
+                      "example": 10.5,
+                      "description": "Speed in km/h or pace",
+                      "nullable": true
+                    },
+                    "createdAt": {
+                      "format": "date-time",
+                      "type": "string",
+                      "example": "2023-01-01T00:00:00.000Z",
+                      "description": "Creation date"
+                    },
+                    "updatedAt": {
+                      "format": "date-time",
+                      "type": "string",
+                      "example": "2023-01-01T00:00:00.000Z",
+                      "description": "Last update date"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "workoutId",
+                    "repetitions",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "Workout": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "The unique identifier of the workout"
+                    },
+                    "exerciseId": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "The ID of the exercise"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "3 sets of 10 reps",
+                      "description": "Description or notes for the workout"
+                    },
+                    "workoutsGroupsId": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "The ID of the workout group"
+                    },
+                    "methodId": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "The ID of the method",
+                      "nullable": true
+                    },
+                    "createdAt": {
+                      "format": "date-time",
+                      "type": "string",
+                      "example": "2023-01-01T00:00:00.000Z",
+                      "description": "Creation date"
+                    },
+                    "updatedAt": {
+                      "format": "date-time",
+                      "type": "string",
+                      "example": "2023-01-01T00:00:00.000Z",
+                      "description": "Last update date"
+                    },
+                    "workoutSeries": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/WorkoutSeries"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "exerciseId",
+                    "description",
+                    "workoutsGroupsId",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "Exercise": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "The unique identifier of the exercise"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Bench Press",
+                      "description": "Name of the exercise"
+                    },
+                    "image": {
+                      "type": "string",
+                      "example": "https://example.com/image.jpg",
+                      "description": "Illustrative image URL"
+                    },
+                    "tips": {
+                      "type": "string",
+                      "example": "Keep back straight",
+                      "description": "Execution tips"
+                    },
+                    "mistakes": {
+                      "type": "string",
+                      "example": "Arching back",
+                      "description": "Common mistakes"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "STRENGTH",
+                        "CARDIO"
+                      ],
+                      "example": "STRENGTH",
+                      "description": "Type of exercise"
+                    },
+                    "createdAt": {
+                      "format": "date-time",
+                      "type": "string",
+                      "example": "2023-01-01T00:00:00.000Z",
+                      "description": "Creation date"
+                    },
+                    "updatedAt": {
+                      "format": "date-time",
+                      "type": "string",
+                      "example": "2023-01-01T00:00:00.000Z",
+                      "description": "Last update date"
+                    },
+                    "workouts": {
+                      "description": "Related workouts",
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/Workout"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "image",
+                    "tips",
+                    "mistakes",
+                    "type",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "UpdateExerciseDto": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Name of the exercise",
+                      "example": "Bench Press"
+                    },
+                    "image": {
+                      "type": "string",
+                      "description": "Illustrative image URL",
+                      "example": "https://example.com/bench_press.jpg"
+                    },
+                    "tips": {
+                      "type": "string",
+                      "description": "Execution tips",
+                      "example": "Keep your back flat."
+                    },
+                    "mistakes": {
+                      "type": "string",
+                      "description": "Common mistakes",
+                      "example": "Arching your back too much."
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "Description of the exercise",
+                      "example": "A push exercise targeting the chest."
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "STRENGTH",
+                        "CARDIO"
+                      ],
+                      "description": "Type of exercise (STRENGTH, CARDIO)",
+                      "example": "STRENGTH"
+                    },
+                    "muscles": {
+                      "type": "array",
+                      "description": "Worked muscles; the first one is the primary muscle",
+                      "example": [
+                        "chest",
+                        "triceps"
+                      ],
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "chest",
+                          "back",
+                          "traps",
+                          "shoulders",
+                          "biceps",
+                          "triceps",
+                          "forearms",
+                          "abs",
+                          "lower_back",
+                          "glutes",
+                          "quads",
+                          "hamstrings",
+                          "adductors",
+                          "calves"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "CreateWorkoutsSeriesDto": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "ID of the series (optional for update)"
+                    },
+                    "workoutId": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "ID of the parent workout"
+                    },
+                    "weight": {
+                      "type": "number",
+                      "example": 15,
+                      "default": 10,
+                      "description": "Weight in kg"
+                    },
+                    "rest": {
+                      "type": "number",
+                      "example": 60,
+                      "default": 60,
+                      "description": "Rest time in seconds"
+                    },
+                    "repetitions": {
+                      "type": "number",
+                      "example": 12,
+                      "default": 15,
+                      "description": "Number of repetitions"
+                    },
+                    "time": {
+                      "type": "number",
+                      "example": 300,
+                      "description": "Time in seconds"
+                    },
+                    "distance": {
+                      "type": "number",
+                      "example": 5.5,
+                      "description": "Distance in km"
+                    },
+                    "speed": {
+                      "type": "number",
+                      "example": 10,
+                      "description": "Speed in km/h"
+                    }
+                  },
+                  "required": [
+                    "rest",
+                    "repetitions"
+                  ]
+                },
+                "UpdateWorkoutsSeriesDto": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "ID of the series (optional for update)"
+                    },
+                    "workoutId": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "ID of the parent workout"
+                    },
+                    "weight": {
+                      "type": "number",
+                      "example": 15,
+                      "default": 10,
+                      "description": "Weight in kg"
+                    },
+                    "rest": {
+                      "type": "number",
+                      "example": 60,
+                      "default": 60,
+                      "description": "Rest time in seconds"
+                    },
+                    "repetitions": {
+                      "type": "number",
+                      "example": 12,
+                      "default": 15,
+                      "description": "Number of repetitions"
+                    },
+                    "time": {
+                      "type": "number",
+                      "example": 300,
+                      "description": "Time in seconds"
+                    },
+                    "distance": {
+                      "type": "number",
+                      "example": 5.5,
+                      "description": "Distance in km"
+                    },
+                    "speed": {
+                      "type": "number",
+                      "example": 10,
+                      "description": "Speed in km/h"
+                    }
+                  }
+                },
+                "CreateMethodDto": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "description"
+                  ]
+                },
+                "UpdateMethodDto": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "CreatePersonalDto": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "personalUserId": {
+                      "type": "string"
+                    },
+                    "studentUserId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "personalUserId",
+                    "studentUserId"
+                  ]
+                },
+                "UpdatePersonalDto": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "personalUserId": {
+                      "type": "string"
+                    },
+                    "studentUserId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "CreateUserDto": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "auth0|123456",
+                      "description": "User ID from Auth provider"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "John Doe",
+                      "description": "User full name"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "john@example.com",
+                      "description": "User email"
+                    },
+                    "photoUrl": {
+                      "type": "string",
+                      "example": "https://example.com/photo.jpg",
+                      "description": "User profile photo URL"
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "STUDENT",
+                        "PERSONAL",
+                        "OWNER"
+                      ],
+                      "example": "STUDENT",
+                      "description": "User role; ADMIN is only granted directly in the database"
+                    },
+                    "inviteCode": {
+                      "type": "string",
+                      "description": "Invite code; required when REGISTRATION_INVITE_ONLY=true"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "email"
+                  ]
+                },
+                "WorkoutsGroup": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "The unique identifier of the workout group"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "Leg Day",
+                      "description": "Name of the workout group"
+                    },
+                    "image": {
+                      "type": "string",
+                      "example": "https://example.com/legs.jpg",
+                      "description": "Image URL"
+                    },
+                    "userId": {
+                      "type": "string",
+                      "example": "user-uuid",
+                      "description": "The ID of the user"
+                    },
+                    "assignedById": {
+                      "type": "string",
+                      "nullable": true,
+                      "example": "personal-uuid",
+                      "description": "Personal trainer who prescribed this plan, if any"
+                    },
+                    "assignedBy": {
+                      "type": "object",
+                      "nullable": true,
+                      "example": {
+                        "id": "personal-uuid",
+                        "name": "Carla"
+                      },
+                      "description": "Id and name of the personal trainer who prescribed it"
+                    },
+                    "createdAt": {
+                      "format": "date-time",
+                      "type": "string",
+                      "example": "2023-01-01T00:00:00.000Z",
+                      "description": "Creation date"
+                    },
+                    "updatedAt": {
+                      "format": "date-time",
+                      "type": "string",
+                      "example": "2023-01-01T00:00:00.000Z",
+                      "description": "Last update date"
+                    },
+                    "user": {
+                      "type": "object",
+                      "description": "The owner of the group"
+                    },
+                    "workouts": {
+                      "description": "Workouts in this group",
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/Workout"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "image",
+                    "userId",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "User": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "user-uuid",
+                      "description": "The unique identifier of the user"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "John Doe",
+                      "description": "Name of the user"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "john@example.com",
+                      "description": "Email of the user"
+                    },
+                    "photoUrl": {
+                      "type": "string",
+                      "example": "https://example.com/photo.jpg",
+                      "description": "Photo URL"
+                    },
+                    "onboardedAt": {
+                      "format": "date-time",
+                      "type": "string",
+                      "nullable": true,
+                      "description": "When the user finished the in-app onboarding"
+                    },
+                    "telegramId": {
+                      "type": "string",
+                      "example": "123456789",
+                      "description": "Telegram chat id, set only by the bot after the user sends a link code"
+                    },
+                    "createdAt": {
+                      "format": "date-time",
+                      "type": "string",
+                      "example": "2023-01-01T00:00:00.000Z",
+                      "description": "Creation date"
+                    },
+                    "updatedAt": {
+                      "format": "date-time",
+                      "type": "string",
+                      "example": "2023-01-01T00:00:00.000Z",
+                      "description": "Last update date"
+                    },
+                    "personals": {
+                      "description": "Personal trainer relations",
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "students": {
+                      "description": "Student relations",
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "workoutsGroups": {
+                      "description": "Workout groups",
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/WorkoutsGroup"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "email",
+                    "photoUrl",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                },
+                "UpdateUserDto": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "auth0|123456",
+                      "description": "User ID from Auth provider"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "John Doe",
+                      "description": "User full name"
+                    },
+                    "email": {
+                      "type": "string",
+                      "example": "john@example.com",
+                      "description": "User email"
+                    },
+                    "photoUrl": {
+                      "type": "string",
+                      "example": "https://example.com/photo.jpg",
+                      "description": "User profile photo URL"
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "STUDENT",
+                        "PERSONAL",
+                        "OWNER"
+                      ],
+                      "example": "STUDENT",
+                      "description": "User role; ADMIN is only granted directly in the database"
+                    },
+                    "inviteCode": {
+                      "type": "string",
+                      "description": "Invite code; required when REGISTRATION_INVITE_ONLY=true"
+                    },
+                    "onboarded": {
+                      "type": "boolean",
+                      "description": "Marks the in-app onboarding as finished"
+                    }
+                  }
+                },
+                "CreateInviteDto": {
+                  "type": "object",
+                  "properties": {
+                    "validityDays": {
+                      "type": "number",
+                      "default": 7,
+                      "minimum": 1,
+                      "maximum": 30
+                    }
+                  }
+                },
+                "CreateWorkoutSeriesNestedDto": {
+                  "type": "object",
+                  "properties": {
+                    "weight": {
+                      "type": "number",
+                      "example": 15,
+                      "default": 10,
+                      "description": "Weight in kg"
+                    },
+                    "rest": {
+                      "type": "number",
+                      "example": 60,
+                      "default": 60,
+                      "description": "Rest time in seconds"
+                    },
+                    "repetitions": {
+                      "type": "number",
+                      "example": 12,
+                      "default": 15,
+                      "description": "Number of repetitions"
+                    },
+                    "time": {
+                      "type": "number",
+                      "example": 300,
+                      "description": "Time in seconds"
+                    },
+                    "distance": {
+                      "type": "number",
+                      "example": 5.5,
+                      "description": "Distance in km"
+                    },
+                    "speed": {
+                      "type": "number",
+                      "example": 10,
+                      "description": "Speed in km/h"
+                    }
+                  },
+                  "required": [
+                    "rest",
+                    "repetitions"
+                  ]
+                },
+                "CreateWorkoutDto": {
+                  "type": "object",
+                  "properties": {
+                    "supersetGroup": {
+                      "type": "string",
+                      "example": "A",
+                      "description": "Superset label: consecutive exercises with the same label are done back to back"
+                    },
+                    "exerciseId": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "The ID of the exercise"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "Perform carefully",
+                      "description": "Optional description or notes"
+                    },
+                    "workoutsGroupsId": {
+                      "type": "number",
+                      "example": 10,
+                      "description": "The ID of the workout group"
+                    },
+                    "workoutSeries": {
+                      "description": "List of series for this workout",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CreateWorkoutSeriesNestedDto"
+                      }
+                    },
+                    "methodId": {
+                      "type": "number",
+                      "example": 2,
+                      "description": "The ID of the method used"
+                    }
+                  },
+                  "required": [
+                    "exerciseId",
+                    "workoutsGroupsId"
+                  ]
+                },
+                "UpdateWorkoutDto": {
+                  "type": "object",
+                  "properties": {
+                    "supersetGroup": {
+                      "type": "string",
+                      "example": "A",
+                      "description": "Superset label: consecutive exercises with the same label are done back to back"
+                    },
+                    "exerciseId": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "The ID of the exercise"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "Perform carefully",
+                      "description": "Optional description or notes"
+                    },
+                    "workoutsGroupsId": {
+                      "type": "number",
+                      "example": 10,
+                      "description": "The ID of the workout group"
+                    },
+                    "workoutSeries": {
+                      "description": "List of series for this workout",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CreateWorkoutSeriesNestedDto"
+                      }
+                    },
+                    "methodId": {
+                      "type": "number",
+                      "example": 2,
+                      "description": "The ID of the method used"
+                    }
+                  }
+                },
+                "WorkoutSessionSetItemDto": {
+                  "type": "object",
+                  "properties": {
+                    "reps": {
+                      "type": "number"
+                    },
+                    "weight": {
+                      "type": "number"
+                    },
+                    "rpe": {
+                      "type": "number"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "reps",
+                    "weight"
+                  ]
+                },
+                "WorkoutSessionItemDto": {
+                  "type": "object",
+                  "properties": {
+                    "exerciseId": {
+                      "type": "number"
+                    },
+                    "notes": {
+                      "type": "string"
+                    },
+                    "sets": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/WorkoutSessionSetItemDto"
+                      }
+                    }
+                  },
+                  "required": [
+                    "exerciseId"
+                  ]
+                },
+                "CreateWorkoutsSessionsDto": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "workoutGroupId": {
+                      "type": "number",
+                      "description": "Treino"
+                    },
+                    "date": {
+                      "format": "date-time",
+                      "type": "string",
+                      "default": "2026-12-16T11:26:40.025Z"
+                    },
+                    "workouts": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/WorkoutSessionItemDto"
+                      }
+                    }
+                  },
+                  "required": [
+                    "workoutGroupId",
+                    "date"
+                  ]
+                },
+                "UpdateWorkoutsSessionsDto": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "workoutGroupId": {
+                      "type": "number",
+                      "description": "Treino"
+                    },
+                    "date": {
+                      "format": "date-time",
+                      "type": "string",
+                      "default": "2026-12-16T11:26:40.025Z"
+                    },
+                    "workouts": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/WorkoutSessionItemDto"
+                      }
+                    }
+                  },
+                  "required": [
+                    "workoutGroupId",
+                    "date"
+                  ]
+                },
+                "UpdateTelegramPreferencesDto": {
+                  "type": "object",
+                  "properties": {
+                    "notifyStudentWorkouts": {
+                      "type": "boolean",
+                      "description": "A student finished a workout"
+                    },
+                    "notifyInactiveStudents": {
+                      "type": "boolean",
+                      "description": "A student has not trained for 5+ days"
+                    },
+                    "notifyOverduePayments": {
+                      "type": "boolean",
+                      "description": "A gym membership payment is overdue"
+                    }
+                  }
+                },
+                "CreateWorkoutNestedDto": {
+                  "type": "object",
+                  "properties": {
+                    "supersetGroup": {
+                      "type": "string",
+                      "example": "A",
+                      "description": "Superset label: consecutive exercises with the same label are done back to back"
+                    },
+                    "exerciseId": {
+                      "type": "number",
+                      "example": 1,
+                      "description": "The ID of the exercise"
+                    },
+                    "description": {
+                      "type": "string",
+                      "example": "Perform carefully",
+                      "description": "Optional description or notes"
+                    },
+                    "workoutSeries": {
+                      "description": "List of series for this workout",
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CreateWorkoutSeriesNestedDto"
+                      }
+                    },
+                    "methodId": {
+                      "type": "number",
+                      "example": 2,
+                      "description": "The ID of the method used"
+                    }
+                  },
+                  "required": [
+                    "exerciseId"
+                  ]
+                },
+                "CreateWorkoutsGroupDto": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Treino"
+                    },
+                    "image": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "workouts": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CreateWorkoutNestedDto"
+                      }
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "userId"
+                  ]
+                },
+                "UpdateWorkoutsGroupDto": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Treino"
+                    },
+                    "image": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "workouts": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CreateWorkoutNestedDto"
+                      }
+                    }
+                  }
+                },
+                "CreateSetLogDto": {
+                  "type": "object",
+                  "properties": {
+                    "reps": {
+                      "type": "number"
+                    },
+                    "weight": {
+                      "type": "number"
+                    },
+                    "rpe": {
+                      "type": "number"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "warmup",
+                        "dropset",
+                        "failure",
+                        "restpause"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "reps",
+                    "weight"
+                  ]
+                },
+                "CreateExerciseLogDto": {
+                  "type": "object",
+                  "properties": {
+                    "userId": {
+                      "type": "string"
+                    },
+                    "exerciseId": {
+                      "type": "number"
+                    },
+                    "date": {
+                      "type": "string"
+                    },
+                    "notes": {
+                      "type": "string"
+                    },
+                    "sets": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CreateSetLogDto"
+                      }
+                    }
+                  },
+                  "required": [
+                    "userId",
+                    "exerciseId",
+                    "date",
+                    "sets"
+                  ]
+                },
+                "ApplyStarterPlanDto": {
+                  "type": "object",
+                  "properties": {
+                    "userId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "userId"
+                  ]
+                },
+                "AddFavoriteDto": {
+                  "type": "object",
+                  "properties": {
+                    "userId": {
+                      "type": "string"
+                    },
+                    "exerciseId": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "userId",
+                    "exerciseId"
+                  ]
+                },
+                "ImportCsvDto": {
+                  "type": "object",
+                  "properties": {
+                    "userId": {
+                      "type": "string"
+                    },
+                    "csv": {
+                      "type": "string",
+                      "description": "CSV text, first line is the header"
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "kg",
+                        "lb"
+                      ],
+                      "default": "kg"
+                    }
+                  },
+                  "required": [
+                    "userId",
+                    "csv"
+                  ]
+                },
+                "ImportJsonDto": {
+                  "type": "object",
+                  "properties": {
+                    "userId": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "The file GET /export/json returned"
+                    }
+                  },
+                  "required": [
+                    "userId",
+                    "data"
+                  ]
+                },
+                "ImportHevyDto": {
+                  "type": "object",
+                  "properties": {
+                    "userId": {
+                      "type": "string"
+                    },
+                    "apiKey": {
+                      "type": "string",
+                      "description": "Hevy Pro API key; used for this request only, never stored"
+                    }
+                  },
+                  "required": [
+                    "userId",
+                    "apiKey"
+                  ]
+                },
+                "ImportBodyWeightDto": {
+                  "type": "object",
+                  "properties": {
+                    "userId": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "string",
+                      "description": "Apple Health export.xml text, or a CSV with a date and a weight column"
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "kg",
+                        "lb"
+                      ],
+                      "default": "kg"
+                    }
+                  },
+                  "required": [
+                    "userId",
+                    "data"
+                  ]
+                },
+                "AdviceDto": {
+                  "type": "object",
+                  "properties": {
+                    "userId": {
+                      "type": "string"
+                    },
+                    "days": {
+                      "type": "number",
+                      "default": 30,
+                      "minimum": 7,
+                      "maximum": 90
+                    }
+                  },
+                  "required": [
+                    "userId"
+                  ]
+                },
+                "CreateBodyWeightDto": {
+                  "type": "object",
+                  "properties": {
+                    "userId": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string",
+                      "example": "2026-10-31",
+                      "description": "Calendar day of the weigh-in"
+                    },
+                    "weight": {
+                      "type": "number",
+                      "example": 80.4,
+                      "description": "Body weight in kilograms"
+                    }
+                  },
+                  "required": [
+                    "userId",
+                    "date",
+                    "weight"
+                  ]
+                },
+                "CreateAssessmentDto": {
+                  "type": "object",
+                  "properties": {
+                    "studentId": {
+                      "type": "string",
+                      "example": "student-id"
+                    },
+                    "personalId": {
+                      "type": "string",
+                      "example": "personal-id"
+                    },
+                    "weight": {
+                      "type": "number",
+                      "example": 80.5
+                    },
+                    "height": {
+                      "type": "number",
+                      "example": 1.8
+                    },
+                    "imc": {
+                      "type": "number"
+                    },
+                    "fatPercentage": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "studentId",
+                    "personalId",
+                    "weight",
+                    "height"
+                  ]
+                },
+                "UpdateAssessmentDto": {
+                  "type": "object",
+                  "properties": {
+                    "studentId": {
+                      "type": "string",
+                      "example": "student-id"
+                    },
+                    "personalId": {
+                      "type": "string",
+                      "example": "personal-id"
+                    },
+                    "weight": {
+                      "type": "number",
+                      "example": 80.5
+                    },
+                    "height": {
+                      "type": "number",
+                      "example": 1.8
+                    },
+                    "imc": {
+                      "type": "number"
+                    },
+                    "fatPercentage": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "CreateGymDto": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "Iron Gym"
+                    },
+                    "address": {
+                      "type": "string",
+                      "example": "123 Main St"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                },
+                "UpdateGymDto": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "Iron Gym"
+                    },
+                    "address": {
+                      "type": "string",
+                      "example": "123 Main St"
+                    }
+                  }
+                },
+                "CreatePlanDto": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "Monthly"
+                    },
+                    "price": {
+                      "type": "number",
+                      "example": 99.9
+                    },
+                    "durationMonths": {
+                      "type": "number",
+                      "example": 1
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "price",
+                    "durationMonths"
+                  ]
+                },
+                "UpdatePlanDto": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "Monthly"
+                    },
+                    "price": {
+                      "type": "number",
+                      "example": 99.9
+                    },
+                    "durationMonths": {
+                      "type": "number",
+                      "example": 1
+                    }
+                  }
+                },
+                "CreateSubscriptionDto": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "example": "aluno@myacademy.dev"
+                    },
+                    "planId": {
+                      "type": "number",
+                      "example": 1
+                    }
+                  },
+                  "required": [
+                    "email",
+                    "planId"
+                  ]
+                },
+                "UpdateSubscriptionDto": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ACTIVE",
+                        "INACTIVE",
+                        "CANCELLED",
+                        "EXPIRED"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                },
+                "UpdatePaymentDto": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "PENDING",
+                        "PAID",
+                        "OVERDUE",
+                        "CANCELLED"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      })
+    </script>
+  </body>
+</html>
