@@ -3,7 +3,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { WorkoutsSessionsService } from './workouts-sessions.service.js';
 import { PrismaService } from '../prisma.service.js';
 import { TelegramAlertsService } from '../telegram/telegram-alerts.service.js';
-import { Logger } from '@nestjs/common';
+import { Logger, NotFoundException } from '@nestjs/common';
 import { CreateWorkoutsSessionsDto } from './dto/create-workouts-sessions.dto.js';
 
 describe('WorkoutsSessionsService', () => {
@@ -17,7 +17,7 @@ describe('WorkoutsSessionsService', () => {
         findFirstOrThrow: vi.fn(),
       },
       workoutsGroups: {
-        findFirstOrThrow: vi.fn(),
+        findUnique: vi.fn(),
         findMany: vi.fn(),
       },
       workoutSessions: {
@@ -65,22 +65,33 @@ describe('WorkoutsSessionsService', () => {
 
   describe('create', () => {
     const createDto = { workoutGroupId: 1, date: new Date() };
-    const userId = 'user1';
+    const ownerId = 'student-1';
 
-    it('should create session and send the alerts after it is saved', async () => {
+    beforeEach(() => {
+      (prisma.workoutsGroups.findUnique as Mock).mockResolvedValue({
+        userId: ownerId,
+      });
+      (prisma.users.findFirstOrThrow as Mock).mockResolvedValue({
+        id: ownerId,
+      });
+    });
+
+    it('attributes the session logs and alerts to the group owner', async () => {
       const session = { id: 1, ...createDto };
-      (prisma.users.findFirstOrThrow as Mock).mockResolvedValue({ id: userId });
       (prisma.workoutSessions.create as Mock).mockResolvedValue(session);
 
-      const result = await service.create(createDto as any, userId);
+      const result = await service.create(createDto as any);
 
       expect(result).toBe(session);
-      expect(alerts.workoutDone).toHaveBeenCalledWith(userId, 1);
+      expect(prisma.workoutsGroups.findUnique).toHaveBeenCalledWith({
+        where: { id: 1 },
+        select: { userId: true },
+      });
+      expect(alerts.workoutDone).toHaveBeenCalledWith(ownerId, 1);
     });
 
     it('should log alert failures without failing the request', async () => {
       const session = { id: 1, ...createDto };
-      (prisma.users.findFirstOrThrow as Mock).mockResolvedValue({ id: userId });
       (prisma.workoutSessions.create as Mock).mockResolvedValue(session);
       (alerts.workoutDone as Mock).mockRejectedValue(
         new Error('Telegram fail'),
@@ -89,12 +100,19 @@ describe('WorkoutsSessionsService', () => {
         .spyOn(Logger.prototype, 'error')
         .mockImplementation(() => {});
 
-      await expect(service.create(createDto as any, userId)).resolves.toBe(
-        session,
-      );
+      await expect(service.create(createDto as any)).resolves.toBe(session);
       await new Promise((r) => setImmediate(r));
 
       expect(loggerSpy).toHaveBeenCalled();
+    });
+
+    it('throws NotFoundException when the group does not exist', async () => {
+      (prisma.workoutsGroups.findUnique as Mock).mockResolvedValue(null);
+
+      await expect(service.create(createDto as any)).rejects.toThrow(
+        NotFoundException,
+      );
+      expect(prisma.workoutSessions.create).not.toHaveBeenCalled();
     });
   });
 
@@ -399,6 +417,9 @@ describe('WorkoutsSessionsService', () => {
       (prisma.exerciseLog as any) = {
         create: vi.fn(),
       };
+      (prisma.workoutsGroups.findUnique as Mock).mockResolvedValue({
+        userId: 'user1',
+      });
     });
 
     it('should not leave a session nor notify telegram when a log fails', async () => {
@@ -415,7 +436,7 @@ describe('WorkoutsSessionsService', () => {
       (prisma.workoutSessions.create as Mock).mockResolvedValue({ id: 100 });
       (prisma.exerciseLog.create as Mock).mockRejectedValue(new Error('db'));
 
-      await expect(service.create(createDto, userId)).rejects.toThrow('db');
+      await expect(service.create(createDto)).rejects.toThrow('db');
 
       expect(prisma.$transaction).toHaveBeenCalledTimes(1);
       expect(alerts.workoutDone).not.toHaveBeenCalled();
@@ -447,7 +468,7 @@ describe('WorkoutsSessionsService', () => {
       const session = { id: 100, date: createDto.date, workoutGroupId: 1 };
       (prisma.workoutSessions.create as Mock).mockResolvedValue(session);
 
-      await service.create(createDto, userId);
+      await service.create(createDto);
 
       expect(prisma.workoutSessions.create).toHaveBeenCalledWith({
         data: {
@@ -490,7 +511,7 @@ describe('WorkoutsSessionsService', () => {
       const session = { id: 100, date: createDto.date, workoutGroupId: 1 };
       (prisma.workoutSessions.create as Mock).mockResolvedValue(session);
 
-      await service.create(createDto, userId);
+      await service.create(createDto);
 
       expect(prisma.exerciseLog.create).toHaveBeenCalledTimes(1);
       expect(prisma.exerciseLog.create).toHaveBeenCalledWith({

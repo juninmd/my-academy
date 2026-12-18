@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  IsArray,
   IsDateString,
   IsIn,
   IsInt,
@@ -62,6 +63,7 @@ export class CreateExerciseLogDto {
   notes?: string;
 
   @ApiProperty({ type: [CreateSetLogDto] })
+  @IsArray()
   @ValidateNested({ each: true })
   @Type(() => CreateSetLogDto)
   sets: CreateSetLogDto[];

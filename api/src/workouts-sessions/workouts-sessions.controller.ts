@@ -9,6 +9,7 @@ import {
   Query,
   ParseIntPipe,
   NotFoundException,
+  BadRequestException,
 } from '@nestjs/common';
 import { WorkoutsSessionsService } from './workouts-sessions.service.js';
 import { CreateWorkoutsSessionsDto } from './dto/create-workouts-sessions.dto.js';
@@ -33,10 +34,7 @@ export class WorkoutsSessionsController {
       actor,
       createWorkoutsSessionsDto.workoutGroupId,
     );
-    return this.workoutsSessionsService.create(
-      createWorkoutsSessionsDto,
-      actor,
-    );
+    return this.workoutsSessionsService.create(createWorkoutsSessionsDto);
   }
 
   @Get(':idUser')
@@ -80,6 +78,14 @@ export class WorkoutsSessionsController {
   ) {
     const groupId = await this.resolveGroupId(id);
     await this.accessService.assertCanAccessGroup(actor, groupId);
+    if (
+      updateWorkoutsSessionsDto.workoutGroupId !== undefined &&
+      updateWorkoutsSessionsDto.workoutGroupId !== groupId
+    ) {
+      throw new BadRequestException(
+        'Não é possível mover a sessão para outro treino',
+      );
+    }
     return this.workoutsSessionsService.update(id, updateWorkoutsSessionsDto);
   }
 

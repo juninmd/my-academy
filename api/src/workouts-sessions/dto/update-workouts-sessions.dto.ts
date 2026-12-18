@@ -1,11 +1,16 @@
-import { ApiProperty, PartialType } from '@nestjs/swagger';
-import { CreateWorkoutsSessionsDto } from './create-workouts-sessions.dto.js';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import { IsDate, IsNumber, IsOptional } from 'class-validator';
 
-export class UpdateWorkoutsSessionsDto extends PartialType(
-  CreateWorkoutsSessionsDto,
-) {
-  @ApiProperty({ required: true })
-  workoutGroupId: number;
-  @ApiProperty({ required: true })
-  date: Date;
+export class UpdateWorkoutsSessionsDto {
+  @ApiPropertyOptional({ description: 'Must stay the session group' })
+  @IsOptional()
+  @IsNumber()
+  workoutGroupId?: number;
+
+  @ApiPropertyOptional({ type: Date })
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  date?: Date;
 }
