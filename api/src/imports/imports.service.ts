@@ -153,28 +153,32 @@ export class ImportsService {
     let skippedExisting = 0;
     let importedSets = 0;
     let importedLogs = 0;
+    const creates = [];
     for (const [key, group] of groups) {
       if (existing.has(key)) {
         skippedExisting++;
         continue;
       }
-      await this.prisma.exerciseLog.create({
-        data: {
-          userId,
-          exerciseId: group.exerciseId,
-          date: group.date,
-          sets: {
-            create: group.sets.map((s) => ({
-              reps: s.reps,
-              weight: s.weight,
-              rpe: s.rpe,
-            })),
+      creates.push(
+        this.prisma.exerciseLog.create({
+          data: {
+            userId,
+            exerciseId: group.exerciseId,
+            date: group.date,
+            sets: {
+              create: group.sets.map((s) => ({
+                reps: s.reps,
+                weight: s.weight,
+                rpe: s.rpe,
+              })),
+            },
           },
-        },
-      });
+        }),
+      );
       importedLogs++;
       importedSets += group.sets.length;
     }
+    if (creates.length > 0) await this.prisma.$transaction(creates);
 
     return {
       imported: { logs: importedLogs, sets: importedSets },

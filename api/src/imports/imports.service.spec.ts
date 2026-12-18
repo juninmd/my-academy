@@ -9,6 +9,7 @@ describe('ImportsService', () => {
   const prisma = {
     exercises: { findMany: vi.fn() as Mock },
     exerciseLog: { findMany: vi.fn() as Mock, create: vi.fn() as Mock },
+    $transaction: vi.fn((ops: Promise<unknown>[]) => Promise.all(ops)) as Mock,
   };
 
   beforeEach(() => {
@@ -40,6 +41,8 @@ describe('ImportsService', () => {
       unmatchedExercises: ['Corrida'],
     });
     expect(prisma.exerciseLog.create).toHaveBeenCalledTimes(2);
+    expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+    expect(prisma.$transaction.mock.calls[0][0]).toHaveLength(2);
     const first = prisma.exerciseLog.create.mock.calls[0][0].data;
     expect(first).toMatchObject({
       userId: 'u1',
@@ -77,6 +80,7 @@ describe('ImportsService', () => {
       skippedExisting: 0,
     });
     expect(prisma.exerciseLog.findMany).not.toHaveBeenCalled();
+    expect(prisma.$transaction).not.toHaveBeenCalled();
   });
 
   it('reads pounds when asked to, and kilograms by default', async () => {
@@ -124,6 +128,7 @@ describe('ImportsService.importJson', () => {
   const prisma = {
     exercises: { findMany: vi.fn() as Mock },
     exerciseLog: { findMany: vi.fn() as Mock, create: vi.fn() as Mock },
+    $transaction: vi.fn((ops: Promise<unknown>[]) => Promise.all(ops)) as Mock,
   };
 
   beforeEach(() => {
@@ -187,6 +192,7 @@ describe('ImportsService.importHevy', () => {
         findMany: vi.fn().mockResolvedValue([{ id: 1, name: 'Bench Press' }]),
       },
       exerciseLog: { findMany: vi.fn().mockResolvedValue([]), create: vi.fn() },
+      $transaction: vi.fn((ops: Promise<unknown>[]) => Promise.all(ops)),
     };
     const service = new ImportsService(prisma as never);
     const fetchFn = vi.fn().mockResolvedValue({
