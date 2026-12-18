@@ -1,115 +1,111 @@
-I will read the content of `D:\Solutions\pessoal\tmp_omega\prompt_temp.txt` to understand what documentation needs to be created.
-I will check the contents of the `D:\Solutions\pessoal\my-academy-project` directory to see if the `my-academy-api` folder exists and what its current state is.
-I will list the files in `D:\Solutions\pessoal\my-academy-project\my-academy-api` to see if there are already any documentation files or if I should create them from scratch.
-I will read the `package.json` and the existing `README.md` of `my-academy-api` to gather context and information for the new documentation.
-I will now create the `README.md`, `AGENTS.md`, and `ROADMAP.md` files in the `D:\Solutions\pessoal\my-academy-project\my-academy-api` directory, following the Antigravity Hyper-Threading protocol as requested.
-I'll use the `generalist` agent to create the `README.md`, `AGENTS.md`, and `ROADMAP.md` files in the `D:\Solutions\pessoal\my-academy-project\my-academy-api` directory with the content I've prepared.
-I'll try to use `run_shell_command` to create the files, just in case it's available but wasn't explicitly listed in the tool summary. I'll start by creating the `AGENTS.md` file.
-I will use `cli_help` to inquire about methods for writing files in this environment, given the apparent absence of `run_shell_command` and `write_file`.
-I have generated the requested documentation for `my-academy-api`. Since direct file system writing tools are not available in this environment, I am providing the contents of the three files below. You can create these files in `D:\Solutions\pessoal\my-academy-project\my-academy-api\` and paste the respective content.
+# My Academy API
 
----
+NestJS 12 (ESM, TypeScript 6) backend for My Academy, running on Bun 1.4 with Prisma 7
+(`@prisma/adapter-pg`) on PostgreSQL and an optional Redis cache.
 
-### **1. README.md**
-```markdown
-# My Academy API (A Academia Fácil)
+## Stack
 
-High-performance NestJS backend for the My Academy ecosystem, built with a focus on stability, security, and developer experience.
+- **Runtime / package manager:** Bun 1.4 (`bun.lock`; do not add npm/pnpm lockfiles)
+- **Framework:** NestJS 12 with `@nestjs/swagger` and Scalar API reference
+- **Database:** PostgreSQL 16 via Prisma 7 + `pg` adapter
+- **Cache:** `@nestjs/cache-manager` backed by Redis when `REDIS_URL` is set, in-memory otherwise
+- **Auth:** Firebase Admin ID tokens in production; mock auth for local homologation only
 
-## 🚀 Tech Stack
+## Setup
 
-- **Framework:** NestJS 12 (ESM) on Bun
-- **ORM:** Prisma (PostgreSQL)
-- **Auth:** Firebase Admin SDK
-- **Docs:** Swagger + Scalar API Reference
-- **Caching:** Cache Manager + Redis support
-- **Testing:** Vitest (100% coverage gate) + real-DB persona e2e
-
-## 🛠️ Setup & Installation
-
-Ensure you have `bun` (>= 1.4) installed. For a full local stack run `docker compose up -d --build` from the repo root.
+Run the full local stack from the repository root (Postgres `:5433`, Redis `:6380`,
+seeded API on `:9000` with mock auth):
 
 ```bash
-# Install dependencies
-bun install
+docker compose up -d --build
+curl -fsS http://localhost:9000/health
+```
 
-# Database Setup
+Or run the API directly:
+
+```bash
+cd api
+bun install --frozen-lockfile
+cp .env.example .env                 # fill DATABASE_URL and auth settings
 bun run prisma:generate
-bun run prisma:push
-
-# Development
+bun run prisma:push                  # apply schema to your database
+bun run prisma:seed                  # base seed + homologation personas
 bun run start:dev
+```
 
-# Production Build
+API documentation: <http://localhost:9000/reference> (Scalar) and
+<http://localhost:9000/docs> (Swagger UI). Routes are served under `/api`; `GET /health`
+and the docs are outside that prefix.
+
+### Environment variables
+
+See [`.env.example`](.env.example) for the complete list.
+
+| Variable | Purpose |
+|---|---|
+| `PORT` | HTTP port (default `9000`) |
+| `DATABASE_URL` | PostgreSQL connection string (required) |
+| `REDIS_URL` | Optional Redis URL for the shared cache |
+| `CORS_ORIGINS` | Comma-separated allowed origins; empty allows `*` |
+| `FIREBASE_ENABLED` | Enables the Firebase auth middleware |
+| `SA_*` | Firebase service account fields |
+| `AUTH_MOC_ENABLED`, `AUTH_MOC_TOKEN`, `AUTH_MOC_JSON` | Local mock auth only; never in production |
+| `TELEGRAM_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_DIGEST_HOUR_UTC` | Optional Telegram alerts, account linking and daily digest |
+| `REGISTRATION_INVITE_ONLY` | When `true`, `POST /api/users` requires a valid invite code |
+| `ANTHROPIC_API_KEY`, `COACH_MODEL` | Optional AI coach (`POST /api/coach/advice`) |
+
+`NODE_ENV=production` refuses to boot unless `FIREBASE_ENABLED=true` and
+`AUTH_MOC_ENABLED` is not `true`. Tests and local Docker Compose use mock auth
+(`Authorization: Bearer mock-token:<uid>`); production never runs with mock auth.
+
+## Scripts
+
+Run from `api/`:
+
+| Command | Description |
+|---|---|
+| `bun run start:dev` | Watch-mode server |
+| `bun run build` | Prisma generate + `nest build` to `dist/` |
+| `bun run typecheck` | `tsc -p tsconfig.check.json` |
+| `bun run lint` | ESLint with `--fix` (CI runs `bunx eslint "{src,test}/**/*.ts"` without `--fix`) |
+| `bun run test` | Vitest unit tests |
+| `bun run test:cov` | Unit tests with the **100%** coverage gate |
+| `bun run test:e2e` | Mocked HTTP e2e suite |
+| `bun run test:e2e:db` | Persona journeys against Docker Postgres + Redis |
+| `bun run prisma:generate` | Regenerate the Prisma client |
+| `bun run prisma:push` | Push the schema to `DATABASE_URL` |
+| `bun run prisma:seed` | Seed base data and homologation personas |
+
+## Architecture
+
+- `src/<domain>/` — one NestJS module per domain (`workouts`, `workouts-sessions`,
+  `gyms`, `personals`, `progress`, `imports`, `export`, `telegram`, `coach`, ...).
+- `src/access/` — `AccessService` ownership rules (self, contracted students, gym owner,
+  admin-only catalog writes) plus `@CurrentUserId()`.
+- `src/auth/` — Firebase middleware and the local mock-token resolver.
+- `src/configs/` — environment config and production auth safety checks.
+- `src/cache/` — global cache module (Redis or in-memory).
+- `src/prisma.service.ts` — Prisma client with the `pg` adapter and connection pool.
+- `prisma/schema.prisma` — data model; `prisma/seed*.ts` — seeds.
+- `test/` — mocked and real-DB end-to-end suites.
+
+Catalog endpoints (`/api/exercises`, `/api/methods`) use `CacheInterceptor` and are
+invalidated on writes. Imports accept Strong/Hevy/FitNotes-style CSV, My Academy JSON
+backups, Hevy Pro API data and Apple Health body-weight exports; imports skip days that
+already have a matching log so re-importing is idempotent.
+
+## Tests
+
+```bash
+cd api
+bun run prisma:generate
+bun run typecheck
+bunx eslint "{src,test}/**/*.ts"
+bun run test:cov
+bun run test:e2e
 bun run build
 ```
 
-## 📜 Key Scripts
-
-- `bun run lint`: Enforce coding standards (ESLint + Prettier).
-- `bun run test` / `bun run test:cov`: Unit tests (Vitest), coverage gate at 100%.
-- `bun run test:e2e:db`: Persona flows (student, personal, gym owner) against Docker Postgres + Redis.
-- `bun run prisma:seed`: Populate the database with initial data and homologation personas.
-
-## 🛡️ Architecture
-
-Follows strictly separated layers:
-- **Renderer:** Pure UI (handled by Flutter/React apps).
-- **Main:** This API serves as the central brain.
-- **IPC/API:** Type-safe communication via Scalar.
-
----
-*Maintained with Antigravity Hyper-Threading Protocol.*
-```
-
----
-
-### **2. AGENTS.md**
-```markdown
-# 🚀 AGENTS.md - My Academy Protocol
-
-## 🛡️ The Mission
-To maintain a "Living Repository" state, ensuring 100% functional parity, strict typing, and uncompromising quality across the My Academy ecosystem.
-
-## 👥 The Core Personas
-
-### 👨‍💻 Jules (Senior Architect)
-**Role:** Technical Lead & DevOps Orchestrator.
-**Directives:** Enforce the 150-line rule, strict TypeScript interfaces, and SOLID principles. No code moves without architectural validation.
-
-### 🎨 Spark (Creative Visionary)
-**Role:** UI/UX & DX Specialist.
-**Directives:** Ensure the API provides the "Wow" factor for consumers. Focuses on intuitive endpoint design, clear error messages, and seamless documentation.
-
-### ⚡ Bolt (Performance & Security Guru)
-**Role:** Sentinel of Integrity.
-**Directives:** Hunt down bottlenecks, enforce secure Firebase integrations, and maintain the "Zero Compromise on Quality" mandate.
-
----
-*"We are not just building a tool; we are building an experience."*
-```
-
----
-
-### **3. ROADMAP.md**
-```markdown
-# 🗺️ ROADMAP.md - My Academy API
-
-## 🎯 Short-Term (Stability & Coverage)
-- [ ] Achieve 100% test coverage for core domain services.
-- [ ] Refactor existing controllers to strictly adhere to the 150-line rule.
-- [ ] Finalize Scalar documentation for all public endpoints.
-
-## 🚀 Medium-Term (Enhancement & DX)
-- [ ] Implement advanced caching strategies for heavy reporting queries.
-- [ ] Integrate comprehensive E2E testing suite using Playwright.
-- [ ] Add support for real-time notifications via Firebase Cloud Messaging.
-
-## 🌌 Long-Term (Scale & Evolution)
-- [ ] Multi-tenant architecture for different academy branches.
-- [ ] Advanced analytics engine for student performance tracking.
-- [ ] Full migration to a containerized microservices ecosystem.
-
----
-*Status: Active Renovation Phase.*
-```
+Unit and mocked e2e tests do not need a database. The real-DB persona suite
+(`bun run test:e2e:db`) expects the local Docker stack or `E2E_DATABASE_URL` and
+`E2E_REDIS_URL` to be reachable.

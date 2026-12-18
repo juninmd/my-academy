@@ -87,6 +87,7 @@ flowchart LR
 |---|---|
 | [`api/`](api/) | NestJS 12 (ESM, TypeScript 6) on Bun, Prisma 7 + `@prisma/adapter-pg`, Redis cache, OpenAPI docs |
 | [`app/`](app/) | Flutter with Clean Architecture per feature (`data` / `domain` / `presentation`) and Riverpod |
+| [`mcp/`](mcp/) | Node MCP server exposing read-only student analytics tools (progress, recovery, plate loading, coach advice) |
 | [`docker-compose.yml`](docker-compose.yml) | Local stack: Postgres, Redis and the seeded API |
 
 **Authorization:** users act on their own data, personal trainers on their contracted students, gym owners on their gyms. Catalog writes (exercises, methods) are ADMIN-only; users pick STUDENT, PERSONAL or OWNER during onboarding, and ADMIN is only granted in the database. In production the API refuses to boot without Firebase auth or with mock auth enabled.
@@ -131,13 +132,16 @@ Direct API calls use `Authorization: Bearer mock-token:<uid>`, where the uid is 
 | API types + lint | `bun run typecheck && bun run lint` | tsc + ESLint 10 |
 | API e2e (mocked) | `bun run test:e2e` | Controllers and pipes end to end |
 | API e2e (real DB) | `bun run test:e2e:db` | Persona journeys against Docker Postgres + Redis |
+| MCP | `cd mcp && bun run test:cov` | Vitest, **100 %** coverage threshold |
 | App | `cd app && flutter analyze && flutter test` | Lints + widget/unit tests |
 
 Tests run with at most 2 workers so they don't overload the machine. The API gates (typecheck, lint, unit with coverage, mocked e2e, build) also run on every PR in [`ci.yml`](.github/workflows/ci.yml).
 
 ## 📚 More docs
 
-- [`api/README.md`](api/README.md): API setup, environment variables, Prisma
+- [`api/README.md`](api/README.md): API setup, environment variables, Prisma, imports/exports and tests
+- [`app/README.md`](app/README.md): Flutter app setup, features and architecture
+- [`mcp/README.md`](mcp/README.md): MCP server tools, configuration and Claude Desktop setup
 - [`BUSINESS_RULES.md`](BUSINESS_RULES.md): domain rules
 - [`SECURITY.md`](SECURITY.md): how to report vulnerabilities
 - [`validation_note.md`](validation_note.md): latest homologation run and fixed bugs
