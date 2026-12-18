@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { WorkoutsSessionsController } from './workouts-sessions.controller.js';
 import { WorkoutsSessionsService } from './workouts-sessions.service.js';
@@ -57,7 +57,7 @@ describe('WorkoutsSessionsController', () => {
     const dto = { workoutGroupId: 1, duration: 60 };
     await controller.create(dto as any, 'u1');
     expect(accessService.assertCanAccessGroup).toHaveBeenCalledWith('u1', 1);
-    expect(service.create).toHaveBeenCalledWith(dto, 'u1');
+    expect(service.create).toHaveBeenCalledWith(dto);
   });
 
   it('findAll', async () => {
@@ -89,10 +89,19 @@ describe('WorkoutsSessionsController', () => {
 
   it('update', async () => {
     mockService.findOne.mockResolvedValue({ id: 1, workoutGroupId: 5 });
-    const dto = { duration: 120, workoutGroupId: 1, date: new Date() };
+    const dto = { duration: 120, workoutGroupId: 5, date: new Date() };
     await controller.update(1, dto, 'u1');
     expect(accessService.assertCanAccessGroup).toHaveBeenCalledWith('u1', 5);
     expect(service.update).toHaveBeenCalledWith(1, dto);
+  });
+
+  it('update rejects moving the session to another group', async () => {
+    mockService.findOne.mockResolvedValue({ id: 1, workoutGroupId: 5 });
+    const dto = { workoutGroupId: 9, date: new Date() };
+    await expect(controller.update(1, dto as any, 'u1')).rejects.toThrow(
+      BadRequestException,
+    );
+    expect(service.update).not.toHaveBeenCalled();
   });
 
   it('remove', async () => {

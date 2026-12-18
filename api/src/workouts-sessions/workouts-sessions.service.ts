@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { CreateWorkoutsSessionsDto } from './dto/create-workouts-sessions.dto.js';
 import { UpdateWorkoutsSessionsDto } from './dto/update-workouts-sessions.dto.js';
 import { PrismaService } from '../prisma.service.js';
@@ -16,7 +16,18 @@ export class WorkoutsSessionsService {
     private readonly alerts: TelegramAlertsService,
   ) {}
 
-  async create(createworkoutsDto: CreateWorkoutsSessionsDto, userId: string) {
+  async create(createworkoutsDto: CreateWorkoutsSessionsDto) {
+    const group = await this.prismaService.workoutsGroups.findUnique({
+      where: { id: createworkoutsDto.workoutGroupId },
+      select: { userId: true },
+    });
+    if (!group) {
+      throw new NotFoundException(
+        `WorkoutsGroup #${createworkoutsDto.workoutGroupId} not found`,
+      );
+    }
+    // A personal trainer can save a session for a student: the log belongs to the student.
+    const userId = group.userId;
     await this.prismaService.users.findFirstOrThrow({
       where: { id: userId },
     });
@@ -231,12 +242,10 @@ export class WorkoutsSessionsService {
   }
 
   update(id: number, updateDto: UpdateWorkoutsSessionsDto) {
-    const { id: _, ...data } = updateDto;
+    const { workoutGroupId, date } = updateDto;
     return this.prismaService.workoutSessions.update({
       where: { id },
-      data: {
-        ...data,
-      },
+      data: { workoutGroupId, date },
     });
   }
 

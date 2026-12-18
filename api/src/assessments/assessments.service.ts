@@ -45,8 +45,11 @@ export class AssessmentsService {
         where: { id },
         data: updateDto,
       });
-    } catch (_error) {
-      throw new NotFoundException(`Assessment #${id} not found`);
+    } catch (error: any) {
+      if (error?.code === 'P2025') {
+        throw new NotFoundException(`Assessment #${id} not found`);
+      }
+      throw error;
     }
   }
 
@@ -55,8 +58,11 @@ export class AssessmentsService {
       return await this.prismaService.assessment.delete({
         where: { id },
       });
-    } catch (_error) {
-      throw new NotFoundException(`Assessment #${id} not found`);
+    } catch (error: any) {
+      if (error?.code === 'P2025') {
+        throw new NotFoundException(`Assessment #${id} not found`);
+      }
+      throw error;
     }
   }
 }

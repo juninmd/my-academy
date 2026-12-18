@@ -74,9 +74,14 @@ describe('AssessmentsService', () => {
     expect(mockPrisma.assessment.update).toHaveBeenCalled();
   });
 
-  it('should throw if update fails', async () => {
-    mockPrisma.assessment.update.mockRejectedValue(new Error());
+  it('should map P2025 update failures to NotFoundException', async () => {
+    mockPrisma.assessment.update.mockRejectedValue({ code: 'P2025' });
     await expect(service.update(1, {})).rejects.toThrow(NotFoundException);
+  });
+
+  it('rethrows unexpected update failures', async () => {
+    mockPrisma.assessment.update.mockRejectedValue(new Error('db down'));
+    await expect(service.update(1, {})).rejects.toThrow('db down');
   });
 
   it('should remove an assessment', async () => {
@@ -85,8 +90,13 @@ describe('AssessmentsService', () => {
     expect(mockPrisma.assessment.delete).toHaveBeenCalled();
   });
 
-  it('should throw if remove fails', async () => {
-    mockPrisma.assessment.delete.mockRejectedValue(new Error());
+  it('should map P2025 delete failures to NotFoundException', async () => {
+    mockPrisma.assessment.delete.mockRejectedValue({ code: 'P2025' });
     await expect(service.remove(1)).rejects.toThrow(NotFoundException);
+  });
+
+  it('rethrows unexpected delete failures', async () => {
+    mockPrisma.assessment.delete.mockRejectedValue(new Error('db down'));
+    await expect(service.remove(1)).rejects.toThrow('db down');
   });
 });
