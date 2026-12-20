@@ -4,9 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-My Academy is a fitness/gym management platform with two sub-projects:
+My Academy is a fitness/gym management platform with three sub-projects:
 - **`api/`** — NestJS 12 backend (TypeScript 6, ESM, Bun runtime + package manager)
 - **`app/`** — Flutter frontend (Dart, targets Web/Android/iOS)
+- **`food/`** — WebDiet meal-planning Flutter app (Dart, Web/Android, l10n) plus an Express static server on Node/pnpm
 
 The API uses PostgreSQL via Prisma and Firebase for authentication. The Flutter app is deployed to Netlify.
 
@@ -140,3 +141,25 @@ Enforced by `analysis_options.yaml` (extends `flutter_lints`). Key rules: `prefe
 - Max **150 lines per file/widget** — refactor if exceeded.
 - No `dynamic` types unless strictly necessary.
 - Use `dartz` `Either` for functional error handling in domain/data layers.
+
+---
+
+## Food / WebDiet (`food/`)
+
+### Commands
+
+```bash
+cd food
+flutter pub get
+flutter gen-l10n
+flutter analyze
+flutter test
+flutter build web --release
+pnpm install --frozen-lockfile
+pnpm run build        # tsc server.ts -> dist/
+PORT=8089 pnpm start  # serve build/web
+```
+
+The module keeps its own pnpm lockfile for the Express static server and `webdiet`
+Dart package name. CI is `.github/workflows/food.yml` (path filter `food/**`). See
+`food/README.md` (pt-BR: `food/README.pt.md`) and `food/AGENTS.md`.

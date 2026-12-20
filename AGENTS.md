@@ -7,6 +7,7 @@ My Academy: gym management platform. NestJS API (`api/`) and Flutter app (`app/`
 - API: NestJS 12, TypeScript, Bun, Prisma on PostgreSQL, Redis cache, Firebase auth
 - App: Flutter (Dart >= 3.13), Riverpod, GoRouter, Dio; web deployed to Netlify
 - MCP: Node, Vitest, Bun lockfile
+- Food (`food/`): Flutter meal-planning app (WebDiet, Dart >= 3.5, `setState`, l10n) + Express 5 static server on Node 20 / pnpm
 
 ## Commands
 
@@ -33,6 +34,15 @@ flutter build web
 
 # MCP (run in mcp/)
 bun run test:cov
+
+# Food / WebDiet (run in food/)
+pnpm install --frozen-lockfile
+pnpm run build             # tsc for server.ts
+flutter pub get
+flutter gen-l10n
+flutter analyze
+flutter test
+flutter build web --release
 ```
 
 ## Structure
@@ -43,6 +53,7 @@ bun run test:cov
 - `app/lib/core/` - network (`ApiClient`), router, exceptions, theme, widgets, utils
 - `docs/` - project docs and screenshots; `BUSINESS_RULES.md` for domain rules
 - `mcp/` - MCP server package with its own tests
+- `food/` - unified WebDiet Flutter app (`lib/`, `test/`, `assets/`, `l10n.yaml`, `web/`, `android/`), Express static server (`server.ts`, `package.json`, `pnpm-lock.yaml`), and its own `README.md`, `docs/screenshots` and `docs/security`
 
 ## Conventions
 
@@ -69,6 +80,7 @@ bun run test:cov
 ## Gotchas
 
 - Package manager is Bun (`api/bun.lock`, CI uses `--frozen-lockfile`). `api/GEMINI.md` says pnpm; that is stale. Do not add a pnpm or npm lockfile.
+- `food/` keeps its own pnpm lockfile (`food/pnpm-lock.yaml`) for the small Express static server; its Flutter package is named `webdiet` and keeps `food/pubspec.lock`. Food CI is path-filtered in `.github/workflows/food.yml`.
 - Env vars (names only, values stay out of git): `FIREBASE_ENABLED`, `AUTH_MOC_ENABLED`, `AUTH_MOC_JSON`, `REDIS_URL`, `TELEGRAM_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_DIGEST_HOUR_UTC`, `SA_*`. `NODE_ENV=production` refuses to boot with mock auth.
 - Local dev uses mock auth: `Authorization: Bearer mock-token:<uid>` with the homologation personas from `api/prisma/seed-homologation.ts`.
 - Generated files: `app/**/*.g.dart` is tracked. Regenerate with build_runner; never hand-edit.
