@@ -88,9 +88,31 @@ flowchart LR
 | [`api/`](api/) | NestJS 12 (ESM, TypeScript 6) on Bun, Prisma 7 + `@prisma/adapter-pg`, Redis cache, OpenAPI docs |
 | [`app/`](app/) | Flutter with Clean Architecture per feature (`data` / `domain` / `presentation`) and Riverpod |
 | [`mcp/`](mcp/) | Node MCP server exposing read-only student analytics tools (progress, recovery, plate loading, coach advice) |
+| [`food/`](food/) | **WebDiet** meal-planning Flutter app (daily plan, macros, food catalog, shopping list, BMI, l10n en/pt) + Express static server |
 | [`docker-compose.yml`](docker-compose.yml) | Local stack: Postgres, Redis and the seeded API |
 
 **Authorization:** users act on their own data, personal trainers on their contracted students, gym owners on their gyms. Catalog writes (exercises, methods) are ADMIN-only; users pick STUDENT, PERSONAL or OWNER during onboarding, and ADMIN is only granted in the database. In production the API refuses to boot without Firebase auth or with mock auth enabled.
+
+## 🥗 Food module (WebDiet)
+
+The former `juninmd/my-food` repository was unified into this monorepo as [`food/`](food/), preserving its Flutter app (`lib/`, `test/`, `assets/`, `l10n.yaml`, `web/`, `android/`), tests, localizations and screenshots. It is a standalone meal-planning app: breakfast/lunch/dinner plan, calorie and macro dashboard, shopping list, on-device food catalog, BMI calculator, random quote/recipe and English/Portuguese l10n. It talks to no backend database; the small Node/Express server only serves the built web app.
+
+<img src="food/docs/screenshots/home.png" alt="WebDiet Today dashboard" width="720">
+
+```bash
+cd food
+flutter pub get
+flutter gen-l10n
+flutter analyze
+flutter test
+flutter build web --release
+
+pnpm install --frozen-lockfile   # Node static server dependencies
+pnpm run build                   # tsc server.ts -> dist/
+PORT=8089 pnpm start             # serve build/web
+```
+
+Food CI lives in [`.github/workflows/food.yml`](.github/workflows/food.yml) and is path-filtered to `food/**`; details are in [`food/README.md`](food/README.md) and [`food/README.pt.md`](food/README.pt.md).
 
 ## 🚀 Quick start
 
@@ -134,6 +156,7 @@ Direct API calls use `Authorization: Bearer mock-token:<uid>`, where the uid is 
 | API e2e (real DB) | `bun run test:e2e:db` | Persona journeys against Docker Postgres + Redis |
 | MCP | `cd mcp && bun run test:cov` | Vitest, **100 %** coverage threshold |
 | App | `cd app && flutter analyze && flutter test` | Lints + widget/unit tests |
+| Food | `cd food && flutter analyze && flutter test && pnpm run build` | Lints + widget/unit tests + static server build |
 
 Tests run with at most 2 workers so they don't overload the machine. The API gates (typecheck, lint, unit with coverage, mocked e2e, build) also run on every PR in [`ci.yml`](.github/workflows/ci.yml).
 
@@ -142,6 +165,7 @@ Tests run with at most 2 workers so they don't overload the machine. The API gat
 - [`api/README.md`](api/README.md): API setup, environment variables, Prisma, imports/exports and tests
 - [`app/README.md`](app/README.md): Flutter app setup, features and architecture
 - [`mcp/README.md`](mcp/README.md): MCP server tools, configuration and Claude Desktop setup
+- [`food/README.md`](food/README.md) / [`food/README.pt.md`](food/README.pt.md): unified WebDiet module (features, commands, architecture)
 - [`BUSINESS_RULES.md`](BUSINESS_RULES.md): domain rules
 - [`SECURITY.md`](SECURITY.md): how to report vulnerabilities
 - [`validation_note.md`](validation_note.md): latest homologation run and fixed bugs
