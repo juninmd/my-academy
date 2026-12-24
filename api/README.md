@@ -46,7 +46,8 @@ See [`.env.example`](.env.example) for the complete list.
 | `PORT` | HTTP port (default `9000`) |
 | `DATABASE_URL` | PostgreSQL connection string (required) |
 | `REDIS_URL` | Optional Redis URL for the shared cache |
-| `CORS_ORIGINS` | Comma-separated allowed origins; empty allows `*` |
+| `CORS_ORIGINS` | Comma-separated allowed origins; empty allows `*` in development and none in production |
+| `ENABLE_API_DOCS` | `true` serves `/docs` and `/reference` in production (always on in development) |
 | `FIREBASE_ENABLED` | Enables the Firebase auth middleware |
 | `SA_*` | Firebase service account fields |
 | `AUTH_MOC_ENABLED`, `AUTH_MOC_TOKEN`, `AUTH_MOC_JSON` | Local mock auth only; never in production |

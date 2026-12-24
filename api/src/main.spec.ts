@@ -1,5 +1,6 @@
 import type { Mock, MockInstance } from 'vitest';
 import { NestFactory } from '@nestjs/core';
+import { SwaggerModule } from '@nestjs/swagger';
 
 const app = {
   useBodyParser: vi.fn(),
@@ -9,7 +10,11 @@ const app = {
   setGlobalPrefix: vi.fn(),
   listen: vi.fn(),
 };
-const logger = vi.hoisted(() => ({ log: vi.fn(), error: vi.fn() }));
+const logger = vi.hoisted(() => ({
+  log: vi.fn(),
+  warn: vi.fn(),
+  error: vi.fn(),
+}));
 
 vi.mock('@nestjs/core', async (importOriginal) => ({
   ...(await importOriginal<object>()),
@@ -57,6 +62,7 @@ describe('Main', () => {
     exit.mockRestore();
     vi.clearAllMocks();
     delete process.env.CORS_ORIGINS;
+    vi.unstubAllEnvs();
   });
 
   it('boots with validation, /api prefix and open CORS by default', async () => {
@@ -86,6 +92,39 @@ describe('Main', () => {
         }),
       ),
     );
+  });
+
+  describe('in production', () => {
+    beforeEach(() => {
+      vi.stubEnv('NODE_ENV', 'production');
+      vi.stubEnv('FIREBASE_ENABLED', 'true');
+      vi.stubEnv('AUTH_MOC_ENABLED', 'false');
+    });
+
+    it('hides the API docs and closes CORS by default', async () => {
+      await runMain();
+      await vi.waitFor(() => expect(app.listen).toHaveBeenCalled());
+      expect(SwaggerModule.setup).not.toHaveBeenCalled();
+      expect(app.use).not.toHaveBeenCalled();
+      expect(app.enableCors).toHaveBeenCalledWith(
+        expect.objectContaining({ origin: false }),
+      );
+      expect(logger.warn).toHaveBeenCalledWith(
+        expect.stringContaining('CORS_ORIGINS'),
+      );
+    });
+
+    it('opens what the environment asks for', async () => {
+      vi.stubEnv('CORS_ORIGINS', 'https://app.example');
+      vi.stubEnv('ENABLE_API_DOCS', 'true');
+      await runMain();
+      await vi.waitFor(() => expect(app.listen).toHaveBeenCalled());
+      expect(SwaggerModule.setup).toHaveBeenCalled();
+      expect(app.enableCors).toHaveBeenCalledWith(
+        expect.objectContaining({ origin: ['https://app.example'] }),
+      );
+      expect(logger.warn).not.toHaveBeenCalled();
+    });
   });
 
   it('exits with code 1 when bootstrap fails', async () => {

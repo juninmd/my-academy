@@ -13,6 +13,12 @@ const { version, name, description } = JSON.parse(
 );
 
 const logger = new Logger('Bootstrap');
+
+/** The full route map is for developers: production shows it only when asked to. */
+const docsEnabled = () =>
+  process.env.NODE_ENV !== 'production' ||
+  process.env.ENABLE_API_DOCS === 'true';
+
 async function bootstrap() {
   try {
     assertSafeAuthConfig();
@@ -26,24 +32,26 @@ async function bootstrap() {
 
     configureApp(app);
 
-    // Configuração do Swagger
-    const config = new DocumentBuilder()
-      .setTitle(name)
-      .setDescription(description)
-      .setVersion(version)
-      .addBearerAuth()
-      .build();
-    const document = SwaggerModule.createDocument(app, config);
-    SwaggerModule.setup('docs', app, document);
+    if (docsEnabled()) {
+      // Configuração do Swagger
+      const config = new DocumentBuilder()
+        .setTitle(name)
+        .setDescription(description)
+        .setVersion(version)
+        .addBearerAuth()
+        .build();
+      const document = SwaggerModule.createDocument(app, config);
+      SwaggerModule.setup('docs', app, document);
 
-    app.use(
-      '/reference',
-      apiReference({
-        spec: {
-          content: document,
-        },
-      }),
-    );
+      app.use(
+        '/reference',
+        apiReference({
+          spec: {
+            content: document,
+          },
+        }),
+      );
+    }
 
     const port = process.env.PORT || 9000;
     await app.listen(port);
