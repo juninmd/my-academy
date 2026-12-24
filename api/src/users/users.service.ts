@@ -8,6 +8,14 @@ import { UpdateUserDto } from './dto/update-user.dto.js';
 import { PrismaService } from '../prisma.service.js';
 import { User } from './entities/user.entity.js';
 
+/** History other people rely on: the database refuses to delete its user. */
+const KEPT_RECORDS = {
+  assessments: 'avaliações físicas',
+  assessmentsGiven: 'avaliações feitas em alunos',
+  subscriptions: 'matrículas',
+  payments: 'pagamentos',
+} as const;
+
 @Injectable()
 export class UsersService {
   constructor(private readonly prismaService: PrismaService) {}
@@ -75,7 +83,30 @@ export class UsersService {
       if (error.code === 'P2025') {
         throw new NotFoundException(`User #${id} not found`);
       }
+      if (error.code === 'P2003') {
+        throw new ConflictException(await this.whyNotDeleted(id));
+      }
       throw error;
     }
+  }
+
+  private async whyNotDeleted(id: string): Promise<string> {
+    const { _count } = await this.prismaService.users.findUniqueOrThrow({
+      where: { id },
+      select: {
+        _count: {
+          select: {
+            assessments: true,
+            assessmentsGiven: true,
+            subscriptions: true,
+            payments: true,
+          },
+        },
+      },
+    });
+    const kept = Object.entries(KEPT_RECORDS)
+      .filter(([relation]) => _count[relation as keyof typeof _count] > 0)
+      .map(([, label]) => label);
+    return `A conta não foi excluída porque tem ${kept.join(', ')}`;
   }
 }

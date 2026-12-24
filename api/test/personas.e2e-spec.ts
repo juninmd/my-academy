@@ -303,4 +303,25 @@ describeDb('Personas homologation (real Postgres + Redis)', () => {
       .expect(200);
     expect(memberships.body).toHaveLength(1);
   });
+
+  it('keeps an account with assessments and payments, and says why', async () => {
+    const refused = await as(app, student)
+      .delete(`/api/users/${student.uid}`)
+      .expect(409);
+    expect(refused.body.message).toBe(
+      'A conta não foi excluída porque tem avaliações físicas, matrículas, pagamentos',
+    );
+    const kept = await as(app, student).get(
+      `/api/assessments?studentId=${student.uid}`,
+    );
+    expect(kept.body).toHaveLength(1);
+
+    // Nothing holds this one: it goes, with everything that is only theirs.
+    const own = { userId: stranger.uid, weight: 70, date: new Date() };
+    await prisma.bodyWeightEntry.create({ data: own });
+    await as(app, stranger).delete(`/api/users/${stranger.uid}`).expect(200);
+    expect(
+      await prisma.bodyWeightEntry.count({ where: { userId: stranger.uid } }),
+    ).toBe(0);
+  });
 });
