@@ -37,7 +37,7 @@ describe('ExerciseLogsService', () => {
       const dto: CreateExerciseLogDto = {
         userId: 'user1',
         exerciseId: 1,
-        date: new Date().toISOString(),
+        date: new Date(),
         sets: [{ reps: 10, weight: 20 }],
       };
       const result = {

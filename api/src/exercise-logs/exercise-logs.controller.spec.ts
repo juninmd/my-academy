@@ -53,7 +53,7 @@ describe('ExerciseLogsController', () => {
       const createDto: CreateExerciseLogDto = {
         userId: '1',
         exerciseId: 1,
-        date: new Date().toISOString(),
+        date: new Date(),
         notes: 'Test note',
         sets: [],
       };
@@ -69,7 +69,7 @@ describe('ExerciseLogsController', () => {
       const createDto: CreateExerciseLogDto = {
         userId: 'other',
         exerciseId: 1,
-        date: new Date().toISOString(),
+        date: new Date(),
         sets: [],
       };
       (accessService.assertCanActFor as Mock).mockRejectedValueOnce(

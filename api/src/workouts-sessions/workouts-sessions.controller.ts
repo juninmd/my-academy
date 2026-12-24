@@ -46,8 +46,8 @@ export class WorkoutsSessionsController {
     await this.accessService.assertCanActFor(actor, idUser);
     return this.workoutsSessionsService.findAll(
       idUser,
-      +query.year,
-      +query.month,
+      query.year,
+      query.month,
     );
   }
 
