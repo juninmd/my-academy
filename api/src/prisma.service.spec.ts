@@ -38,14 +38,6 @@ describe('PrismaService', () => {
     expect(service.$connect).toHaveBeenCalled();
   });
 
-  it('should enable shutdown hooks', async () => {
-    const app = {
-      close: vi.fn(),
-    };
-    await service.enableShutdownHooks(app as any);
-    expect(app.close).toHaveBeenCalled();
-  });
-
   it('should throw an error if DATABASE_URL is not set', () => {
     const originalUrl = process.env.DATABASE_URL;
     delete process.env.DATABASE_URL;
@@ -55,10 +47,10 @@ describe('PrismaService', () => {
     process.env.DATABASE_URL = originalUrl;
   });
 
-  it('should call destroy method', async () => {
+  it('disconnects when the application shuts down', async () => {
     service.$disconnect = vi.fn();
     (service as any).pool = { end: vi.fn() };
-    await service.onModuleDestroy();
+    await service.onApplicationShutdown();
     expect(service.$disconnect).toHaveBeenCalled();
     expect((service as any).pool.end).toHaveBeenCalled();
   });

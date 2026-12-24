@@ -7,6 +7,7 @@ const app = {
   enableCors: vi.fn(),
   use: vi.fn(),
   setGlobalPrefix: vi.fn(),
+  enableShutdownHooks: vi.fn(),
   listen: vi.fn(),
 };
 const logger = vi.hoisted(() => ({ log: vi.fn(), error: vi.fn() }));
@@ -68,8 +69,9 @@ describe('Main', () => {
       extended: true,
     });
     expect(app.setGlobalPrefix).toHaveBeenCalledWith('api', {
-      exclude: ['docs', 'health'],
+      exclude: ['docs', 'health', 'health/ready'],
     });
+    expect(app.enableShutdownHooks).toHaveBeenCalled();
     expect(app.enableCors).toHaveBeenCalledWith(
       expect.objectContaining({ origin: '*', credentials: false }),
     );

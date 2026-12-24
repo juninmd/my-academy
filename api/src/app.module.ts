@@ -70,6 +70,7 @@ export class AppModule {
         .exclude(
           { path: 'health', method: RequestMethod.GET },
           { path: 'api/health', method: RequestMethod.GET },
+          { path: 'health/ready', method: RequestMethod.GET },
           { path: 'telegram/webhook', method: RequestMethod.POST },
           { path: 'api/telegram/webhook', method: RequestMethod.POST },
         )

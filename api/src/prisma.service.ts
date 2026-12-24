@@ -1,8 +1,7 @@
 import {
   Injectable,
   OnModuleInit,
-  OnModuleDestroy,
-  INestApplication,
+  OnApplicationShutdown,
 } from '@nestjs/common';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
@@ -11,7 +10,7 @@ import { Pool } from 'pg';
 @Injectable()
 export class PrismaService
   extends PrismaClient
-  implements OnModuleInit, OnModuleDestroy
+  implements OnModuleInit, OnApplicationShutdown
 {
   private readonly pool: Pool;
 
@@ -31,12 +30,9 @@ export class PrismaService
     await this.$connect();
   }
 
-  async onModuleDestroy() {
+  /** Runs after the HTTP server closed, so requests in progress still find the database. */
+  async onApplicationShutdown() {
     await this.$disconnect();
     await this.pool.end();
-  }
-
-  async enableShutdownHooks(app: INestApplication) {
-    await app.close();
   }
 }

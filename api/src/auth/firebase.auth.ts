@@ -11,6 +11,7 @@ const firebase_params = configs.serviceAccount;
 const PUBLIC_PATHS = new Set([
   '/health',
   '/api/health',
+  '/health/ready',
   '/telegram/webhook',
   '/api/telegram/webhook',
 ]);
