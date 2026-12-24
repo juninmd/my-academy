@@ -6,7 +6,7 @@ My Academy: gym management platform. NestJS API (`api/`) and Flutter app (`app/`
 
 - API: NestJS 12, TypeScript, Bun, Prisma on PostgreSQL, Redis cache, Firebase auth
 - App: Flutter (Dart >= 3.13), Riverpod, GoRouter, Dio; web deployed to Netlify
-- MCP: Node, Vitest, Bun lockfile
+- MCP: Node 20+, Vitest, Bun lockfile
 - Food (`food/`): Flutter meal-planning app (WebDiet, Dart >= 3.5, `setState`, l10n) + Express 5 static server on Node 20 / pnpm
 
 ## Commands
@@ -18,7 +18,9 @@ bun run prisma:generate        # after any schema.prisma change
 bun run typecheck
 bunx eslint "{src,test}/**/*.ts"   # CI form; `bun run lint` adds --fix
 bun run test:cov               # Vitest, 100% coverage gate
-bun run test:e2e
+bun run test:e2e               # mocked database
+bun run test:e2e:db            # personas on real Postgres + Redis (local stack up)
+bunx vitest run src/users      # one folder
 bun run build
 
 # Local stack (repo root): Postgres :5433, Redis :6380, API :9000
@@ -31,9 +33,12 @@ flutter analyze
 flutter test
 dart run build_runner build --delete-conflicting-outputs   # after @riverpod / json annotations
 flutter build web
+# See the app with data: local stack up, then sign in as aluno@, personal@ or dono@myacademy.dev (any password)
+flutter run -d chrome --dart-define=USE_MOCK_AUTH=true --dart-define=API_BASE_URL=http://localhost:9000/api/
 
 # MCP (run in mcp/)
-bun run test:cov
+bun install --frozen-lockfile
+bun run test:cov               # Vitest, 100% coverage gate
 
 # Food / WebDiet (run in food/)
 pnpm install --frozen-lockfile
@@ -62,7 +67,8 @@ flutter build web --release
 - No `dynamic` unless strictly necessary. Use `dartz` `Either` in domain and data layers.
 - Every new API code path needs tests; the 100% coverage gate is enforced in CI.
 - Workflow: Plan -> Act -> Validate. `flutter test` must pass before any change is done.
-- Personas used as review lenses: architect (scalability, clean architecture), UI/UX (accessibility, widget quality), DevOps (CI and E2E reliability).
+- UI text and API messages people read are in Portuguese (pt-BR); code, commits and docs are in English.
+- Refresh `docs/screenshots/` when a screen changes, with the local personas only: never real names or emails.
 - `GEMINI.md` files are the instruction set for AI tools; keep them consistent with this file.
 
 <!-- base-actions-main-policy -->
@@ -81,6 +87,6 @@ flutter build web --release
 
 - Package manager is Bun (`api/bun.lock`, CI uses `--frozen-lockfile`). `api/GEMINI.md` says pnpm; that is stale. Do not add a pnpm or npm lockfile.
 - `food/` keeps its own pnpm lockfile (`food/pnpm-lock.yaml`) for the small Express static server; its Flutter package is named `webdiet` and keeps `food/pubspec.lock`. Food CI is path-filtered in `.github/workflows/food.yml`.
-- Env vars (names only, values stay out of git): `FIREBASE_ENABLED`, `AUTH_MOC_ENABLED`, `AUTH_MOC_JSON`, `REDIS_URL`, `TELEGRAM_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_DIGEST_HOUR_UTC`, `SA_*`. `NODE_ENV=production` refuses to boot with mock auth.
+- Env vars (names only, values stay out of git): `FIREBASE_ENABLED`, `AUTH_MOC_ENABLED`, `AUTH_MOC_JSON`, `REDIS_URL`, `CORS_ORIGINS`, `REGISTRATION_INVITE_ONLY`, `ANTHROPIC_API_KEY` and `COACH_MODEL` (AI coach), `TELEGRAM_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_DIGEST_HOUR_UTC`, `SA_*`. `NODE_ENV=production` refuses to boot with mock auth.
 - Local dev uses mock auth: `Authorization: Bearer mock-token:<uid>` with the homologation personas from `api/prisma/seed-homologation.ts`.
 - Generated files: `app/**/*.g.dart` is tracked. Regenerate with build_runner; never hand-edit.

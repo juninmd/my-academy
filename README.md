@@ -13,7 +13,7 @@ Students log their training, personal trainers follow their students, and gym ow
 [![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)](docker-compose.yml)
 [![Coverage](https://img.shields.io/badge/API%20coverage-100%25-brightgreen)](api/vitest.config.ts)
 
-<img src="docs/screenshots/login-desktop.png" alt="My Academy login screen on desktop" width="820">
+<img src="docs/screenshots/student-home-desktop.png" alt="Student dashboard on desktop: today's workout, weekly goal and recent progress" width="820">
 
 </div>
 
@@ -34,35 +34,41 @@ Telegram alerts need a linked chat: the app shows a one-time code that the user 
 
 Onboarding asks for the role once and saves it on the server, so a new device skips it.
 
+**Works with what you already use**
+
+- Bring your history: CSV from Strong, Hevy or FitNotes, the Hevy Pro API, and body weight from Apple Health. Export everything as JSON or CSV.
+- Telegram alerts for trainers and gym owners: student workouts, absences and overdue payments (optional).
+- An [MCP server](mcp/) lets an AI assistant read a student's progress, recovery and body weight.
+
 ## 📸 Screenshots
 
-### Student (mobile)
+All names and numbers below are fictional, from the local demo stack.
+
+### On the phone
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/login.png" width="200" alt="Login"><br><sub>Login</sub></td>
-    <td align="center"><img src="docs/screenshots/student-home.png" width="200" alt="Home dashboard"><br><sub>Home dashboard</sub></td>
-    <td align="center"><img src="docs/screenshots/workout-details.png" width="200" alt="Workout details"><br><sub>Workout plan</sub></td>
-    <td align="center"><img src="docs/screenshots/workout-player.png" width="200" alt="Workout player"><br><sub>Workout player</sub></td>
+    <td align="center"><img src="docs/screenshots/student-home.png" width="200" alt="Home: today's workout, weekly goal and tip of the day"><br><sub>Home · today's workout</sub></td>
+    <td align="center"><img src="docs/screenshots/workout-details.png" width="200" alt="Workout plan with exercises, sets and rest"><br><sub>Workout plan</sub></td>
+    <td align="center"><img src="docs/screenshots/workout-player.png" width="200" alt="Workout player with sets, load and last performance"><br><sub>Workout player</sub></td>
+    <td align="center"><img src="docs/screenshots/calendar.png" width="200" alt="Calendar with trained days and the sessions of one day"><br><sub>Calendar</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/workout-summary.png" width="200" alt="Workout summary"><br><sub>Workout summary</sub></td>
-    <td align="center"><img src="docs/screenshots/calendar.png" width="200" alt="Calendar"><br><sub>Calendar</sub></td>
-    <td align="center"><img src="docs/screenshots/progress.png" width="200" alt="Progress analytics"><br><sub>Progress</sub></td>
-    <td align="center"><img src="docs/screenshots/personal-students.png" width="200" alt="Personal trainer students"><br><sub>Personal trainer · students</sub></td>
+    <td align="center"><img src="docs/screenshots/progress.png" width="200" alt="Weekly volume and sets charts"><br><sub>Progress</sub></td>
+    <td align="center"><img src="docs/screenshots/records.png" width="200" alt="Personal records with estimated one-rep max"><br><sub>Records</sub></td>
+    <td align="center"><img src="docs/screenshots/musculos-recuperacao.png" width="200" alt="Push and pull balance and recovery by muscle"><br><sub>Muscle balance and recovery</sub></td>
+    <td align="center"><img src="docs/screenshots/personal-students.png" width="200" alt="Personal trainer list of students"><br><sub>Personal trainer · students</sub></td>
   </tr>
 </table>
 
-### Desktop
+### On the desktop
 
-On wide screens the bottom bar becomes a side navigation rail and content is centered.
-
-<img src="docs/screenshots/student-home-desktop.png" alt="Student dashboard on desktop" width="820">
+On wide screens the bottom bar becomes a side navigation.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/owner-gym-desktop.png" alt="Gym owner members"><br><sub>Gym owner · members</sub></td>
-    <td align="center"><img src="docs/screenshots/owner-payments-desktop.png" alt="Gym owner payments"><br><sub>Gym owner · payments</sub></td>
+    <td align="center"><img src="docs/screenshots/owner-gym-desktop.png" alt="Gym owner dashboard with members"><br><sub>Gym owner · members</sub></td>
+    <td align="center"><img src="docs/screenshots/owner-payments-desktop.png" alt="Gym owner payments: paid, pending and overdue"><br><sub>Gym owner · payments</sub></td>
   </tr>
 </table>
 
