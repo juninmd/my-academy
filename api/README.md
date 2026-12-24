@@ -34,8 +34,12 @@ bun run start:dev
 ```
 
 API documentation: <http://localhost:9000/reference> (Scalar) and
-<http://localhost:9000/docs> (Swagger UI). Routes are served under `/api`; `GET /health`
-and the docs are outside that prefix.
+<http://localhost:9000/docs> (Swagger UI). Routes are served under `/api`; `GET /health`,
+`GET /health/ready` and the docs are outside that prefix.
+
+`/health` says the process is running. `/health/ready` also asks the database and answers
+`503` when it does not reply in 2 seconds: use it to decide where to send traffic. On
+`SIGTERM` the API finishes the requests in progress before it disconnects.
 
 ### Environment variables
 

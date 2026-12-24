@@ -46,6 +46,8 @@ async function bootstrap() {
     );
 
     const port = process.env.PORT || 9000;
+    // SIGTERM (every deploy): finish the requests in progress, then disconnect.
+    app.enableShutdownHooks();
     await app.listen(port);
     logger.log(`Servidor iniciado na porta ${port}`);
   } catch (error) {

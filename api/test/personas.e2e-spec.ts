@@ -50,6 +50,7 @@ describeDb('Personas homologation (real Postgres + Redis)', () => {
 
   it('serves health without a token', async () => {
     await request(app.getHttpServer()).get('/health').expect(200);
+    await request(app.getHttpServer()).get('/health/ready').expect(200);
   });
 
   it('answers 401, not 403, without a valid token', async () => {

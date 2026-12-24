@@ -10,7 +10,7 @@ export function configureApp(app: INestApplication): void {
     }),
   );
 
-  app.setGlobalPrefix('api', { exclude: ['docs', 'health'] });
+  app.setGlobalPrefix('api', { exclude: ['docs', 'health', 'health/ready'] });
 
   const allowedOrigins = (process.env.CORS_ORIGINS || '')
     .split(',')
