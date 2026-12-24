@@ -1,6 +1,7 @@
 import { AppModule } from './app.module.js';
 import { MiddlewareConsumer, RequestMethod } from '@nestjs/common';
 import { PreauthMiddleware } from './auth/firebase.auth.js';
+import { parseBody } from './http/parse-body.js';
 
 describe('AppModule', () => {
   let appModule: AppModule;
@@ -31,7 +32,10 @@ describe('AppModule', () => {
 
     appModule.configure(consumer as unknown as MiddlewareConsumer);
 
-    expect(consumer.apply).toHaveBeenCalledWith(PreauthMiddleware);
+    expect(consumer.apply.mock.calls).toEqual([
+      [PreauthMiddleware],
+      [parseBody],
+    ]);
     expect(consumer.exclude).toHaveBeenCalledWith(
       { path: 'health', method: RequestMethod.GET },
       { path: 'api/health', method: RequestMethod.GET },
@@ -55,6 +59,6 @@ describe('AppModule', () => {
 
     appModule.configure(consumer as unknown as MiddlewareConsumer);
 
-    expect(consumer.apply).not.toHaveBeenCalled();
+    expect(consumer.apply).not.toHaveBeenCalledWith(PreauthMiddleware);
   });
 });
