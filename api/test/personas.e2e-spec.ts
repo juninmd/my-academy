@@ -141,6 +141,40 @@ describeDb('Personas homologation (real Postgres + Redis)', () => {
     expect(sessions.body).toHaveLength(1);
   });
 
+  it('student edits a saved plan with the body the app sends (row ids included)', async () => {
+    const url = `/api/workouts-groups/${groupId}`;
+    const saved = await as(app, student).get(url).expect(200);
+    const [workout] = saved.body.workouts;
+    await as(app, student)
+      .patch(`/api/workouts/${workout.id}`, { supersetGroup: 'A' })
+      .expect(200);
+
+    const series = { repetitions: 12, weight: 25, rest: 90 };
+    await as(app, student)
+      .put(url, {
+        name: 'Treino A',
+        image: 'https://x.dev/a.png',
+        userId: student.uid,
+        workouts: [
+          {
+            id: workout.id,
+            exerciseId,
+            description: '',
+            workoutSeries: [series],
+          },
+        ],
+      })
+      .expect(200);
+
+    const edited = await as(app, student).get(url).expect(200);
+    expect(edited.body.workouts).toHaveLength(1);
+    expect(edited.body.workouts[0]).toMatchObject({
+      exerciseId,
+      supersetGroup: 'A',
+      workoutSeries: [series],
+    });
+  });
+
   it('keeps strangers out of the student data', async () => {
     await as(app, stranger)
       .get(`/api/workouts-groups/user/${student.uid}`)
