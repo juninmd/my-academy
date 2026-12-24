@@ -209,6 +209,39 @@ describeDb('Personas homologation (real Postgres + Redis)', () => {
       .expect(403);
   });
 
+  it('shows a profile only to its owner and to their personal trainer', async () => {
+    const profile = `/api/users/${student.uid}`;
+    const byEmail = `/api/users?email=${student.email}`;
+
+    const own = await as(app, student).get(profile).expect(200);
+    expect(own.body).toMatchObject({ id: student.uid, role: 'STUDENT' });
+    await as(app, personal).get(profile).expect(200);
+    await as(app, stranger).get(profile).expect(403);
+
+    // First login: the app relies on 404 to register the account.
+    const { uid } = stranger;
+    await prisma.users.delete({ where: { id: uid } });
+    await as(app, stranger).get(`/api/users/${uid}`).expect(404);
+    await as(app, stranger)
+      .post('/api/users', {
+        id: uid,
+        name: stranger.name,
+        email: stranger.email,
+      })
+      .expect(201);
+
+    await as(app, stranger).get(byEmail).expect(403);
+    const found = await as(app, personal).get(byEmail).expect(200);
+    expect(found.body).toEqual([
+      {
+        id: student.uid,
+        name: student.name,
+        email: student.email,
+        photoUrl: 'https://myacademy.dev/avatar.png',
+      },
+    ]);
+  });
+
   it('links Telegram only through the bot, with a one-time code', async () => {
     const settingsUrl = `/api/telegram/users/${personal.uid}`;
     const before = await as(app, personal).get(settingsUrl).expect(200);

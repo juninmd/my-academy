@@ -14,7 +14,9 @@ import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { FindUserDto } from './dto/find-user.dto.js';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { Role } from '@prisma/client';
 import { User } from './entities/user.entity.js';
+import { UserContact } from './entities/user-contact.entity.js';
 import { AccessService } from '../access/access.service.js';
 import { InvitesService } from '../invites/invites.service.js';
 import { CurrentUserId } from '../access/current-user.decorator.js';
@@ -55,13 +57,18 @@ export class UsersController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'List all users' })
+  @ApiOperation({ summary: 'Find a user by email (personal trainers only)' })
   @ApiResponse({
     status: 200,
-    description: 'Return all users.',
-    type: [User],
+    description: 'Contact data of the user with this email, or an empty list.',
+    type: [UserContact],
   })
-  findAll(@Query() query: FindUserDto): Promise<User[]> {
+  @ApiResponse({ status: 403, description: 'Not a personal trainer.' })
+  async findAll(
+    @Query() query: FindUserDto,
+    @CurrentUserId() actor: string | undefined,
+  ): Promise<UserContact[]> {
+    await this.accessService.assertRole(actor, Role.PERSONAL, Role.ADMIN);
     return this.usersService.findAll(query.email);
   }
 
@@ -72,8 +79,13 @@ export class UsersController {
     description: 'Return the user.',
     type: User,
   })
+  @ApiResponse({ status: 403, description: 'Not you nor your student.' })
   @ApiResponse({ status: 404, description: 'User not found.' })
-  findOne(@Param('id') id: string): Promise<User> {
+  async findOne(
+    @Param('id') id: string,
+    @CurrentUserId() actor: string | undefined,
+  ): Promise<User> {
+    await this.accessService.assertCanActFor(actor, id);
     return this.usersService.findOne(id);
   }
 
