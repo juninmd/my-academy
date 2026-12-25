@@ -10,7 +10,7 @@ import {
 } from './gym-members.service.js';
 
 describe('GymMembersService', () => {
-  const prisma = {
+  const prisma: any = {
     users: { findUnique: vi.fn() },
     plan: { findFirst: vi.fn() },
     subscription: {
@@ -21,9 +21,10 @@ describe('GymMembersService', () => {
       updateMany: vi.fn(),
     },
     payment: { findFirst: vi.fn(), findMany: vi.fn(), update: vi.fn() },
-    $transaction: vi.fn((ops: unknown[]) => Promise.all(ops)),
+    $executeRaw: vi.fn(),
+    $transaction: vi.fn((work: (tx: unknown) => unknown) => work(prisma)),
   };
-  const service = new GymMembersService(prisma as any);
+  const service = new GymMembersService(prisma);
   const now = new Date(2026, 0, 31);
   const dto = { email: 'a@x.io', planId: 2 };
 
@@ -54,6 +55,10 @@ describe('GymMembersService', () => {
         ConflictException,
       );
       expect(prisma.subscription.create).not.toHaveBeenCalled();
+      // The check only counts under the lock.
+      expect(prisma.$executeRaw.mock.invocationCallOrder[0]).toBeLessThan(
+        prisma.subscription.findFirst.mock.invocationCallOrder[0],
+      );
     });
 
     it('enrolls with an end date from the plan and a pending first payment', async () => {
