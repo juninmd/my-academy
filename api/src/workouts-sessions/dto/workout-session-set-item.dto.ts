@@ -1,25 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsInt, IsNumber, IsOptional, IsString, Min } from 'class-validator';
+import { CreateSetLogDto } from '../../exercise-logs/dto/create-exercise-log.dto.js';
 
-export class WorkoutSessionSetItemDto {
-  @ApiProperty()
-  @IsInt()
-  @Min(0)
-  reps: number;
-
-  @ApiProperty()
-  @IsNumber({ maxDecimalPlaces: 2 })
-  @Min(0)
-  weight: number;
-
-  @ApiPropertyOptional()
-  @IsOptional()
-  @IsInt()
-  @Min(0)
-  rpe?: number;
-
-  @ApiPropertyOptional()
-  @IsOptional()
-  @IsString()
-  type?: string;
-}
+/** A set saved with a session follows the same limits as a set logged on its own. */
+export class WorkoutSessionSetItemDto extends CreateSetLogDto {}

@@ -167,6 +167,18 @@ describe('Homologation (e2e)', () => {
     });
   });
 
+  it('answers 400, not 500, to a calendar month that does not exist', async () => {
+    const res = await request(app.getHttpServer())
+      .get('/workouts-sessions/user-1?year=abc&month=13')
+      .expect(400);
+    expect(res.body.message).toEqual(
+      expect.arrayContaining([
+        'year must be an integer number',
+        'month must not be greater than 12',
+      ]),
+    );
+  });
+
   describe('5. Personal Trainer', () => {
     it('should let a personal trainer link a student', () => {
       const dto = {

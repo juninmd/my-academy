@@ -61,7 +61,7 @@ describe('WorkoutsSessionsController', () => {
   });
 
   it('findAll', async () => {
-    await controller.findAll('u1', { year: '2023', month: '1' }, 'u1');
+    await controller.findAll('u1', { year: 2023, month: 1 }, 'u1');
     expect(accessService.assertCanActFor).toHaveBeenCalledWith('u1', 'u1');
     expect(service.findAll).toHaveBeenCalledWith('u1', 2023, 1);
   });

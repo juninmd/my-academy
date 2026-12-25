@@ -1,12 +1,16 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
   IsOptional,
   IsNumber,
   IsDate,
   IsArray,
+  IsInt,
+  Min,
   ValidateNested,
 } from 'class-validator';
+import { IsReasonableDate } from '../../validation/is-reasonable-date.js';
 import { WorkoutSessionItemDto } from './workout-session-item.dto.js';
 
 export class CreateWorkoutsSessionsDto {
@@ -16,7 +20,8 @@ export class CreateWorkoutsSessionsDto {
   readonly id?: number;
 
   @ApiProperty({ required: true, description: 'Treino' })
-  @IsNumber()
+  @IsInt()
+  @Min(1)
   readonly workoutGroupId: number;
 
   @ApiProperty({
@@ -24,11 +29,13 @@ export class CreateWorkoutsSessionsDto {
     default: new Date(),
   })
   @IsDate()
+  @IsReasonableDate()
   @Type(() => Date)
   readonly date: Date;
 
   @ApiPropertyOptional({ type: [WorkoutSessionItemDto] })
   @IsArray()
+  @ArrayMaxSize(50)
   @IsOptional()
   @ValidateNested({ each: true })
   @Type(() => WorkoutSessionItemDto)
