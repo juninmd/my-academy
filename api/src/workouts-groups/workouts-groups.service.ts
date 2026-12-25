@@ -8,6 +8,7 @@ import { Prisma } from '@prisma/client';
 import { CreateWorkoutsGroupDto } from './dto/create-workouts-group.dto.js';
 import { UpdateWorkoutsGroupDto } from './dto/update-workouts-group.dto.js';
 import { PrismaService } from '../prisma.service.js';
+import { keepSupersets } from './keep-supersets.js';
 import { WorkoutsGroup } from './entities/workouts-group.entity.js';
 import { CreateWorkoutNestedDto } from '../workouts/dto/create-workout-nested.dto.js';
 
@@ -104,7 +105,9 @@ export class WorkoutsGroupsService {
             image,
             userId,
             workouts: {
-              create: this.mapWorkoutsCreate(workouts),
+              create: this.mapWorkoutsCreate(
+                keepSupersets(existing.workouts, workouts),
+              ),
             },
           },
           include: GROUP_INCLUDE,

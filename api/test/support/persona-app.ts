@@ -62,6 +62,8 @@ export function as(app: INestApplication, who: Persona) {
     get: (url: string) => agent.get(url).set('Authorization', auth),
     post: (url: string, body: object) =>
       agent.post(url).set('Authorization', auth).send(body),
+    put: (url: string, body: object) =>
+      agent.put(url).set('Authorization', auth).send(body),
     patch: (url: string, body: object) =>
       agent.patch(url).set('Authorization', auth).send(body),
     delete: (url: string) => agent.delete(url).set('Authorization', auth),

@@ -29,6 +29,15 @@ export class Workout {
   methodId: number | null;
 
   @ApiProperty({
+    example: 'A',
+    description: 'Superset label shared by exercises done back to back',
+    required: false,
+    nullable: true,
+    type: String,
+  })
+  supersetGroup?: string | null;
+
+  @ApiProperty({
     example: '2023-01-01T00:00:00.000Z',
     description: 'Creation date',
   })

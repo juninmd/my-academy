@@ -297,6 +297,38 @@ describe('WorkoutsGroupsService', () => {
       );
     });
 
+    it('keeps the superset label of an exercise saved without one', async () => {
+      (prisma.workoutsGroups.findUnique as Mock).mockResolvedValue({
+        id: 1,
+        userId: 'user1',
+        workouts: [
+          { exerciseId: 7, supersetGroup: 'A' },
+          { exerciseId: 8, supersetGroup: 'A' },
+          { exerciseId: 9, supersetGroup: null },
+        ],
+      });
+      (prisma.workoutsGroups.update as Mock).mockResolvedValue({ id: 1 });
+
+      await service.update(1, {
+        workouts: [
+          { exerciseId: 7 },
+          { exerciseId: 8, supersetGroup: null },
+          { exerciseId: 9 },
+          { exerciseId: 10, supersetGroup: 'B' },
+        ],
+      } as any);
+
+      const { data } = (prisma.workoutsGroups.update as Mock).mock.calls[0][0];
+      expect(
+        data.workouts.create.map((w: any) => [w.exerciseId, w.supersetGroup]),
+      ).toEqual([
+        [7, 'A'],
+        [8, null],
+        [9, null],
+        [10, 'B'],
+      ]);
+    });
+
     it('should throw NotFoundException if group not found', async () => {
       (prisma.workoutsGroups.findUnique as Mock).mockResolvedValue(null);
       await expect(service.update(1, {} as any)).rejects.toThrow(
