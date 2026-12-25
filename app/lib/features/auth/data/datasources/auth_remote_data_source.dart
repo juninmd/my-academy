@@ -5,6 +5,7 @@ import '../../../../core/exceptions/failure.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/utils/logger.dart';
 import '../models/user_dto.dart';
+import 'auth_error_message.dart';
 
 abstract class AuthRemoteDataSource {
   Future<UserDto> signInWithGoogle();
@@ -40,7 +41,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         googleUser = await _googleSignIn.authenticate();
       } on GoogleSignInException catch (e) {
         if (e.code == GoogleSignInExceptionCode.canceled) {
-          throw const AuthFailure('Google Sign-In canceled');
+          throw AuthFailure(authErrorMessage(e));
         }
         rethrow;
       }
@@ -54,12 +55,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       final User? user = userCredential.user;
 
       if (user == null) {
-        throw const AuthFailure('Failed to sign in with Firebase');
+        throw AuthFailure(authErrorMessage('Firebase returned no user'));
       }
 
       final token = await user.getIdToken();
       if (token == null) {
-        throw const AuthFailure('Failed to retrieve ID Token');
+        throw AuthFailure(authErrorMessage('Failed to retrieve ID Token'));
       }
 
       // Update ApiClient with new token
@@ -89,7 +90,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     } catch (e) {
       if (e is AuthFailure) rethrow;
       logger.e('Sign in error', error: e);
-      throw AuthFailure(e.toString());
+      throw AuthFailure(authErrorMessage(e));
     }
   }
 
@@ -123,10 +124,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       return userDto;
     } on FirebaseAuthException catch (e) {
       logger.e('Firebase Email Sign In Error', error: e);
-      throw AuthFailure(e.message ?? 'Authentication failed');
+      throw AuthFailure(authErrorMessage(e));
     } catch (e) {
       logger.e('Sign in error', error: e);
-      throw AuthFailure(e.toString());
+      throw AuthFailure(authErrorMessage(e));
     }
   }
 
@@ -173,10 +174,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       return userDto;
     } on FirebaseAuthException catch (e) {
       logger.e('Firebase Email Sign Up Error', error: e);
-      throw AuthFailure(e.message ?? 'Registration failed');
+      throw AuthFailure(authErrorMessage(e));
     } catch (e) {
       logger.e('Sign up error', error: e);
-      throw AuthFailure(e.toString());
+      throw AuthFailure(authErrorMessage(e));
     }
   }
 
