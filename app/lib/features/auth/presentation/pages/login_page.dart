@@ -5,33 +5,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/auth_provider.dart';
 import '../widgets/login_background.dart';
+import '../widgets/login_form.dart';
 
-class LoginPage extends ConsumerStatefulWidget {
+class LoginPage extends ConsumerWidget {
   const LoginPage({super.key});
 
   @override
-  ConsumerState<LoginPage> createState() => _LoginPageState();
-}
-
-class _LoginPageState extends ConsumerState<LoginPage> {
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(authNotifierProvider, (previous, next) {
       next.whenOrNull(
         error: (error, stack) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Authentication failed: $error'),
+              content: Text('$error'),
               backgroundColor: Theme.of(context).colorScheme.error,
             ),
           );
@@ -39,7 +25,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       );
     });
 
-    final authState = ref.watch(authNotifierProvider);
+    final busy = ref.watch(authNotifierProvider).isLoading;
+    final auth = ref.read(authNotifierProvider.notifier);
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -117,124 +104,35 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                       ?.copyWith(color: Colors.white),
                                 ),
                                 const SizedBox(height: 24),
-                                if (authState.isLoading)
-                                  const CircularProgressIndicator()
-                                else ...[
-                                  TextField(
-                                    controller: _emailController,
-                                    decoration: InputDecoration(
-                                      hintText: 'Email',
-                                      filled: true,
-                                      fillColor: Colors.white.withValues(
-                                        alpha: 0.1,
-                                      ),
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                        borderSide: BorderSide.none,
-                                      ),
-                                      hintStyle: const TextStyle(
-                                        color: Colors.white70,
-                                      ),
-                                    ),
-                                    style: const TextStyle(color: Colors.white),
-                                    keyboardType: TextInputType.emailAddress,
-                                  ),
-                                  const SizedBox(height: 16),
-                                  TextField(
-                                    controller: _passwordController,
-                                    decoration: InputDecoration(
-                                      hintText: 'Senha',
-                                      filled: true,
-                                      fillColor: Colors.white.withValues(
-                                        alpha: 0.1,
-                                      ),
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                        borderSide: BorderSide.none,
-                                      ),
-                                      hintStyle: const TextStyle(
-                                        color: Colors.white70,
+                                LoginForm(
+                                  busy: busy,
+                                  onSignIn: auth.signInWithEmail,
+                                  onSignUp: auth.signUpWithEmail,
+                                ),
+                                const SizedBox(height: 16),
+                                const Text(
+                                  'OU',
+                                  style: TextStyle(color: Colors.white54),
+                                ),
+                                const SizedBox(height: 16),
+                                SizedBox(
+                                  width: double.infinity,
+                                  height: 50,
+                                  child: ElevatedButton.icon(
+                                    icon: const Icon(Icons.login, size: 20),
+                                    label: const Text('Entrar com Google'),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.white,
+                                      foregroundColor: Colors.black,
+                                      textStyle: const TextStyle(
+                                        fontWeight: FontWeight.bold,
                                       ),
                                     ),
-                                    style: const TextStyle(color: Colors.white),
-                                    obscureText: true,
+                                    onPressed: busy
+                                        ? null
+                                        : auth.signInWithGoogle,
                                   ),
-                                  const SizedBox(height: 24),
-                                  SizedBox(
-                                    width: double.infinity,
-                                    height: 50,
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor:
-                                            Theme.of(context).primaryColor,
-                                        foregroundColor: Colors.white,
-                                        textStyle: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      onPressed: () {
-                                        ref
-                                            .read(authNotifierProvider.notifier)
-                                            .signInWithEmail(
-                                              _emailController.text,
-                                              _passwordController.text,
-                                            );
-                                      },
-                                      child: const Text('Entrar com Email'),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 16),
-                                  SizedBox(
-                                    width: double.infinity,
-                                    height: 50,
-                                    child: OutlinedButton(
-                                      style: OutlinedButton.styleFrom(
-                                        foregroundColor: Colors.white,
-                                        side: const BorderSide(
-                                          color: Colors.white,
-                                        ),
-                                        textStyle: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      onPressed: () {
-                                        ref
-                                            .read(authNotifierProvider.notifier)
-                                            .signUpWithEmail(
-                                              _emailController.text,
-                                              _passwordController.text,
-                                            );
-                                      },
-                                      child: const Text('Criar Conta'),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 16),
-                                  const Text(
-                                    'OU',
-                                    style: TextStyle(color: Colors.white54),
-                                  ),
-                                  const SizedBox(height: 16),
-                                  SizedBox(
-                                    width: double.infinity,
-                                    height: 50,
-                                    child: ElevatedButton.icon(
-                                      icon: const Icon(Icons.login, size: 20),
-                                      label: const Text('Entrar com Google'),
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.white,
-                                        foregroundColor: Colors.black,
-                                        textStyle: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      onPressed: () {
-                                        ref
-                                            .read(authNotifierProvider.notifier)
-                                            .signInWithGoogle();
-                                      },
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ],
                             ),
                           ),

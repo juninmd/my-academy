@@ -60,7 +60,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     final button = tester.getSize(
-      find.widgetWithText(OutlinedButton, 'Criar Conta'),
+      find.widgetWithText(OutlinedButton, 'Criar conta'),
     );
     expect(button.width, lessThanOrEqualTo(488));
   });
