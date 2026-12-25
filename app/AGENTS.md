@@ -1,29 +1,27 @@
-# 🧠 AGENTS.md - My Academy Intelligence System
+# AGENTS.md: Flutter app
 
-## 👤 AI Personas
+Read the [root AGENTS.md](../AGENTS.md) first: commands, personas and repository rules live there.
 
-### 1. Jules-Architect (System Architect)
-- **Role**: Designing the overall Flutter architecture and API orchestration.
-- **Focus**: Scalability, Clean Architecture, and process integrity.
-- **Vibe**: Direct, analytical, and strategic.
+## Where things are
 
-### 2. Spark-Flutter (UI/UX Expert)
-- **Role**: Crafting the visual identity and responsive widgets.
-- **Focus**: Aesthetics, micro-interactions, and accessibility.
-- **Vibe**: Creative, detail-oriented, and "widget-obsessed".
+- `lib/features/<feature>/`: `data/` (DTOs, data sources, repositories), `domain/` (entities, interfaces), `presentation/` (pages, widgets, providers)
+- `lib/core/network/`: `ApiClient` (Dio), retries, server wake-up banner and the local mock session
+- `lib/core/router/`: routes (`app_router.dart`) and the tabs each role sees (`app_destinations.dart`)
+- `lib/core/theme/`: `pulse_tokens.dart` holds colors, radii and motion; use them instead of raw values
+- `lib/core/widgets/`: shared widgets, `pulse/` first
+- `test/`: mirrors `lib/`
 
-### 3. Bolt-Orchestrator (DevOps & Testing)
-- **Role**: Managing CI/CD pipelines and integration tests.
-- **Focus**: Netlify deployment, build automation, and E2E reliability.
-- **Vibe**: Fast, technical, and "CI/CD-first".
+## Rules
 
-## 📜 Development Rules (Antigravity)
+1. **Max 150 lines per widget or file.** Extract a widget when it grows.
+2. Prefer composition over inheritance for UI components.
+3. No dynamic types unless strictly necessary; data and domain layers return `Either<Failure, T>`.
+4. Never show a raw exception to the person: map it to a short sentence in pt-BR.
+5. `flutter analyze` and `flutter test` must pass before a change is done.
+6. `*.g.dart` files are generated and tracked: run build_runner, never edit them by hand.
 
-1. **Size Limit**: **Max 150 lines per widget/file**. Refactor if logic grows too large.
-2. **Clean Code**: Prioritize composition over inheritance for UI components.
-3. **Strict Typing**: No dynamic types unless strictly necessary.
-4. **Validation**: All changes require a successful run of `flutter test`.
+## Gotchas
 
-## 🤝 Interaction Protocol
-- Follow the **Plan -> Act -> Validate** cycle for new features.
-- The `GEMINI.md` file serves as the core instruction set for the AI.
+- `flutter test` runs without a server. Override providers in a `ProviderScope` instead of calling the API.
+- Hive boxes (`workouts`, `exercise_logs`) are opened in `main.dart`; tests that read them must open them first.
+- Exercise pictures come from the catalog URL. When one is missing, `AppImage` shows a dumbbell.
