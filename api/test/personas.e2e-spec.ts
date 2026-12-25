@@ -349,8 +349,12 @@ describeDb('Personas homologation (real Postgres + Redis)', () => {
       .expect(201);
 
     const enroll = { email: student.email, planId: plan.body.id };
-    await as(app, owner).post(`${base}/subscriptions`, enroll).expect(201);
-    await as(app, owner).post(`${base}/subscriptions`, enroll).expect(409);
+    const clicks = await Promise.all(
+      [1, 2, 3, 4].map(() =>
+        as(app, owner).post(`${base}/subscriptions`, enroll),
+      ),
+    );
+    expect(clicks.map((r) => r.status).sort()).toEqual([201, 409, 409, 409]);
     await as(app, stranger).get(`${base}/dashboard`).expect(403);
 
     const payments = await as(app, owner).get(`${base}/payments`).expect(200);

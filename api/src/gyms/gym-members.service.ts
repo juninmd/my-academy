@@ -49,14 +49,18 @@ export class GymMembersService {
     if (!user) throw new NotFoundException('Aluno não encontrado');
     if (!plan) throw new BadRequestException('Plano não pertence à academia');
 
-    const active = await this.prismaService.subscription.findFirst({
-      where: { gymId, userId: user.id, ...activeOn(now) },
-      select: { id: true },
-    });
-    if (active) throw new ConflictException('Aluno já possui matrícula ativa');
+    return this.prismaService.$transaction(async (tx) => {
+      // One enrollment at a time per student and gym: a double click must not charge twice.
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(${gymId}::int, hashtext(${user.id}))`;
 
-    const [, created] = await this.prismaService.$transaction([
-      this.prismaService.subscription.updateMany({
+      const active = await tx.subscription.findFirst({
+        where: { gymId, userId: user.id, ...activeOn(now) },
+        select: { id: true },
+      });
+      if (active)
+        throw new ConflictException('Aluno já possui matrícula ativa');
+
+      await tx.subscription.updateMany({
         where: {
           gymId,
           userId: user.id,
@@ -64,8 +68,8 @@ export class GymMembersService {
           endDate: { lte: now },
         },
         data: { status: SubscriptionStatus.EXPIRED },
-      }),
-      this.prismaService.subscription.create({
+      });
+      return tx.subscription.create({
         data: {
           gymId,
           userId: user.id,
@@ -79,9 +83,8 @@ export class GymMembersService {
           plan: true,
           payments: true,
         },
-      }),
-    ]);
-    return created;
+      });
+    });
   }
 
   async findSubscriptions(gymId: number, q: FindSubscriptionsDto) {
