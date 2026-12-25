@@ -102,7 +102,25 @@ class CalendarPage extends HookConsumerWidget {
                             formatButtonVisible: false,
                             titleCentered: true,
                           ),
+                          // The default 16 cuts the tail of "seg.", "qua." and "qui.".
+                          daysOfWeekHeight: 28,
                           calendarStyle: CalendarStyle(
+                            selectedDecoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.primary,
+                              shape: BoxShape.circle,
+                            ),
+                            selectedTextStyle: TextStyle(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              fontSize: 16,
+                            ),
+                            todayDecoration: BoxDecoration(
+                              border: Border.all(
+                                color: Theme.of(context).colorScheme.primary,
+                                width: 2,
+                              ),
+                              shape: BoxShape.circle,
+                            ),
+                            todayTextStyle: const TextStyle(fontSize: 16),
                             markerDecoration: BoxDecoration(
                               color: Theme.of(context).colorScheme.primary,
                               shape: BoxShape.circle,
