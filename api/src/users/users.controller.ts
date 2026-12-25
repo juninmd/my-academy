@@ -114,6 +114,10 @@ export class UsersController {
     type: User,
   })
   @ApiResponse({ status: 404, description: 'User not found.' })
+  @ApiResponse({
+    status: 409,
+    description: 'Kept: the user has assessments, memberships or payments.',
+  })
   remove(
     @Param('id') id: string,
     @CurrentUserId() actor: string | undefined,

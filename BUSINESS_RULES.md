@@ -9,6 +9,7 @@
 **Regras de Negócio:**
 - **Roles:** O sistema divide os usuários em três perfis estritos: `ADMIN`, `PERSONAL` e `STUDENT`.
 - **Perfil Estendido (Personal):** Usuários com role `PERSONAL` possuem uma entidade vinculada `PersonalProfile` obrigatória, contendo `CREF`, especialidades e biografia.
+- **Exclusão de Conta:** Quem tem avaliação física (recebida ou feita), matrícula ou pagamento não pode ser excluído: a API responde `409` com o motivo e nada é apagado. Sem esses registros, a conta é excluída junto com os treinos e registros da própria pessoa.
 
 ## 2. Módulo de Exercícios (Exercises)
 **Funcionalidades:**

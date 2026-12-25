@@ -23,6 +23,7 @@ describe('UsersService', () => {
   const prismaMock = {
     users: {
       findUnique: vi.fn(),
+      findUniqueOrThrow: vi.fn(),
       create: vi.fn(),
       findMany: vi.fn(),
       update: vi.fn(),
@@ -226,6 +227,26 @@ describe('UsersService', () => {
 
       await expect(service.remove('999')).rejects.toThrow(NotFoundException);
       expect(prismaMock.users.delete).toHaveBeenCalled();
+    });
+
+    it('explains which records keep the account from being deleted', async () => {
+      prismaMock.users.delete.mockRejectedValue(
+        Object.assign(new Error('Foreign key constraint'), { code: 'P2003' }),
+      );
+      prismaMock.users.findUniqueOrThrow.mockResolvedValue({
+        _count: {
+          assessments: 2,
+          assessmentsGiven: 0,
+          subscriptions: 1,
+          payments: 0,
+        },
+      });
+
+      await expect(service.remove('123')).rejects.toThrow(
+        new ConflictException(
+          'A conta não foi excluída porque tem avaliações físicas, matrículas',
+        ),
+      );
     });
 
     it('should throw Error if generic error is thrown', async () => {
