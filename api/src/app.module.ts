@@ -10,6 +10,7 @@ import { WorkoutsModule } from './workouts/workouts.module.js';
 import { WorkoutsGroupsModule } from './workouts-groups/workouts-groups.module.js';
 import { WorkoutsSessionsModule } from './workouts-sessions/workouts-sessions.module.js';
 import { PreauthMiddleware } from './auth/firebase.auth.js';
+import { parseBody } from './http/parse-body.js';
 import { HealthModule } from './health/health.module.js';
 import { ExerciseLogsModule } from './exercise-logs/exercise-logs.module.js';
 import { ProgressModule } from './progress/progress.module.js';
@@ -64,6 +65,7 @@ import { AccessModule } from './access/access.module.js';
 })
 export class AppModule {
   configure(consumer: MiddlewareConsumer) {
+    const everyRoute = { path: '{*splat}', method: RequestMethod.ALL };
     if (process.env.FIREBASE_ENABLED === 'true') {
       consumer
         .apply(PreauthMiddleware)
@@ -74,10 +76,9 @@ export class AppModule {
           { path: 'telegram/webhook', method: RequestMethod.POST },
           { path: 'api/telegram/webhook', method: RequestMethod.POST },
         )
-        .forRoutes({
-          path: '{*splat}',
-          method: RequestMethod.ALL,
-        });
+        .forRoutes(everyRoute);
     }
+    // After auth on purpose: a stranger's 25 MB is refused before it is read.
+    consumer.apply(parseBody).forRoutes(everyRoute);
   }
 }
