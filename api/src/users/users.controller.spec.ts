@@ -25,6 +25,8 @@ describe('UsersController', () => {
 
   const mockAccessService = {
     assertSelf: vi.fn(),
+    assertRole: vi.fn(),
+    assertCanActFor: vi.fn(),
   };
 
   beforeEach(async () => {
@@ -143,40 +145,54 @@ describe('UsersController', () => {
   });
 
   describe('findAll', () => {
-    it('should find users by email', async () => {
-      const result: User[] = [
-        {
-          id: '1',
-          name: 'User 1',
-          email: 'user1@example.com',
-          photoUrl: '',
-          createdAt: new Date(),
-          updatedAt: new Date(),
-        },
+    const query = { email: 'user1@example.com' };
+
+    it('lets a personal trainer find a student by email', async () => {
+      const result = [
+        { id: '1', name: 'User 1', email: query.email, photoUrl: '' },
       ];
       mockUsersService.findAll.mockResolvedValue(result);
 
-      expect(await controller.findAll({ email: 'user1@example.com' })).toBe(
-        result,
+      expect(await controller.findAll(query, 'trainer')).toBe(result);
+      expect(accessService.assertRole).toHaveBeenCalledWith(
+        'trainer',
+        'PERSONAL',
+        'ADMIN',
       );
-      expect(service.findAll).toHaveBeenCalledWith('user1@example.com');
+      expect(service.findAll).toHaveBeenCalledWith(query.email);
+    });
+
+    it('does not tell anyone else whether an email has an account', async () => {
+      mockAccessService.assertRole.mockRejectedValue(
+        new ForbiddenException('Access denied'),
+      );
+
+      await expect(controller.findAll(query, 'student')).rejects.toThrow(
+        ForbiddenException,
+      );
+      expect(service.findAll).not.toHaveBeenCalled();
     });
   });
 
   describe('findOne', () => {
     it('should find a user by id', async () => {
-      const result: User = {
-        id: '1',
-        name: 'User 1',
-        email: 'user1@example.com',
-        photoUrl: '',
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      };
+      const result = { id: '1', name: 'User 1' } as User;
       mockUsersService.findOne.mockResolvedValue(result);
 
-      expect(await controller.findOne('1')).toBe(result);
+      expect(await controller.findOne('1', '1')).toBe(result);
+      expect(accessService.assertCanActFor).toHaveBeenCalledWith('1', '1');
       expect(service.findOne).toHaveBeenCalledWith('1');
+    });
+
+    it('hides the profile from users without a contract', async () => {
+      mockAccessService.assertCanActFor.mockRejectedValue(
+        new ForbiddenException('Access denied'),
+      );
+
+      await expect(controller.findOne('1', '2')).rejects.toThrow(
+        ForbiddenException,
+      );
+      expect(service.findOne).not.toHaveBeenCalled();
     });
   });
 

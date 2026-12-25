@@ -102,13 +102,14 @@ describe('UsersService', () => {
   });
 
   describe('findAll', () => {
-    it('should return an array of users by email', async () => {
+    it('finds by email and reads only contact fields', async () => {
       prismaMock.users.findMany.mockResolvedValue([mockUser]);
 
       const result = await service.findAll('test@example.com');
 
       expect(prismaMock.users.findMany).toHaveBeenCalledWith({
         where: { email: 'test@example.com' },
+        select: { id: true, name: true, email: true, photoUrl: true },
       });
       expect(result).toEqual([mockUser]);
     });

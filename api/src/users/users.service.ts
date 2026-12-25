@@ -7,6 +7,7 @@ import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { PrismaService } from '../prisma.service.js';
 import { User } from './entities/user.entity.js';
+import { UserContact } from './entities/user-contact.entity.js';
 
 @Injectable()
 export class UsersService {
@@ -34,8 +35,11 @@ export class UsersService {
     });
   }
 
-  async findAll(email: string): Promise<User[]> {
-    return this.prismaService.users.findMany({ where: { email } });
+  async findAll(email: string): Promise<UserContact[]> {
+    return this.prismaService.users.findMany({
+      where: { email },
+      select: { id: true, name: true, email: true, photoUrl: true },
+    });
   }
 
   async findOne(id: string): Promise<User> {
