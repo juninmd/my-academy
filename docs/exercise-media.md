@@ -1,27 +1,27 @@
 # Exercise media
 
-Catalog exercise images are served from object storage, not bundled in the app.
+Catalog exercise pictures are drawings bundled in the app, about 0.5 MB for the 25 exercises.
 
-- **Source:** [yuhonas/free-exercise-db](https://github.com/yuhonas/free-exercise-db), released under the [Unlicense](https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE) (public domain). No attribution is required; this file keeps the provenance anyway.
-- **Mapping:** `api/prisma/exercise-media.ts` maps each seeded exercise to a free-exercise-db id and a slug. The seed stores `EXERCISE_MEDIA_BASE_URL/<slug>.webp` in `exercises.image`.
-- **Format:** one animated WebP per exercise, 720×480 on a white background, with two frames (start position, then end position) at 0.8 s each. That is about 50 KB per exercise.
-- **Location (PoC):** bucket `fast-dl-cs` on Magalu Object Storage, under the prefix `my-academy/exercises/v1/`. Objects are public-read, and the bucket answers CORS for GET, which Flutter web needs. Moving to a dedicated bucket only needs a new `EXERCISE_MEDIA_BASE_URL` and a re-seed.
+- **Sources:** 22 drawings from [Everkinetic](https://github.com/everkinetic/data) and 3 from [Workout Guide](https://github.com/bryllim/workout-guide), which extends it. Both are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- **What the license asks:** credit the authors, say that the drawings were changed, and share changed drawings under the same license. The exercise details screen shows the credit, and `CREDITS.txt` ships next to the files. Keep both. The license covers the drawings, not the app's code.
+- **Format:** one animated WebP per exercise, 720×480 on white, start position then end position, 0.8 s each. The figure stays inside the area that square and wide crops keep.
+- **Mapping:** `api/prisma/exercise-media.ts` maps the catalog name to a file in `app/assets/images/exercises/`. The seed stores that path in `exercises.image`.
+- **Approximations:** `Elevação Frontal com Kettlebel` shows a weight plate, `Tríceps Testa Barra W` a straight bar, and `Elevação de Quadril com Step` a bench and a barbell. No drawing with the exact equipment was found.
 
-## Regenerate or upload
+## Add or change a picture
 
-Requires `ffmpeg` built with libwebp. Keys are always read from the environment; never commit them.
+Add the slug and its source to `app/tool/exercise_images/sources.json`, then:
 
 ```bash
-cd api
-bun scripts/sync-exercise-media.ts --out ./media          # build only
-S3_ENDPOINT=https://br-se1.magaluobjects.com S3_BUCKET=fast-dl-cs \
-S3_ACCESS_KEY_ID=... S3_SECRET_ACCESS_KEY=... \
-  bun scripts/sync-exercise-media.ts --out ./media --upload
+pip install pillow numpy
+python3 app/tool/exercise_images/build.py
 ```
 
-Changing an existing image means a new prefix (`v2`), because clients cache each URL indefinitely.
+## Existing databases
 
-Rows seeded before this change still point at `assets/images/*.gif`. The seed rewrites those rows. Any other leftover shows the app's fallback icon.
+Earlier versions used photos from free-exercise-db, served from a bucket. That project now says [not to assume the photos are public domain](https://github.com/yuhonas/free-exercise-db#license--attribution), so the app no longer uses them.
+
+`bun run prisma:seed` moves the rows of earlier seeds, exercises and workout covers, to the drawings and leaves pictures that someone chose alone. Publish the app first: a version without the drawings shows the fallback icon for them.
 
 ## 3D figures
 

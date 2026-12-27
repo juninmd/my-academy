@@ -74,6 +74,7 @@ flutter:
     - assets/images/bg1.jpg
     - assets/images/bg2.jpg
     - assets/images/bg3.jpg
+    - assets/images/exercises/
     - assets/exercise3d/
     - assets/exercise3d/data/
     - assets/exercise3d/data/clips/

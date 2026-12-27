@@ -77,7 +77,8 @@ class WorkoutGroupCard extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.transparent,
+                    Colors.black26,
+                    Colors.black54,
                     Colors.black.withValues(alpha: 0.8),
                   ],
                 ),

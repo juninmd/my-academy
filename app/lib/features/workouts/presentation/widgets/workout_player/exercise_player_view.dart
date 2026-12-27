@@ -173,6 +173,7 @@ class ExercisePlayerView extends HookConsumerWidget {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [Colors.transparent, Colors.black87],
+                          stops: [0.2, 0.85],
                         ),
                       ),
                     ),

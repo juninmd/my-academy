@@ -3,18 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_academy/core/widgets/app_image.dart';
 
-const _bucketImage =
-    'https://br-se1.magaluobjects.com/fast-dl-cs/my-academy/exercises/v1/leg-press.webp';
+const _remoteImage = 'https://example.com/leg-press.webp';
 
 void main() {
-  test('seeded exercise images are URLs, bundled paths are not', () {
-    expect(AppImage.isRemote(_bucketImage), isTrue);
+  test('URLs are remote, bundled paths are not', () {
+    expect(AppImage.isRemote(_remoteImage), isTrue);
     expect(AppImage.isRemote('assets/images/bg1.jpg'), isFalse);
   });
 
-  testWidgets('loads bucket URLs through the network cache', (tester) async {
+  testWidgets('loads URLs through the network cache', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: AppImage(source: _bucketImage)),
+      const MaterialApp(home: AppImage(source: _remoteImage)),
     );
     expect(find.byType(CachedNetworkImage), findsOneWidget);
   });
@@ -26,7 +25,7 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
   });
 
-  // Rows seeded before the bucket move point at GIFs no longer bundled.
+  // Rows from the first seed point at GIFs no longer bundled.
   testWidgets('a removed legacy asset shows the fallback', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(home: AppImage(source: 'assets/images/leg_press.gif')),

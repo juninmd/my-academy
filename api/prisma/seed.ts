@@ -1,7 +1,7 @@
 import { PrismaClient } from '@prisma/client'
 import { Pool } from 'pg'
 import { PrismaPg } from '@prisma/adapter-pg'
-import { EXERCISE_MEDIA, exerciseImage } from './exercise-media.js'
+import { EXERCISE_MEDIA, exerciseImage, replacementImage } from './exercise-media.js'
 import { SEED_MUSCLES } from './seed-muscles.js'
 
 const connectionString = process.env.DATABASE_URL
@@ -299,18 +299,23 @@ async function main() {
     }
   });
 
-  // Rows seeded before the bucket move still point at bundled GIFs.
-  for (const name of Object.keys(EXERCISE_MEDIA)) {
-    await prisma.exercises.updateMany({
-      where: { name, image: { startsWith: 'assets/' } },
-      data: { image: exerciseImage(name) },
-    });
+  // Rows from earlier seeds still point at pictures the app no longer uses.
+  // Pictures chosen by an admin or a user stay as they are.
+  for (const row of await prisma.exercises.findMany({
+    where: { name: { in: Object.keys(EXERCISE_MEDIA) } },
+  })) {
+    const image = replacementImage(row.image, row.name);
+    if (image) {
+      await prisma.exercises.update({ where: { id: row.id }, data: { image } });
+    }
   }
-  // Seeded workout groups used this GIF as their cover.
-  await prisma.workoutsGroups.updateMany({
-    where: { image: 'assets/images/supino_halteres.gif' },
-    data: { image: exerciseImage('Supino com halteres') },
-  });
+  // Workout covers reuse the exercise pictures.
+  for (const row of await prisma.workoutsGroups.findMany()) {
+    const image = replacementImage(row.image, 'Supino com halteres');
+    if (image) {
+      await prisma.workoutsGroups.update({ where: { id: row.id }, data: { image } });
+    }
+  }
 
   // Real owner identity comes from env, never from this public file.
   const ownerId = process.env.SEED_OWNER_UID || 'seed-owner';
