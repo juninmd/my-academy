@@ -61,7 +61,7 @@ class WorkoutDetailsPage extends ConsumerWidget {
                               ? AppImage(
                                 source: group.image!,
                                 fit: BoxFit.cover,
-                                color: Colors.black45,
+                                color: Colors.black54,
                                 colorBlendMode: BlendMode.darken,
                                 fallback: Container(
                                   color: Theme.of(context).colorScheme.primary,

@@ -1,0 +1,9 @@
+Exercise drawings, licensed under CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+- Everkinetic, created by Greg Priday: https://github.com/everkinetic/data
+- Workout Guide, by Bryl Lim, based on Everkinetic: https://github.com/bryllim/workout-guide
+  Files: desenvolvimento-halteres, elevacao-frontal-kettlebell, elevacao-quadril-step
+
+Changes: start and end positions aligned and combined into one animated WebP, drawn in
+black on a white background. These files are shared under the same license.

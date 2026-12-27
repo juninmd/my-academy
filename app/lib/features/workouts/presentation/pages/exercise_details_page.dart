@@ -13,6 +13,7 @@ import '../../domain/entities/set_log_entity.dart';
 import '../../../../utils/one_rep_max_calculator.dart';
 import '../providers/workout_provider.dart';
 import '../widgets/exercise_3d/exercise_3d_section.dart';
+import '../widgets/exercise_image_credit.dart';
 import '../widgets/progress_chart.dart';
 import '../widgets/exercise_personal_records_widget.dart';
 import '../../../../core/widgets/app_image.dart';
@@ -33,6 +34,9 @@ class ExerciseDetailsPage extends HookConsumerWidget {
           SliverAppBar(
             expandedHeight: 250,
             pinned: true,
+            // The drawings have a white background: keep the title and icons readable.
+            backgroundColor: Colors.black,
+            foregroundColor: Colors.white,
             flexibleSpace: FlexibleSpaceBar(
               title: Text(
                 exercise.name,
@@ -54,7 +58,11 @@ class ExerciseDetailsPage extends HookConsumerWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Colors.transparent, Colors.black87],
+                        colors: [
+                          Colors.black54,
+                          Colors.transparent,
+                          Colors.black87,
+                        ],
                       ),
                     ),
                   ),
@@ -63,6 +71,7 @@ class ExerciseDetailsPage extends HookConsumerWidget {
             ),
           ),
 
+          SliverToBoxAdapter(child: ExerciseImageCredit(image: exercise.image)),
           SliverToBoxAdapter(
             child: Exercise3dSection(exerciseName: exercise.name),
           ),
