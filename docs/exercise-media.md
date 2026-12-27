@@ -22,3 +22,12 @@ S3_ACCESS_KEY_ID=... S3_SECRET_ACCESS_KEY=... \
 Changing an existing image means a new prefix (`v2`), because clients cache each URL indefinitely.
 
 Rows seeded before this change still point at `assets/images/*.gif`. The seed rewrites those rows. Any other leftover shows the app's fallback icon.
+
+## 3D figures
+
+Exercise details and the workout player also show a 3D figure doing the exercise, in the right form and with common mistakes.
+
+- **Source:** [cihataykas/talktofit-3d-exercises](https://github.com/cihataykas/talktofit-3d-exercises) v2.0.0, MIT. The gym machines in it come from [gym3d](https://github.com/devteamdrew/gym3d), also MIT. Both license texts ship in `app/assets/exercise3d/data/` and must stay there.
+- **Location:** bundled in the app (about 24 MB, 24 exercises on a male and a female body). The web app downloads only the files of the exercise on screen.
+- **Mapping:** `app/lib/features/workouts/domain/utils/exercise_animation.dart` maps the catalog name to a clip. An exercise without a clip keeps only its picture; in the seeded catalog that is `Flexora em pé unilateral (Vertical)`.
+- **Add or change exercises:** see `app/tool/exercise3d/README.md`.

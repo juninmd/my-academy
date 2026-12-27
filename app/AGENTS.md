@@ -25,3 +25,4 @@ Read the [root AGENTS.md](../AGENTS.md) first: commands, personas and repository
 - `flutter test` runs without a server. Override providers in a `ProviderScope` instead of calling the API.
 - Hive boxes (`workouts`, `exercise_logs`) are opened in `main.dart`; tests that read them must open them first.
 - Exercise pictures come from the catalog URL. When one is missing, `AppImage` shows a dumbbell.
+- `assets/exercise3d/` is generated from `tool/exercise3d/` (`bun run build`, `bun run sync`): never edit it by hand. New data subfolders must also be listed in `pubspec.yaml`.

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'dart:math' as math;
 
+import '../exercise_3d/exercise_3d_button.dart';
 import '../../../domain/entities/workout_entity.dart';
 import '../../../domain/entities/exercise_log_entity.dart';
 import '../../../domain/entities/session_log_entity.dart';
@@ -220,6 +221,7 @@ class ExercisePlayerView extends HookConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Exercise3dButton(exerciseName: workout.exercise?.name),
                 if ((workout.description?.isNotEmpty ?? false) ||
                     (workout.exercise?.tips.isNotEmpty ?? false))
                   Theme(

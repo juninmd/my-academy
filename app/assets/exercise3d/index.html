@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como fazer em 3D</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <main>
+    <canvas id="stage" role="img" aria-label="Boneco 3D fazendo o exercício. Arraste para girar."></canvas>
+    <p id="muscles" hidden></p>
+    <p id="status" role="status">Carregando o boneco 3D…</p>
+  </main>
+  <div id="controls" hidden>
+    <div class="row">
+      <button id="play" type="button">Pausar</button>
+      <button id="slow" type="button" aria-pressed="false">Câmera lenta</button>
+      <button id="body" type="button">Ver mulher</button>
+    </div>
+    <div id="forms" class="row" role="group" aria-label="Forma de execução"></div>
+  </div>
+  <script src="player.js"></script>
+</body>
+</html>

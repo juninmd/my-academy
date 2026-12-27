@@ -1,0 +1,52 @@
+/* Colors come from app/lib/core/theme/pulse_tokens.dart. */
+:root {
+  --surface: #ffffff;
+  --chip: #e7e7ea;
+  --text: #0a0a0c;
+  --muted: #52525b;
+  --accent: #4d7c0f;
+  --on-accent: #ffffff;
+  --muscle: #c2410c;
+  --wrong: #b91c1c;
+}
+:root[data-theme='dark'] {
+  --surface: #141418;
+  --chip: #26262e;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --accent: #c8ff2e;
+  --on-accent: #0a0a0c;
+  --muscle: #ff5a1f;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 14px/1.3 system-ui, sans-serif;
+}
+main { position: relative; flex: 1; min-height: 0; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+#muscles { position: absolute; inset: 12px 12px auto; color: var(--muscle); font-size: 13px; pointer-events: none; }
+#status { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: var(--muted); text-align: center; }
+#status:empty { display: none; }
+#controls { padding-bottom: 12px; }
+.row { display: flex; gap: 8px; padding: 4px 12px; overflow-x: auto; scrollbar-width: none; }
+button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--chip);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+button.wrong[aria-pressed='true'] { background: var(--wrong); color: #ffffff; }
