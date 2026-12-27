@@ -1,0 +1,735 @@
+{
+ "alternating-hammer-curl": {
+  "muscles": [
+   {
+    "name": "Bíceps",
+    "share": 0.9
+   },
+   {
+    "name": "Antebraços",
+    "share": 0.8
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "swing",
+    "region": "back",
+    "label": "Balançar o corpo"
+   },
+   {
+    "id": "drift",
+    "region": "elbows",
+    "label": "Levar os cotovelos à frente"
+   },
+   {
+    "id": "wrists",
+    "region": "wrists",
+    "label": "Dobrar os punhos para trás"
+   }
+  ]
+ },
+ "barbell-curl": {
+  "muscles": [
+   {
+    "name": "Bíceps",
+    "share": 1
+   },
+   {
+    "name": "Antebraços",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "swing",
+    "region": "back",
+    "label": "Balançar o corpo"
+   },
+   {
+    "id": "drift",
+    "region": "elbows",
+    "label": "Levar os cotovelos à frente"
+   },
+   {
+    "id": "wrists",
+    "region": "wrists",
+    "label": "Dobrar os punhos para trás"
+   }
+  ]
+ },
+ "barbell-hip-thrust": {
+  "muscles": [
+   {
+    "name": "Glúteos",
+    "share": 1
+   },
+   {
+    "name": "Posterior de coxa",
+    "share": 0.7
+   },
+   {
+    "name": "Quadríceps",
+    "share": 0.3
+   },
+   {
+    "name": "Abdômen",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "region": "hips",
+    "label": "Não subir todo o quadril"
+   },
+   {
+    "id": "arch",
+    "region": "back",
+    "label": "Arquear a lombar"
+   },
+   {
+    "id": "tempo",
+    "region": "torso",
+    "label": "Fazer rápido demais"
+   }
+  ]
+ },
+ "barbell-incline-bench-press": {
+  "muscles": [
+   {
+    "name": "Peito",
+    "share": 0.9
+   },
+   {
+    "name": "Ombro (frente)",
+    "share": 0.8
+   },
+   {
+    "name": "Tríceps",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "flare",
+    "region": "elbows",
+    "label": "Abrir demais os cotovelos"
+   },
+   {
+    "id": "half",
+    "region": "chest",
+    "label": "Descer só até a metade"
+   }
+  ]
+ },
+ "barbell-upright-row": {
+  "muscles": [
+   {
+    "name": "Ombro (lateral)",
+    "share": 1
+   },
+   {
+    "name": "Trapézio",
+    "share": 0.9
+   },
+   {
+    "name": "Ombro (frente)",
+    "share": 0.5
+   },
+   {
+    "name": "Bíceps",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "high",
+    "region": "elbows",
+    "label": "Subir demais os cotovelos"
+   },
+   {
+    "id": "swing",
+    "region": "back",
+    "label": "Balançar o corpo"
+   },
+   {
+    "id": "shrug",
+    "region": "shoulders",
+    "label": "Encolher os ombros"
+   }
+  ]
+ },
+ "cable-bar-pushdown": {
+  "muscles": [
+   {
+    "name": "Tríceps",
+    "share": 1
+   },
+   {
+    "name": "Antebraços",
+    "share": 0.25
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "drift",
+    "region": "elbows",
+    "label": "Levar os cotovelos à frente"
+   },
+   {
+    "id": "lean",
+    "region": "torso",
+    "label": "Jogar o corpo sobre a carga"
+   },
+   {
+    "id": "half",
+    "region": "elbows",
+    "label": "Não estender os braços"
+   }
+  ]
+ },
+ "cable-rope-pushdown": {
+  "muscles": [
+   {
+    "name": "Tríceps",
+    "share": 1
+   },
+   {
+    "name": "Antebraços",
+    "share": 0.25
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "drift",
+    "region": "elbows",
+    "label": "Levar os cotovelos à frente"
+   },
+   {
+    "id": "lean",
+    "region": "torso",
+    "label": "Jogar o corpo sobre a carga"
+   },
+   {
+    "id": "half",
+    "region": "elbows",
+    "label": "Não estender os braços"
+   }
+  ]
+ },
+ "dumbbell-bench-press": {
+  "muscles": [
+   {
+    "name": "Peito",
+    "share": 1
+   },
+   {
+    "name": "Ombro (frente)",
+    "share": 0.6
+   },
+   {
+    "name": "Tríceps",
+    "share": 0.6
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "flare",
+    "region": "elbows",
+    "label": "Abrir demais os cotovelos"
+   },
+   {
+    "id": "half",
+    "region": "chest",
+    "label": "Descer só até a metade"
+   },
+   {
+    "id": "hips",
+    "region": "hips",
+    "label": "Tirar o quadril do banco"
+   }
+  ]
+ },
+ "dumbbell-chest-fly": {
+  "muscles": [
+   {
+    "name": "Peito",
+    "share": 1
+   },
+   {
+    "name": "Ombro (frente)",
+    "share": 0.5
+   },
+   {
+    "name": "Bíceps",
+    "share": 0.25
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "bent",
+    "region": "elbows",
+    "label": "Dobrar demais os cotovelos"
+   },
+   {
+    "id": "far",
+    "region": "shoulders",
+    "label": "Descer demais os braços"
+   },
+   {
+    "id": "hips",
+    "region": "hips",
+    "label": "Tirar o quadril do banco"
+   }
+  ]
+ },
+ "dumbbell-concentration-curl": {
+  "muscles": [
+   {
+    "name": "Bíceps",
+    "share": 1
+   },
+   {
+    "name": "Antebraços",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "region": "elbows",
+    "label": "Fazer só meio movimento"
+   },
+   {
+    "id": "wrists",
+    "region": "wrists",
+    "label": "Dobrar os punhos para trás"
+   },
+   {
+    "id": "tempo",
+    "region": "torso",
+    "label": "Fazer rápido demais"
+   }
+  ]
+ },
+ "dumbbell-front-raise": {
+  "muscles": [
+   {
+    "name": "Ombro (frente)",
+    "share": 1
+   },
+   {
+    "name": "Ombro (lateral)",
+    "share": 0.4
+   },
+   {
+    "name": "Peito",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "swing",
+    "region": "back",
+    "label": "Balançar o corpo"
+   },
+   {
+    "id": "high",
+    "region": "shoulders",
+    "label": "Subir demais os braços"
+   },
+   {
+    "id": "bent",
+    "region": "elbows",
+    "label": "Dobrar demais os cotovelos"
+   }
+  ]
+ },
+ "dumbbell-incline-chest-fly": {
+  "muscles": [
+   {
+    "name": "Peito",
+    "share": 1
+   },
+   {
+    "name": "Ombro (frente)",
+    "share": 0.5
+   },
+   {
+    "name": "Bíceps",
+    "share": 0.25
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "bent",
+    "region": "elbows",
+    "label": "Dobrar demais os cotovelos"
+   },
+   {
+    "id": "far",
+    "region": "shoulders",
+    "label": "Descer demais os braços"
+   }
+  ]
+ },
+ "dumbbell-lateral-raise": {
+  "muscles": [
+   {
+    "name": "Ombro (lateral)",
+    "share": 1
+   },
+   {
+    "name": "Ombro (frente)",
+    "share": 0.4
+   },
+   {
+    "name": "Trapézio",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "swing",
+    "region": "back",
+    "label": "Balançar o corpo"
+   },
+   {
+    "id": "high",
+    "region": "shoulders",
+    "label": "Subir demais os braços"
+   },
+   {
+    "id": "bent",
+    "region": "elbows",
+    "label": "Dobrar demais os cotovelos"
+   }
+  ]
+ },
+ "dumbbell-seated-overhead-press": {
+  "muscles": [
+   {
+    "name": "Ombro (frente)",
+    "share": 1
+   },
+   {
+    "name": "Ombro (lateral)",
+    "share": 0.7
+   },
+   {
+    "name": "Tríceps",
+    "share": 0.7
+   },
+   {
+    "name": "Trapézio",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "arch",
+    "region": "back",
+    "label": "Arquear a lombar"
+   },
+   {
+    "id": "half",
+    "region": "elbows",
+    "label": "Parar antes de estender"
+   },
+   {
+    "id": "front",
+    "region": "arms",
+    "label": "Deixar o peso ir à frente"
+   }
+  ]
+ },
+ "dumbbell-seated-overhead-tricep-extension": {
+  "muscles": [
+   {
+    "name": "Tríceps",
+    "share": 1
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "wide",
+    "region": "elbows",
+    "label": "Abrir demais os cotovelos"
+   },
+   {
+    "id": "arch",
+    "region": "back",
+    "label": "Arquear a lombar"
+   },
+   {
+    "id": "half",
+    "region": "elbows",
+    "label": "Não estender os braços"
+   }
+  ]
+ },
+ "ez-bar-skullcrusher": {
+  "muscles": [
+   {
+    "name": "Tríceps",
+    "share": 1
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "wide",
+    "region": "elbows",
+    "label": "Afastar os cotovelos"
+   },
+   {
+    "id": "half",
+    "region": "elbows",
+    "label": "Fazer só meio movimento"
+   },
+   {
+    "id": "hips",
+    "region": "hips",
+    "label": "Tirar o quadril do banco"
+   }
+  ]
+ },
+ "kettlebell-front-raise": {
+  "muscles": [
+   {
+    "name": "Ombro (frente)",
+    "share": 1
+   },
+   {
+    "name": "Ombro (lateral)",
+    "share": 0.4
+   },
+   {
+    "name": "Peito",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "swing",
+    "region": "back",
+    "label": "Balançar o corpo"
+   },
+   {
+    "id": "high",
+    "region": "shoulders",
+    "label": "Subir demais os braços"
+   },
+   {
+    "id": "shrug",
+    "region": "shoulders",
+    "label": "Encolher os ombros"
+   }
+  ]
+ },
+ "lying-leg-curl": {
+  "muscles": [
+   {
+    "name": "Posterior de coxa",
+    "share": 1
+   },
+   {
+    "name": "Panturrilhas",
+    "share": 0.35
+   },
+   {
+    "name": "Glúteos",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "region": "knees",
+    "label": "Fazer só meio movimento"
+   },
+   {
+    "id": "lift",
+    "region": "hips",
+    "label": "Levantar o quadril"
+   },
+   {
+    "id": "tempo",
+    "region": "torso",
+    "label": "Fazer rápido demais"
+   }
+  ]
+ },
+ "machine-hack-squat": {
+  "muscles": [
+   {
+    "name": "Quadríceps",
+    "share": 1
+   },
+   {
+    "name": "Glúteos",
+    "share": 0.75
+   },
+   {
+    "name": "Adutores",
+    "share": 0.35
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "knees",
+    "region": "knees",
+    "label": "Joelhos para dentro"
+   },
+   {
+    "id": "half",
+    "region": "hips",
+    "label": "Descer pouco"
+   },
+   {
+    "id": "tempo",
+    "region": "torso",
+    "label": "Fazer rápido demais"
+   }
+  ]
+ },
+ "machine-hip-abduction": {
+  "muscles": [
+   {
+    "name": "Abdutores",
+    "share": 1
+   },
+   {
+    "name": "Glúteos",
+    "share": 0.8
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "region": "knees",
+    "label": "Abrir só até a metade"
+   },
+   {
+    "id": "slouch",
+    "region": "back",
+    "label": "Curvar as costas"
+   },
+   {
+    "id": "tempo",
+    "region": "torso",
+    "label": "Fazer rápido demais"
+   }
+  ]
+ },
+ "machine-hip-adduction": {
+  "muscles": [
+   {
+    "name": "Adutores",
+    "share": 1
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "region": "knees",
+    "label": "Fechar só até a metade"
+   },
+   {
+    "id": "slouch",
+    "region": "back",
+    "label": "Curvar as costas"
+   },
+   {
+    "id": "tempo",
+    "region": "torso",
+    "label": "Fazer rápido demais"
+   }
+  ]
+ },
+ "machine-leg-extension": {
+  "muscles": [
+   {
+    "name": "Quadríceps",
+    "share": 1
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "region": "knees",
+    "label": "Não estender os joelhos"
+   },
+   {
+    "id": "lift",
+    "region": "back",
+    "label": "Descolar as costas do encosto"
+   },
+   {
+    "id": "tempo",
+    "region": "torso",
+    "label": "Fazer rápido demais"
+   }
+  ]
+ },
+ "machine-leg-press": {
+  "muscles": [
+   {
+    "name": "Quadríceps",
+    "share": 1
+   },
+   {
+    "name": "Glúteos",
+    "share": 0.8
+   },
+   {
+    "name": "Adutores",
+    "share": 0.4
+   },
+   {
+    "name": "Posterior de coxa",
+    "share": 0.35
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "knees",
+    "region": "knees",
+    "label": "Joelhos para dentro"
+   },
+   {
+    "id": "half",
+    "region": "knees",
+    "label": "Descer só até a metade"
+   }
+  ]
+ },
+ "seated-leg-curl": {
+  "muscles": [
+   {
+    "name": "Posterior de coxa",
+    "share": 1
+   },
+   {
+    "name": "Panturrilhas",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "region": "knees",
+    "label": "Fazer só meio movimento"
+   },
+   {
+    "id": "lean",
+    "region": "torso",
+    "label": "Inclinar o tronco para ajudar"
+   },
+   {
+    "id": "tempo",
+    "region": "torso",
+    "label": "Fazer rápido demais"
+   }
+  ]
+ }
+}

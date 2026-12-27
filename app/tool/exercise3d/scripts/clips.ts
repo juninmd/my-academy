@@ -1,0 +1,83 @@
+/** Clips shipped with the app. Keep in step with `exercise_animation.dart`. */
+export const CLIPS = [
+  'alternating-hammer-curl',
+  'barbell-curl',
+  'barbell-hip-thrust',
+  'barbell-incline-bench-press',
+  'barbell-upright-row',
+  'cable-bar-pushdown',
+  'cable-rope-pushdown',
+  'dumbbell-bench-press',
+  'dumbbell-chest-fly',
+  'dumbbell-concentration-curl',
+  'dumbbell-front-raise',
+  'dumbbell-incline-chest-fly',
+  'dumbbell-lateral-raise',
+  'dumbbell-seated-overhead-press',
+  'dumbbell-seated-overhead-tricep-extension',
+  'ez-bar-skullcrusher',
+  'kettlebell-front-raise',
+  'lying-leg-curl',
+  'machine-hack-squat',
+  'machine-hip-abduction',
+  'machine-hip-adduction',
+  'machine-leg-extension',
+  'machine-leg-press',
+  'seated-leg-curl',
+]
+
+/** The upstream catalog is in English; people read pt-BR. */
+export const PT_BR: Record<string, string> = {
+  // Muscles
+  Abductors: 'Abdutores',
+  Adductors: 'Adutores',
+  Biceps: 'Bíceps',
+  Calves: 'Panturrilhas',
+  Chest: 'Peito',
+  Core: 'Abdômen',
+  Forearms: 'Antebraços',
+  'Front Delts': 'Ombro (frente)',
+  Glutes: 'Glúteos',
+  Hamstrings: 'Posterior de coxa',
+  Quads: 'Quadríceps',
+  'Side Delts': 'Ombro (lateral)',
+  Traps: 'Trapézio',
+  Triceps: 'Tríceps',
+  // Mistakes
+  'Arms do not straighten': 'Não estender os braços',
+  'Arms go too high': 'Subir demais os braços',
+  'Arms go too low': 'Descer demais os braços',
+  'Arms stop short': 'Parar antes de estender',
+  'Back leaves the pad': 'Descolar as costas do encosto',
+  'Body leans forward to help': 'Inclinar o tronco para ajudar',
+  'Body swings to help': 'Balançar o corpo',
+  'Elbows bend into a press': 'Dobrar demais os cotovelos',
+  'Elbows bend too much': 'Dobrar demais os cotovelos',
+  'Elbows drift forward': 'Levar os cotovelos à frente',
+  'Elbows flare out': 'Abrir demais os cotovelos',
+  'Elbows go too high': 'Subir demais os cotovelos',
+  'Elbows spread apart': 'Afastar os cotovelos',
+  'Hips come off the bench': 'Tirar o quadril do banco',
+  'Hips lift to help': 'Levantar o quadril',
+  'Hips stop too low': 'Não subir todo o quadril',
+  'Knees cave in': 'Joelhos para dentro',
+  'Knees do not straighten': 'Não estender os joelhos',
+  'Leaning on the weight': 'Jogar o corpo sobre a carga',
+  'Legs close only halfway': 'Fechar só até a metade',
+  'Legs open only halfway': 'Abrir só até a metade',
+  'Lower back arches': 'Arquear a lombar',
+  'Not deep enough': 'Descer pouco',
+  'Only half of the way': 'Fazer só meio movimento',
+  'Only half of the way down': 'Descer só até a metade',
+  'Rushing the reps': 'Fazer rápido demais',
+  'Shoulders creep up to the ears': 'Encolher os ombros',
+  'Upper back slouches': 'Curvar as costas',
+  'Weight drifts forward': 'Deixar o peso ir à frente',
+  'Wrists bend back': 'Dobrar os punhos para trás',
+}
+
+export function translate(label: string): string {
+  const text = PT_BR[label]
+  if (!text) throw new Error(`No pt-BR text for "${label}"`)
+  return text
+}

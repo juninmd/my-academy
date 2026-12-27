@@ -12,6 +12,7 @@ import '../../domain/entities/exercise_log_entity.dart';
 import '../../domain/entities/set_log_entity.dart';
 import '../../../../utils/one_rep_max_calculator.dart';
 import '../providers/workout_provider.dart';
+import '../widgets/exercise_3d/exercise_3d_section.dart';
 import '../widgets/progress_chart.dart';
 import '../widgets/exercise_personal_records_widget.dart';
 import '../../../../core/widgets/app_image.dart';
@@ -60,6 +61,10 @@ class ExerciseDetailsPage extends HookConsumerWidget {
                 ],
               ),
             ),
+          ),
+
+          SliverToBoxAdapter(
+            child: Exercise3dSection(exerciseName: exercise.name),
           ),
 
           // Personal Records Section
