@@ -59,6 +59,11 @@ All names and numbers below are fictional, from the local demo stack.
     <td align="center"><img src="docs/screenshots/musculos-recuperacao.png" width="200" alt="Push and pull balance and recovery by muscle"><br><sub>Muscle balance and recovery</sub></td>
     <td align="center"><img src="docs/screenshots/personal-students.png" width="200" alt="Personal trainer list of students"><br><sub>Personal trainer · students</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/exercise-3d-details.png" width="200" alt="Exercise page with a 3D figure doing a dumbbell bench press"><br><sub>How to do it in 3D</sub></td>
+    <td align="center"><img src="docs/screenshots/exercise-3d-mistake.png" width="200" alt="3D figure on the leg press with the knees marked in red"><br><sub>Common mistakes in 3D</sub></td>
+    <td align="center"><img src="docs/screenshots/exercise-3d-player.png" width="200" alt="3D figure opened over a running workout"><br><sub>3D during the workout</sub></td>
+  </tr>
 </table>
 
 ### On the desktop
