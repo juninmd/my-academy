@@ -93,10 +93,11 @@ export class WorkoutsGroupsService {
 
     try {
       return await this.prismaService.$transaction(async (tx) => {
-        // Delete existing workouts
-        await tx.workouts.deleteMany({
-          where: { workoutsGroupsId: id },
-        });
+        // Without `workouts` the request only edits the plan: its exercises stay.
+        // An empty list is explicit and removes them all.
+        if (workouts) {
+          await tx.workouts.deleteMany({ where: { workoutsGroupsId: id } });
+        }
 
         return tx.workoutsGroups.update({
           where: { id },
@@ -104,7 +105,7 @@ export class WorkoutsGroupsService {
             name,
             image,
             userId,
-            workouts: {
+            workouts: workouts && {
               create: this.mapWorkoutsCreate(
                 keepSupersets(existing.workouts, workouts),
               ),

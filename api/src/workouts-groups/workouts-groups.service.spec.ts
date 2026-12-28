@@ -297,6 +297,38 @@ describe('WorkoutsGroupsService', () => {
       );
     });
 
+    it('keeps the exercises when the request does not send workouts', async () => {
+      (prisma.workoutsGroups.findUnique as Mock).mockResolvedValue({
+        id: 1,
+        userId: 'user1',
+        workouts: [{ exerciseId: 1 }],
+      });
+
+      await service.update(1, { name: 'Peito e tríceps' });
+
+      expect(prisma.workouts.deleteMany).not.toHaveBeenCalled();
+      const { data } = (prisma.workoutsGroups.update as Mock).mock.calls[0][0];
+      expect(data).toMatchObject({ name: 'Peito e tríceps' });
+      expect(data.workouts).toBeUndefined();
+    });
+
+    it('removes every exercise when the list comes empty', async () => {
+      (prisma.workoutsGroups.findUnique as Mock).mockResolvedValue({
+        id: 1,
+        userId: 'user1',
+        workouts: [{ exerciseId: 1 }],
+      });
+
+      await service.update(1, { workouts: [] });
+
+      expect(prisma.workouts.deleteMany).toHaveBeenCalledWith({
+        where: { workoutsGroupsId: 1 },
+      });
+      expect(
+        (prisma.workoutsGroups.update as Mock).mock.calls[0][0].data.workouts,
+      ).toEqual({ create: [] });
+    });
+
     it('keeps the superset label of an exercise saved without one', async () => {
       (prisma.workoutsGroups.findUnique as Mock).mockResolvedValue({
         id: 1,
